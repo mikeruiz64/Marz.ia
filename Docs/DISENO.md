@@ -77,10 +77,11 @@
 | Cajas apiladas | cambiar de carril o saltar | escudo; se rompen fácil y abren el carril |
 | Bolsas de basura | saltar o cambiar de carril | escudo; algo más duras que las cajas; rotas, abren el carril |
 | Contenedor de basura | cambiar de carril; **no se salta** | escudo; **no se rompe** |
-| Rejilla (es la valla de obra) | pasar por el carril libre | deja pasar los disparos **según el grosor de la bala**; se rompe, pero es más dura que las bolsas: casi obliga a esquivarla |
+| Rejilla (es la valla de obra) | pasar por el carril libre | deja pasar los disparos **según el grosor de la bala** (el disparo inicial **pasa**, decidido por el usuario el 2026-11-27); se rompe, pero es más dura que las bolsas: casi obliga a esquivarla |
 | Charco de aceite o agua | cambiar de carril antes o saltarlo | no afecta a los disparos. Si Marcy lo pisa, resbala (un momento sin poder cambiar de carril) y, si lleva un objeto en la mano, **se le cae**: se pierde y la casilla queda vacía |
 
 **Confirmado por el usuario:**
+- El objeto lanzado sale **recto por el carril de Marcy**, sin apuntar al centro del enemigo: nunca falla (decidido por el usuario, 2026-11-27).
 - Los objetos lanzados **no** chocan con los escudos (siempre aciertan) y **no** rompen obstáculos: eso solo lo hacen los disparos.
 - Lo que aguanta cada obstáculo se ajusta en el prototipo.
 

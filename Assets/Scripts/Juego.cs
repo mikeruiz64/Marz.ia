@@ -81,7 +81,7 @@ public class Juego : MonoBehaviour
         xMarcy = Mathf.MoveTowards(xMarcy, nivel.carril, 12f * Time.deltaTime);        if (nivel.estado == EstadoNivel.Ganado)
         {
             float record = PlayerPrefs.GetFloat(ClaveRecord, float.MaxValue);
-            nuevoRecord = nivel.tiempo < record;
+            nuevoRecord = nivel.tiempo < record && Nivel.Velocidad == Nivel.VelocidadNormal; // a otra velocidad no cuenta
             if (nuevoRecord) { PlayerPrefs.SetFloat(ClaveRecord, nivel.tiempo); PlayerPrefs.Save(); }
             avisoPendiente = true; // "Nuevo expediente" e "Historia actualizada" se avisan al volver al menú
             pantalla = Pantalla.Victoria;
@@ -184,7 +184,17 @@ public class Juego : MonoBehaviour
         GUI.Button(new Rect(x, y, ancho, alto), "Expediente (próximamente)"); y += alto * 1.8f;
         GUI.enabled = true;
         Caja(new Rect(x, y, ancho, alto * 2.6f), new Color(0.2f, 0.2f, 0.23f),
-            "Disparo: medio\nObjeto: mazo de policía\n(se cambian en el Arsenal)"); y += alto * 3.4f;
+            "Disparo: medio\nObjeto: mazo de policía\n(se cambian en el Arsenal)"); y += alto * 2.9f;
+        // shortcut: selector provisional para comparar velocidades en el paso 3; se quita al decidir la velocidad.
+        (string nombre, float vel)[] velocidades = { ("Lenta", Nivel.VelocidadNormal * 0.8f), ("Normal", Nivel.VelocidadNormal), ("Rápida", Nivel.VelocidadNormal * 1.25f) };
+        float anchoV = (ancho - letra) / 3f;
+        for (int i = 0; i < 3; i++)
+        {
+            bool elegida = Mathf.Approximately(Nivel.Velocidad, velocidades[i].vel);
+            if (GUI.Button(new Rect(x + i * (anchoV + letra * 0.5f), y, anchoV, alto), elegida ? $"<b>[{velocidades[i].nombre}]</b>" : velocidades[i].nombre))
+                Nivel.Velocidad = velocidades[i].vel;
+        }
+        y += alto * 1.5f;
         if (GUI.Button(new Rect(x, y, ancho, alto * 1.6f), $"<b>¡Atrápalo!</b>")) Empezar();
     }
 

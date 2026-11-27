@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-017 — 2026-11-27 — Retomar el paso 3
+**Alcance:** probar, afinar y validar con 5 personas. · **Hallazgos:** `PruebasPrototipo.Probar` 10/10 [OK]; `Builds/MarzIA.apk` al día; sin móvil conectado por USB. Jugarlo, afinar por sensaciones y las 5 personas dependen del usuario. · **Acciones:** cuatro preguntas para afinar apuntadas en PENDIENTES. APK instalado por USB y probado por el usuario. Respuestas: velocidad, Canchino, avisos y fluidez bien por ahora; el cambio de carril se nota raro (animación para el paso 4). Cambios: selector provisional de velocidad Lenta ×0,8 / Normal / Rápida ×1,25 en la preparación (el récord solo cuenta en Normal); la rejilla deja pasar el disparo inicial (`GrosorQuePasaRejilla` 0,3 → 0,6); el objeto lanzado sube recto por el carril de Marcy. · **Pruebas:** 12/12 [OK] (dos nuevas: rejilla y objeto recto). APK recompilado, instalado y comprobado con captura. · **Riesgos:** sin la rejilla como escudo el nivel puede ser algo más fácil; las 5 personas quedan para después. · **Estado:** abierto.
+
 ## AUD-016 — 2026-11-27 — Temas del repositorio
 **Alcance:** poner temas en GitHub. · **Acciones:** temas `unity`, `android` y `endless-runner` puestos mediante la API de GitHub. · **Estado:** hecho.
 

@@ -16,7 +16,8 @@ public class Lanzado { public float x, y; }
 public class Nivel
 {
     // Ajustes del prototipo: se afinan jugando (paso 3).
-    public const float Velocidad = 6f;
+    public const float VelocidadNormal = 6f;
+    public static float Velocidad = VelocidadNormal; // provisional: se cambia en la preparación para comparar
     public const float YEnemigo = 9f;
     public const float YAparicion = 14f;
     public const float CadenciaDisparo = 0.25f;
@@ -24,7 +25,7 @@ public class Nivel
     public const float DanioDisparo = 1f;          // disparo 1 = 2^0
     public const float MultObjeto = 15f;           // objeto = ×10-×20 del disparo
     public const float GrosorBala = 0.5f;          // disparo inicial: grosor medio
-    public const float GrosorQuePasaRejilla = 0.3f; // balas más finas que esto atraviesan la rejilla
+    public const float GrosorQuePasaRejilla = 0.6f; // balas más finas que esto atraviesan la rejilla (el disparo inicial pasa)
     public const float VidaEnemigo = 90f / CadenciaDisparo * DanioDisparo; // ~90 s solo disparando
     // Fases de Canchino (1: >60 %, 2: >30 %, 3: el resto). Siempre un solo carril por ataque.
     public static readonly float[] AvisoFase = { 1.5f, 1.1f, 0.9f };
@@ -35,7 +36,7 @@ public class Nivel
     public const float DuracionSalto = 0.6f;
     public const float DuracionResbalon = 0.7f;
     public const float Invulnerable = 1.5f;
-    public const float SeparacionMin = Velocidad * 1.2f; // al menos ~1 s para reaccionar entre filas
+    public static float SeparacionMin => Velocidad * 1.2f; // al menos ~1 s para reaccionar entre filas
     public const float RadioChoque = 0.6f;
     public const float DuracionVidaExtra = 3f;
     public const float YVidaExtra = 2f;
@@ -277,11 +278,9 @@ public class Nivel
         for (int i = lanzados.Count - 1; i >= 0; i--)
         {
             var l = lanzados[i];
-            float dx = XEnemigo - l.x, dyE = YEnemigo - l.y;
-            float d = (float)Math.Sqrt(dx * dx + dyE * dyE);
-            float paso = 14f * dt;
-            if (d <= paso + 0.3f) { vidaEnemigo -= DanioDisparo * MultObjeto; lanzados.RemoveAt(i); continue; }
-            l.x += dx / d * paso; l.y += dyE / d * paso;
+            // Sale recto por su carril: el enemigo ocupa los 3 y nunca falla.
+            l.y += 14f * dt;
+            if (l.y >= YEnemigo) { vidaEnemigo -= DanioDisparo * MultObjeto; lanzados.RemoveAt(i); }
         }
     }
 

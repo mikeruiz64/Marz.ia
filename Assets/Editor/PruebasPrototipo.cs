@@ -82,6 +82,21 @@ public static class PruebasPrototipo
         for (int i = 0; i < 60; i++) k.Paso(1f / 60f);
         Comprobar(!k.obstaculos.Contains(caja) && k.vidas == 3, "la caja se rompe a disparos antes de llegar a Marcy");
 
+        // La rejilla deja pasar el disparo inicial: sigue entera y el enemigo recibe daño.
+        var v = new Nivel(1);
+        var rejilla = new Obstaculo { tipo = TipoObstaculo.Rejilla, carril = 1, y = 5f, vida = Nivel.VidaDe(TipoObstaculo.Rejilla), fila = 99 };
+        v.obstaculos.Add(rejilla);
+        for (int i = 0; i < 40; i++) v.Paso(1f / 60f);
+        Comprobar(rejilla.vida == Nivel.VidaDe(TipoObstaculo.Rejilla) && v.vidaEnemigo < Nivel.VidaEnemigo, "la rejilla deja pasar el disparo inicial");
+
+        // El objeto lanzado sube recto por el carril de Marcy y daña al enemigo.
+        var t = new Nivel(1);
+        t.CambiarCarril(-1);
+        t.TocarCasilla(0); t.Lanzar();
+        bool recto = true;
+        for (int i = 0; i < 60 && t.lanzados.Count > 0; i++) { t.Paso(1f / 60f); recto &= t.lanzados.All(l => l.x == 0); }
+        Comprobar(recto && t.lanzados.Count == 0 && t.vidaEnemigo <= Nivel.VidaEnemigo - Nivel.MultObjeto, "el objeto sube recto por su carril y acierta");
+
         Debug.Log(fallos == 0 ? "[OK] Todas las pruebas pasan" : $"[FALLO] {fallos} pruebas fallan");
         if (Application.isBatchMode) EditorApplication.Exit(fallos == 0 ? 0 : 1);
     }
