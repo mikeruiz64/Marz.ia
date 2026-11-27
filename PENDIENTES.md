@@ -27,7 +27,8 @@
 
 ## Paso 4 · Diseño completo (actual)
 
-- [ ] 🔴 Estilo de arte (se probó pixel art, sin decidir) y aspecto de Marcy: propuestas en `Arte/Marcy/revision`
+- [x] Estilo: no pixel art; robot adorable en 3D estilizado. Dos tandas en pixel art descartadas — 2026-11-27
+- [ ] 🔴 Aspecto de Marcy: el usuario lo genera con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`) y lo trae para elegir
 - [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
 - [ ] 🟡 Diseño exacto de Canchino (raza sin caricatura) y sus ataques definitivos; luego su tutorial
 - [ ] 🟡 Interfaz (un poco al estilo de Bendy in Nightmare Run, sin copiarlo), sonido y resto de niveles

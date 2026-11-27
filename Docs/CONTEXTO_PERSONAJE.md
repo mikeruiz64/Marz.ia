@@ -9,7 +9,7 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 
 ## 2. Diseño visual
 
-- **Estilo y tamaño:** 2D; falta decidir si es pixel art u otro estilo. Debe leerse bien en una pantalla de móvil pequeña.
+- **Estilo y tamaño:** no es pixel art (decidido por el usuario, 2026-11-27). Robot adorable de aspecto 3D estilizado: cabeza grande con cara-pantalla y ojos de luz, cuerpo y extremidades cortos, con colores y detalle de detective propios (sin copiar a ningún personaje). Lo genera el usuario con ChatGPT o Gemini (`Arte/Marcy/prompt.md`). Debe leerse bien en una pantalla de móvil pequeña.
 - **Aspecto y paleta:** *por definir*.
 
 ## 3. Animaciones

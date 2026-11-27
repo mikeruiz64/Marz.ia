@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-022 — 2026-11-27 — Estilo de Marcy
+**Alcance:** primeras propuestas de aspecto. · **Hallazgos:** dos tandas de 4 propuestas en pixel art (la segunda, en estilo robot adorable); el usuario descarta el pixel art y prefiere generar el personaje con ChatGPT o Gemini. · **Acciones:** propuestas y script borrados; prompts en `Arte/Marcy/prompt.md` (propuestas, hoja de personaje y poses), sin nombrar personajes existentes; estilo apuntado en CONTEXTO y CONTEXTO_PERSONAJE. · **Riesgos:** el arte con IA hay que declararlo en la tienda (paso 8); que las imágenes salgan con el mismo diseño entre poses. · **Estado:** abierto, a la espera de las imágenes.
+
 ## AUD-021 — 2026-11-27 — Paso 3 cerrado
 **Alcance:** el usuario da el prototipo por divertido. · **Acciones:** paso 3 cerrado en CONTEXTO y PENDIENTES; paso actual: 4 · Diseño completo, con sus primeras tareas (estilo de arte y aspecto de Marcy, animación de cambio de carril, diseño y ataques de Canchino, interfaz, sonido y niveles). · **Estado:** cerrado.
 
