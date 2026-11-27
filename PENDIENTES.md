@@ -1,0 +1,83 @@
+# PENDIENTES
+
+> Última actualización: 2026-11-26
+> `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · 🔴 alta · 🟡 media · 🟢 baja
+
+## Preguntas abiertas (para el usuario)
+
+- [x] Género: correr sin parar, mezcla de *Mario Run* y *Subway Surfers* — 2026-11-26
+- [x] 2D, en vertical — 2026-11-26
+- [x] Protagonista: robot Marz (Marcy); juego: Marz.IA (cambiado el 2026-11-27) — 2026-11-26
+- [x] "4 direcciones": el camino cambia de sentido por tramos (arriba, abajo, izquierda, derecha), sin llegar a ser un laberinto — 2026-11-26
+- [x] Estilo: se prueba pixel art, **no es decisión final** — 2026-11-26
+- [x] Lenguaje: se sigue con Unity y C# — 2026-11-26
+- [x] Orden de trabajo de Juego Naia adoptado; el usuario decide; arte de varias fuentes; pruebas en varios móviles e iPhone — 2026-11-26
+- [x] Historia base: robot detective de la ley universal; enemigos que huyen o que lo persiguen; historia opcional con aviso — 2026-11-27
+- [x] Niveles de persecución: arma trasera que se desbloquea tras el primero (ese se supera solo con objetos); lanzar hacia atrás deslizando en horizontal, tocando en vertical — 2026-11-27
+- [x] **Paso 1 · Idea cerrado** por el usuario — 2026-11-27
+
+- [ ] 🔴 Primer nivel en gris: tramos, longitud, velocidad y dificultad
+- [x] Primer enemigo: Canchino (robo de banco), huye cambiando de carril, un ataque con advertencia parpadeante — 2026-11-27
+- [x] Disparo inicial único y mazo de policía; regla de daño ×2 — 2026-11-27
+- [x] Vidas: cada golpe quita una, al tercero explota. Objetos ×10-×20. Disparos con su propia gracia (opción A). Arsenal en el menú. Expedientes como carpeta de detective. Nivel 1 en un callejón, con tiempo. Canchino de raza china sin caricatura — 2026-11-27
+- [x] Casillas llenas al empezar y se rellenan al recoger; botón "¡Atrápalo!"; obstáculos que hacen de escudo y se rompen; empezar con disparo u objetos, al menos uno — 2026-11-27
+- [x] Obstáculos confirmados, nueva forma de lanzar objetos, reglas para no saturar el nivel — 2026-11-27
+- [x] En horizontal se lanza deslizando hacia el enemigo; un objeto tocado no se puede guardar — 2026-11-27
+- [x] **Paso 2 · Diseño esencial cerrado** por el usuario — 2026-11-27
+
+## Paso 3 · Prototipo (actual)
+
+- [x] Nivel 1 en gris jugable: carriles, toques, disparo, mazo, ataques con aviso, escudos, charco, vidas, vida extra, tiempo, preparación, pausa, victoria y derrota — 2026-11-27
+- [x] Pruebas automáticas (8/8): reglas de las filas, bot gana 10/10 en 76-130 s, charco, casillas, escudos — 2026-11-27
+- [x] `Builds/MarzIA.apk` compilado (34 MB) y dibujo revisado con capturas — 2026-11-27
+- [x] Correcciones del usuario: Canchino en los 3 carriles, solo las casillas equipadas (vacía = objeto sin color), vidas con icono de Marcy, avisos al volver al menú, récord guardado — 2026-11-27
+- [x] Barra del enemigo con porcentaje y colores; "¡Lanzar!" en la casilla llena — 2026-11-27
+- [x] Canchino con 3 fases (propuesta: normal / ráfaga de 2 / proyectil alto que no se salta), cortes al 60 % y 30 % — 2026-11-27
+- [x] Sin textos de ayuda en el nivel ("Toca la pantalla para lanzar" quitado) — 2026-11-27
+- [ ] 🟡 Tutorial de Canchino: nivel corto, opcional y fuera del canon, en la sección Tutoriales del menú (habrá más, uno por tipo de ataque). Se hace cuando estén sus ataques
+- [ ] 🟡 Ataques de Canchino: se definen cuando esté su diseño exacto (paso 4); los actuales son provisionales. Sin avisos de fase ni pistas de si se salta
+- [ ] 🟡 Ataques en varios carriles (con uno esquivable) para niveles futuros
+- [ ] 🔴 Que el usuario lo pruebe en el editor (Simulator) y en su Android
+- [ ] 🔴 Afinar ajustes jugando (velocidad, vidas de obstáculos, multiplicador del mazo ×15, frecuencia de ataques)
+- [ ] 🔴 5 personas lo juegan y es divertido
+- [ ] 🟡 La rejilla con el disparo inicial: ahora lo para (grosor medio); ¿debe dejarlo pasar?
+
+## Paso 2 · Diseño esencial (cerrado)
+- [ ] 🟡 Vida extra en horizontal
+- [x] Lista de pantallas (en `Docs/DISENO.md`) — 2026-11-27
+- [x] La historia se cuenta con un libro y con expedientes de cada caso — 2026-11-27
+- [x] Marcy tiene una IA central dentro de la historia — 2026-11-27
+- [x] El juego se llama **Marz.IA** y el robot **Marz** (Unity actualizado, identificador `com.marzia.juego`) — 2026-11-27
+- [x] IA central: **Central Lógica Artificial (CLA)** — 2026-11-27
+- [ ] 🟡 iPhone: el usuario **no tiene Mac** (2026-11-27). Decidir en el paso 3: Mac en la nube, Unity Build Automation o un Mac prestado
+- [x] Alcance: niveles; en cada uno la carrera sigue hasta vencer a un enemigo (distinto o repetido con más dificultad). Se descarta la propuesta de dos modos — 2026-11-27
+- [x] Combate: disparo automático, deslizar para esquivar, objetos que se lanzan (sin disparar mientras), disparo cambiable por enfrentamiento, Marcy se daña poco a poco; nivel 1 con el enemigo delante y carrera hacia arriba — 2026-11-27
+- [x] Controles en vertical y horizontal, explosión con 3 vidas, casillas de objetos, elección de disparo y objetos antes del nivel — 2026-11-27
+- [x] Al perder las 3 vidas: menú y reintento inmediato. Objetos: se recogen por el camino, sin obligación. Sin agacharse — 2026-11-27
+- [ ] 🟡 ¿Gratis, con anuncios o de pago? ¿Se publicará en Google Play?
+
+## v0.1: base
+
+- [x] Documentos de seguimiento (CONTEXTO, INSTRUCCIONES, PENDIENTES, AUDITORIA, CONTEXTO_PERSONAJE) — 2026-11-26
+- [x] Módulo Android Build Support instalado (SDK 34-36, NDK, OpenJDK 17) — 2026-11-26
+- [x] Proyecto de Unity (plantilla 2D, URP) con Android y vertical (`ConfigurarMovil.cs`) — 2026-11-26
+- [x] `.gitignore` de Unity — 2026-11-26
+- [ ] 🔴 *Safe Area* (muescas), 60 fps y controles táctiles con Input System
+- [ ] 🟡 Escena de prueba con un control táctil que funcione en el Device Simulator
+- [ ] 🟡 Primera compilación `.apk` probada en un móvil real
+- [ ] 🟡 Primera prueba en iPhone (necesita Mac)
+- [x] Módulo iOS Build Support instalado e identificador de iOS configurado — 2026-11-26
+- [ ] 🟡 Guardado en la nube con la cuenta de la tienda: Google Play Games (Saved Games, inicio de sesión automático) y Game Center / iCloud. Necesita la cuenta de desarrollador de Google Play (pago único de 25 USD) y la de Apple; se hace hacia el paso 8
+- [x] Repositorio de GitHub (https://github.com/mikeruiz64/Marz.ia) — 2026-11-27
+
+## Historial
+
+| Fecha | Hecho |
+|---|---|
+| 2026-11-26 | Carpeta y documentos de seguimiento creados |
+| 2026-11-26 | Módulo de Android instalado en Unity |
+| 2026-11-26 | Concepto definido; proyecto de Unity creado y configurado para Android en vertical |
+| 2026-11-26 | Orden de trabajo de Juego Naia adoptado; Unity con C#; iOS comprobado |
+| 2026-11-27 | Alcance (niveles con enemigo) y reglas básicas del combate |
+| 2026-11-27 | Historia, persecuciones, libro y expedientes; el juego pasa a llamarse Marz.IA y el robot Marz |
+| 2026-11-27 | IA central: Central Lógica Artificial (CLA). Paso 1 cerrado |

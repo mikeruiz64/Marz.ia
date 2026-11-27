@@ -1,0 +1,126 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+// Pruebas del nivel 1 simulando partidas. Menú: Herramientas → Probar prototipo.
+// Consola: Unity -batchmode -projectPath . -executeMethod PruebasPrototipo.Probar -quit
+public static class PruebasPrototipo
+{
+    static int fallos;
+
+    static void Comprobar(bool ok, string que)
+    {
+        if (ok) Debug.Log("[OK] " + que);
+        else { fallos++; Debug.LogError("[FALLO] " + que); }
+    }
+
+    [MenuItem("Herramientas/Probar prototipo")]
+    public static void Probar()
+    {
+        fallos = 0;
+
+        var quieto = new Nivel(1);
+        bool reglas = Simular(quieto, null, 600f);
+        Comprobar(quieto.estado == EstadoNivel.Perdido, $"sin hacer nada Marcy pierde ({quieto.tiempo:0} s)");
+        Comprobar(reglas, "nunca hay 3 carriles cerrados y las filas están separadas");
+
+        var tiempos = new List<float>();
+        for (int semilla = 1; semilla <= 10; semilla++)
+        {
+            var n = new Nivel(semilla);
+            reglas &= Simular(n, Bot, 600f);
+            if (n.estado == EstadoNivel.Ganado) tiempos.Add(n.tiempo);
+        }
+        Comprobar(tiempos.Count == 10, $"un jugador que esquiva gana las 10 partidas ({tiempos.Count}/10)");
+        if (tiempos.Count > 0) Debug.Log($"Tiempo para vencer a Canchino: {tiempos.Min():0}-{tiempos.Max():0} s");
+        Comprobar(reglas, "las reglas se cumplen también jugando");
+
+        // Fases: cambian con la vida de Canchino y el proyectil alto de la fase 3 no se salta.
+        var f = new Nivel(1);
+        f.vidaEnemigo = Nivel.VidaEnemigo * 0.5f; bool fase2 = f.Fase == 2;
+        f.vidaEnemigo = Nivel.VidaEnemigo * 0.2f;
+        f.ataque = new Ataque { carril = f.carril, alto = true };
+        f.ataque.ys.Add(0.2f);
+        f.Saltar();
+        f.Paso(1f / 60f);
+        Comprobar(fase2 && f.Fase == 3 && f.vidas == 2, "fases por vida y el ataque alto de la fase 3 golpea aunque saltes");
+        var g = new Nivel(1);
+        g.ataque = new Ataque { carril = g.carril };
+        g.ataque.ys.Add(0.2f);
+        g.Saltar();
+        g.Paso(1f / 60f);
+        Comprobar(g.vidas == 3, "el ataque de la fase 1 se esquiva saltando");
+
+        // Charco con el objeto en la mano: se cae y la casilla queda vacía.
+        var c = new Nivel(1);
+        c.TocarCasilla(0);
+        c.obstaculos.Add(new Obstaculo { tipo = TipoObstaculo.Charco, carril = c.carril, y = 0f, vida = float.PositiveInfinity, fila = 99 });
+        c.Paso(0.01f);
+        c.CambiarCarril(1);
+        Comprobar(c.enMano < 0 && !c.casillas[0] && c.carril == 1 && c.vidas == 3, "el charco tira el objeto y no deja cambiar de carril");
+
+        // Recoger el mazo rellena la casilla vacía; un objeto tocado no se guarda.
+        var r = new Nivel(1);
+        r.TocarCasilla(0); r.TocarCasilla(0); r.Lanzar();
+        r.recogibles.Add(new Recogible { carril = r.carril, y = 0f, restante = 5f });
+        r.Paso(0.01f);
+        Comprobar(r.casillas[0] && r.lanzados.Count == 1, "lanzar con dos toques y rellenar la casilla al recoger");
+
+        // Escudos: el contenedor no se rompe, la caja sí.
+        var e = new Nivel(1);
+        var contenedor = new Obstaculo { tipo = TipoObstaculo.Contenedor, carril = 1, y = 8f, vida = float.PositiveInfinity, fila = 99 };
+        e.obstaculos.Add(contenedor);
+        for (int i = 0; i < 60; i++) e.Paso(1f / 60f);
+        Comprobar(e.obstaculos.Contains(contenedor) && e.balas.All(b => b.carril != 1 || b.y < contenedor.y + 0.5f),
+            "el contenedor para los disparos y no se rompe");
+
+        var k = new Nivel(1);
+        k.CambiarCarril(-1);
+        var caja = new Obstaculo { tipo = TipoObstaculo.Caja, carril = 0, y = 8f, vida = Nivel.VidaDe(TipoObstaculo.Caja), fila = 99 };
+        k.obstaculos.Add(caja);
+        for (int i = 0; i < 60; i++) k.Paso(1f / 60f);
+        Comprobar(!k.obstaculos.Contains(caja) && k.vidas == 3, "la caja se rompe a disparos antes de llegar a Marcy");
+
+        Debug.Log(fallos == 0 ? "[OK] Todas las pruebas pasan" : $"[FALLO] {fallos} pruebas fallan");
+        if (Application.isBatchMode) EditorApplication.Exit(fallos == 0 ? 0 : 1);
+    }
+
+    // Avanza la partida y vigila que el nivel nunca cierre los 3 carriles ni junte filas.
+    static bool Simular(Nivel n, System.Action<Nivel> jugador, float maximo)
+    {
+        bool ok = true;
+        while (n.estado == EstadoNivel.Jugando && n.tiempo < maximo)
+        {
+            jugador?.Invoke(n);
+            n.Paso(1f / 60f);
+            var filas = n.obstaculos.GroupBy(o => o.fila).Where(g => g.Key != 99).ToList();
+            if (filas.Any(g => g.Select(o => o.carril).Distinct().Count() > 2)) ok = false;
+            var ys = filas.Select(g => g.Max(o => o.y)).OrderBy(y => y).ToList();
+            for (int i = 1; i < ys.Count; i++) if (ys[i] - ys[i - 1] < Nivel.SeparacionMin - 0.5f) ok = false;
+        }
+        return ok;
+    }
+
+    // Jugador automático: esquiva, coge vidas y lanza el mazo en cuanto lo tiene.
+    static void Bot(Nivel n)
+    {
+        if (n.enMano >= 0) n.Lanzar();
+        else if (n.casillas[0]) n.TocarCasilla(0);
+
+        bool Peligro(int c)
+        {
+            foreach (var o in n.obstaculos)
+                if (o.carril == c && o.y > -0.7f && o.y < 2.5f) return true;
+            var a = n.ataque;
+            return a != null && a.carril == c && a.ys.Any(y => y > -0.7f);
+        }
+
+        var vida = n.recogibles.FirstOrDefault(x => x.esVida);
+        int objetivo = vida != null ? vida.carril : n.carril;
+        int destino = n.carril;
+        if (!Peligro(objetivo)) destino = objetivo;
+        else if (Peligro(n.carril)) for (int c = 0; c < 3; c++) if (!Peligro(c)) { destino = c; break; }
+        while (n.carril != destino && n.resbalon <= 0f) n.CambiarCarril(destino > n.carril ? 1 : -1);
+    }
+}

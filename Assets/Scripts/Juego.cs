@@ -1,0 +1,301 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// Prototipo en gris del nivel 1: pantallas, toques y dibujo.
+// shortcut: todo se dibuja con IMGUI y rectángulos de color; en el paso 5 se cambia por sprites y una interfaz de verdad.
+public class Juego : MonoBehaviour
+{
+    enum Pantalla { Preparacion, Jugando, Pausa, Victoria, Derrota }
+
+    Pantalla pantalla = Pantalla.Preparacion;
+    Nivel nivel;
+    float xMarcy = 1f, tExplosion;
+
+    Vector2 inicioToque;
+    bool tocando, gestoHecho;
+
+    Rect zona, rPausa;
+    readonly Rect[] rCasillas = new Rect[3];
+    const int ObjetosEquipados = 1; // nivel 1: solo el mazo (se elegirán en el Arsenal)
+    const string ClaveRecord = "record_canchino";
+    bool avisoPendiente, nuevoRecord;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Crear()
+    {
+        if (FindAnyObjectByType<Juego>() == null) new GameObject("Juego").AddComponent<Juego>();
+    }
+
+    void Awake()
+    {
+        Application.targetFrameRate = 60;
+        Screen.sleepTimeout = SleepTimeout.NeverSleep;
+        var cam = Camera.main;
+        if (cam != null) cam.backgroundColor = new Color(0.16f, 0.16f, 0.17f);
+
+        // Para revisar el dibujo sin móvil: "-captura <ruta.png>" empieza el nivel, guarda una captura a los 4 s y cierra.
+        var args = System.Environment.GetCommandLineArgs();
+        int i = System.Array.IndexOf(args, "-captura");
+        if (i >= 0 && i + 1 < args.Length) StartCoroutine(Capturar(args[i + 1]));
+    }
+
+    System.Collections.IEnumerator Capturar(string ruta)
+    {
+        yield return new WaitForSeconds(1f);
+        ScreenCapture.CaptureScreenshot(ruta.Replace(".png", "_menu.png"));
+        yield return null;
+        Empezar();
+        yield return new WaitForSeconds(4f);
+        ScreenCapture.CaptureScreenshot(ruta);
+        yield return new WaitForSeconds(1f);
+        Application.Quit();
+    }
+
+    void OnApplicationPause(bool pausa)
+    {
+        if (pausa && pantalla == Pantalla.Jugando) pantalla = Pantalla.Pausa;
+    }
+
+    void Empezar()
+    {
+        nivel = new Nivel(Random.Range(0, int.MaxValue));
+        xMarcy = nivel.carril;
+        tExplosion = 0f;
+        tocando = false;
+        pantalla = Pantalla.Jugando;
+    }
+
+    void Update()
+    {
+        if (pantalla != Pantalla.Jugando) return;
+
+        if (nivel.estado == EstadoNivel.Perdido)
+        {
+            tExplosion += Time.deltaTime;
+            if (tExplosion > 1f) pantalla = Pantalla.Derrota;
+            return;
+        }
+
+        LeerToques();
+        nivel.Paso(Time.deltaTime);
+        xMarcy = Mathf.MoveTowards(xMarcy, nivel.carril, 12f * Time.deltaTime);        if (nivel.estado == EstadoNivel.Ganado)
+        {
+            float record = PlayerPrefs.GetFloat(ClaveRecord, float.MaxValue);
+            nuevoRecord = nivel.tiempo < record;
+            if (nuevoRecord) { PlayerPrefs.SetFloat(ClaveRecord, nivel.tiempo); PlayerPrefs.Save(); }
+            avisoPendiente = true; // "Nuevo expediente" e "Historia actualizada" se avisan al volver al menú
+            pantalla = Pantalla.Victoria;
+        }
+    }
+
+    // Deslizar: izquierda/derecha cambia de carril, arriba salta, abajo no hace nada.
+    // Tocar: pausa, casilla de objeto o, con un objeto en la mano, lanzarlo.
+    void LeerToques()
+    {
+        var p = Pointer.current;
+        if (p == null) return;
+        Vector2 pos = p.position.ReadValue();
+
+        if (p.press.wasPressedThisFrame) { inicioToque = pos; tocando = true; gestoHecho = false; }
+
+        if (tocando && p.press.isPressed && !gestoHecho)
+        {
+            Vector2 d = pos - inicioToque;
+            if (d.magnitude > Mathf.Min(Screen.width, Screen.height) * 0.06f)
+            {
+                gestoHecho = true;
+                if (Mathf.Abs(d.x) > Mathf.Abs(d.y)) nivel.CambiarCarril(d.x > 0 ? 1 : -1);
+                else if (d.y > 0) nivel.Saltar();
+            }
+        }
+
+        if (tocando && p.press.wasReleasedThisFrame)
+        {
+            tocando = false;
+            if (gestoHecho) return;
+            var g = new Vector2(inicioToque.x, Screen.height - inicioToque.y); // a coordenadas de IMGUI
+            if (rPausa.Contains(g)) { pantalla = Pantalla.Pausa; return; }
+            for (int i = 0; i < ObjetosEquipados; i++)
+                if (rCasillas[i].Contains(g)) { nivel.TocarCasilla(i); return; }
+            nivel.Lanzar();
+        }
+    }
+
+    // ---------- Dibujo ----------
+
+    void OnGUI()
+    {
+        var s = Screen.safeArea;
+        zona = new Rect(s.x, Screen.height - s.yMax, s.width, s.height);
+        int letra = Mathf.Max(14, (int)(zona.height / 40f));
+        GUI.skin.label.fontSize = GUI.skin.button.fontSize = letra;
+        GUI.skin.label.alignment = TextAnchor.MiddleCenter;
+        GUI.skin.label.wordWrap = true;
+
+        float m = letra * 0.8f;
+        rPausa = new Rect(zona.xMax - letra * 3.2f - m, zona.y + m, letra * 3.2f, letra * 2.4f);
+        float anchoC = (zona.width - m * 4) / 3f;
+        float x0 = zona.center.x - (ObjetosEquipados * anchoC + (ObjetosEquipados - 1) * m) / 2f;
+        for (int i = 0; i < 3; i++)
+            rCasillas[i] = new Rect(x0 + i * (anchoC + m), zona.yMax - letra * 4f - m, anchoC, letra * 4f);
+
+        switch (pantalla)
+        {
+            case Pantalla.Preparacion: DibujarPreparacion(letra); break;
+            case Pantalla.Jugando: DibujarNivel(letra); break;
+            case Pantalla.Pausa: DibujarNivel(letra); DibujarMenu(letra, "Pausa", "", ("Continuar", () => pantalla = Pantalla.Jugando), ("Reiniciar", Empezar), ("Menú", () => pantalla = Pantalla.Preparacion)); break;
+            case Pantalla.Victoria:
+                DibujarNivel(letra);
+                DibujarMenu(letra, "¡Canchino atrapado!", $"Tiempo: {Tiempo(nivel.tiempo)}\n" + (nuevoRecord ? "¡Nuevo récord!" : $"Récord: {Tiempo(PlayerPrefs.GetFloat(ClaveRecord))}"),
+                    ("Reintentar", Empezar), ("Menú", () => pantalla = Pantalla.Preparacion));
+                break;
+            case Pantalla.Derrota:
+                DibujarNivel(letra);
+                DibujarMenu(letra, "Marcy ha explotado", "Has perdido las 3 vidas.", ("Reintentar", Empezar), ("Menú", () => pantalla = Pantalla.Preparacion));
+                break;
+        }
+    }
+
+    static string Tiempo(float t) => $"{(int)t / 60}:{(int)t % 60:00}";
+
+    void Caja(Rect r, Color c, string texto = null)
+    {
+        var antes = GUI.color;
+        GUI.color = c;
+        GUI.DrawTexture(r, Texture2D.whiteTexture);
+        GUI.color = antes;
+        if (texto != null) GUI.Label(r, texto);
+    }
+
+    void DibujarPreparacion(int letra)
+    {
+        Caja(zona, new Color(0.12f, 0.12f, 0.14f));
+        float ancho = zona.width * 0.85f, x = zona.center.x - ancho / 2f, y = zona.y + zona.height * 0.1f, alto = letra * 2.6f;
+        if (avisoPendiente)
+        {
+            var r = new Rect(x, zona.y + letra, ancho, alto * 1.2f);
+            Caja(r, new Color(0.85f, 0.65f, 0.15f), "<b>Nuevo expediente  ·  Historia actualizada</b>");
+            if (GUI.Button(r, GUIContent.none, GUIStyle.none)) avisoPendiente = false; // se cierra al tocarlo
+        }
+        GUI.Label(new Rect(x, y, ancho, alto * 1.5f), $"<size={letra * 2}><b>Caso: Canchino</b></size>"); y += alto * 1.8f;
+        GUI.Label(new Rect(x, y, ancho, alto), "Robo de banco"); y += alto;
+        GUI.Label(new Rect(x, y, ancho, alto), PlayerPrefs.HasKey(ClaveRecord) ? $"Récord: {Tiempo(PlayerPrefs.GetFloat(ClaveRecord))}" : "Récord: sin marca"); y += alto * 1.2f;
+        GUI.enabled = false;
+        GUI.Button(new Rect(x, y, ancho, alto), "Expediente (próximamente)"); y += alto * 1.8f;
+        GUI.enabled = true;
+        Caja(new Rect(x, y, ancho, alto * 2.6f), new Color(0.2f, 0.2f, 0.23f),
+            "Disparo: medio\nObjeto: mazo de policía\n(se cambian en el Arsenal)"); y += alto * 3.4f;
+        if (GUI.Button(new Rect(x, y, ancho, alto * 1.6f), $"<b>¡Atrápalo!</b>")) Empezar();
+    }
+
+    void DibujarMenu(int letra, string titulo, string texto, params (string nombre, System.Action accion)[] botones)
+    {
+        Caja(zona, new Color(0f, 0f, 0f, 0.7f));
+        float ancho = zona.width * 0.75f, x = zona.center.x - ancho / 2f, y = zona.y + zona.height * 0.25f, alto = letra * 2.8f;
+        GUI.Label(new Rect(x, y, ancho, alto * 1.4f), $"<size={letra * 2}><b>{titulo}</b></size>"); y += alto * 1.6f;
+        if (texto != "") { GUI.Label(new Rect(x, y, ancho, alto * 2.5f), texto); y += alto * 2.8f; }
+        foreach (var (nombre, accion) in botones)
+        {
+            if (GUI.Button(new Rect(x, y, ancho, alto), nombre)) accion();
+            y += alto * 1.3f;
+        }
+    }
+
+    void DibujarNivel(int letra)
+    {
+        // y del mundo de -3 (abajo) a 14 (arriba), dejando sitio para la interfaz.
+        float arriba = zona.y + letra * 5f, abajo = rCasillas[0].y - letra * 0.5f;
+        float u = (abajo - arriba) / 17f;
+        float anchoCarril = Mathf.Min(zona.width / 3.3f, u * 3f);
+        Vector2 A(float carril, float y) => new(zona.center.x + (carril - 1f) * anchoCarril, abajo - (y + 3f) * u);
+        Rect R(float carril, float y, float w, float h) { var c = A(carril, y); return new Rect(c.x - w / 2f, c.y - h / 2f, w, h); }
+
+        // Nombres dentro del nivel: letra pequeña, oscura y sin partir palabras.
+        GUI.skin.label.fontSize = Mathf.Max(10, (int)(letra * 0.65f));
+        GUI.skin.label.wordWrap = false;
+        GUI.contentColor = new Color(0.05f, 0.05f, 0.08f);
+
+        for (int c = 0; c < 3; c++)
+            Caja(new Rect(A(c, 0).x - anchoCarril * 0.47f, arriba, anchoCarril * 0.94f, abajo - arriba), new Color(0.24f, 0.24f, 0.26f));
+
+        foreach (var o in nivel.obstaculos)
+        {
+            if (o.y > 14f) continue;
+            var (col, nombre) = o.tipo switch
+            {
+                TipoObstaculo.Caja => (new Color(0.62f, 0.5f, 0.35f), "Caja"),
+                TipoObstaculo.Bolsa => (new Color(0.3f, 0.34f, 0.3f), "Bolsa"),
+                TipoObstaculo.Contenedor => (new Color(0.2f, 0.4f, 0.3f), "Contenedor"),
+                TipoObstaculo.Rejilla => (new Color(0.55f, 0.55f, 0.6f, 0.75f), "Rejilla"),
+                _ => (new Color(0.1f, 0.1f, 0.12f), "Charco"),
+            };
+            string vida = float.IsInfinity(o.vida) ? "" : $"\n{o.vida:0}";
+            float alto = o.tipo == TipoObstaculo.Contenedor ? u * 1.6f : o.tipo == TipoObstaculo.Charco ? u * 0.7f : u;
+            Caja(R(o.carril, o.y, anchoCarril * 0.85f, alto), col, nombre + vida);
+        }
+
+        foreach (var r in nivel.recogibles)
+        {
+            if (r.y > 14f) continue;
+            bool parpadeo = r.restante < 1.2f && Mathf.Repeat(Time.time * 6f, 1f) < 0.5f;
+            if (!parpadeo) Caja(R(r.carril, r.y, u * 1.6f, u * 1.1f), r.esVida ? new Color(0.9f, 0.35f, 0.5f) : new Color(0.3f, 0.6f, 0.95f), r.esVida ? "+1 vida" : "Mazo");
+        }
+
+        foreach (var b in nivel.balas) Caja(R(b.carril, b.y, u * 0.25f, u * 0.5f), new Color(1f, 0.9f, 0.3f));
+        foreach (var l in nivel.lanzados) Caja(R(l.x, l.y, u * 0.8f, u * 0.8f), new Color(0.3f, 0.6f, 0.95f), "M");
+
+        var at = nivel.ataque;
+        if (at != null)
+        {
+            if (at.aviso > 0f)
+            {
+                float p = 1f - at.aviso / at.avisoTotal; // parpadea cada vez más rápido
+                if (Mathf.Sin(p * p * 60f) > 0f) Caja(R(at.carril, 3f, anchoCarril * 0.8f, u * 1.4f), new Color(1f, 0.55f, 0f), "<b>¡PELIGRO!</b>");
+            }
+            else foreach (float y in at.ys)
+                if (y <= Nivel.YEnemigo) Caja(R(at.carril, y, at.alto ? anchoCarril * 0.8f : u * 0.7f, at.alto ? u * 1.6f : u * 0.9f), new Color(0.95f, 0.2f, 0.2f));
+        }
+
+        Caja(R(Nivel.XEnemigo, Nivel.YEnemigo, anchoCarril * 2.9f, u * 1.6f), new Color(0.85f, 0.45f, 0.2f), "Canchino");
+
+        if (nivel.estado == EstadoNivel.Perdido)
+            Caja(R(xMarcy, 0f, u * 3f, u * 3f), new Color(1f, 0.6f, 0.1f), "<b>¡BUM!</b>");
+        else
+        {
+            bool visible = nivel.invulnerable <= 0f || Mathf.Repeat(Time.time * 10f, 1f) < 0.5f;
+            float t = nivel.EnElAire ? 1.35f : 1f;
+            Color[] porVidas = { Color.white, new Color(1f, 0.5f, 0.3f), new Color(1f, 0.8f, 0.4f), new Color(0.6f, 0.9f, 1f) };
+            string estado = nivel.resbalon > 0f ? "resbala" : nivel.vidas == 2 ? "chispas" : nivel.vidas == 1 ? "humo" : "";
+            if (visible) Caja(R(xMarcy, 0f, u * 1.3f * t, u * 1.3f * t), porVidas[nivel.vidas], "Marcy" + (estado != "" ? "\n" + estado : ""));
+        }
+
+        // Interfaz: vida de Canchino, tiempo, vidas de Marcy, pausa y casillas.
+        GUI.skin.label.fontSize = letra;
+        GUI.skin.label.wordWrap = true;
+        GUI.contentColor = Color.white;
+        float m = letra * 0.8f;
+        var barra = new Rect(zona.x + m, zona.y + m, rPausa.x - zona.x - m * 2f, letra * 1.2f);
+        Caja(barra, new Color(0.1f, 0.1f, 0.1f));
+        float pct = nivel.vidaEnemigo / Nivel.VidaEnemigo;
+        Color colBarra = pct > 0.6f ? new Color(0.3f, 0.8f, 0.35f) : pct > 0.3f ? new Color(0.95f, 0.8f, 0.2f) : new Color(0.9f, 0.25f, 0.2f);
+        Caja(new Rect(barra.x, barra.y, barra.width * pct, barra.height), colBarra);
+        GUI.Label(barra, $"<b>{Mathf.CeilToInt(pct * 100f)}%</b>");
+        GUI.skin.label.fontSize = Mathf.Max(10, (int)(letra * 0.6f));
+        GUI.contentColor = new Color(0.05f, 0.05f, 0.08f);
+        for (int i = 0; i < 3; i++) // icono de Marcy por cada vida (provisional hasta tener su dibujo)
+            Caja(new Rect(barra.x + i * letra * 2f, barra.yMax + m * 0.5f, letra * 1.6f, letra * 1.6f),
+                i < nivel.vidas ? new Color(0.6f, 0.9f, 1f) : new Color(0.3f, 0.3f, 0.33f), "M");
+        GUI.skin.label.fontSize = letra;
+        GUI.contentColor = Color.white;
+        GUI.Label(new Rect(barra.center.x, barra.yMax + m * 0.3f, barra.width / 2f, letra * 1.6f), Tiempo(nivel.tiempo));
+        Caja(rPausa, new Color(0.3f, 0.3f, 0.33f), "<b>II</b>");
+
+        for (int i = 0; i < ObjetosEquipados; i++)
+        {
+            bool lleno = nivel.casillas[i];
+            GUI.contentColor = lleno ? Color.white : new Color(0.5f, 0.5f, 0.5f);
+            Caja(rCasillas[i], lleno ? new Color(0.25f, 0.45f, 0.75f) : new Color(0.3f, 0.3f, 0.32f), nivel.enMano == i ? "En la mano" : lleno ? "<b>¡Lanzar!</b>" : "Mazo");
+            GUI.contentColor = Color.white;
+        }
+    }
+}
