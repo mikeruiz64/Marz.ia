@@ -28,7 +28,9 @@
 ## Paso 4 · Diseño completo (actual)
 
 - [x] Estilo: 2D con dibujo cartoon (ni pixel art ni 3D); robot adorable. Dos tandas en pixel art descartadas — 2026-11-27
-- [ ] 🔴 Aspecto de Marcy: el usuario lo genera con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`) y lo trae para elegir
+- [x] Aspecto inicial de Marcy: blanco con partes azules de policía y estrella de policía en el pecho, sin ropa — 2026-11-27
+- [ ] 🔴 Forma exacta de Marcy: el usuario la genera con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`) y la trae para elegir
+- [ ] 🟡 Trajes para vestir a Marcy (p. ej. de detective): cuáles, cómo se consiguen y dónde se eligen (¿en el Arsenal?)
 - [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
 - [ ] 🟡 Diseño exacto de Canchino (raza sin caricatura) y sus ataques definitivos; luego su tutorial
 - [ ] 🟡 Interfaz (un poco al estilo de Bendy in Nightmare Run, sin copiarlo), sonido y resto de niveles

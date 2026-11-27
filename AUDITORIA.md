@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-023 — 2026-11-27 — Aspecto inicial de Marcy y trajes
+**Alcance:** el usuario define el aspecto base. · **Decisiones:** Marcy empieza sin ropa, blanco con partes azules de policía y una estrella de policía en el pecho; no hace falta que vista de detective; se le podrá vestir en el juego (p. ej. de detective). · **Acciones:** prompt cambiado (aspecto base, 4 variantes de forma, partes azules y color de ojos; prompt aparte para el traje de detective); CONTEXTO_PERSONAJE y PENDIENTES actualizados. · **Riesgos:** blanco con azul recuerda a un personaje conocido; para poder publicarlo, la cara, los ojos o la silueta deben distinguirlo bien. · **Estado:** abierto, a la espera de las imágenes.
+
 ## AUD-022 — 2026-11-27 — Estilo de Marcy
 **Alcance:** primeras propuestas de aspecto. · **Hallazgos:** dos tandas de 4 propuestas en pixel art (la segunda, en estilo robot adorable); el usuario descarta el pixel art y prefiere generar el personaje con ChatGPT o Gemini. · **Acciones:** propuestas y script borrados; prompts en `Arte/Marcy/prompt.md` (propuestas, hoja de personaje y poses), sin nombrar personajes existentes; estilo apuntado en CONTEXTO y CONTEXTO_PERSONAJE. · **Riesgos:** el arte con IA hay que declararlo en la tienda (paso 8); que las imágenes salgan con el mismo diseño entre poses. Corrección del usuario: el juego sigue siendo 2D; el estilo es dibujo cartoon 2D, no 3D (prompts cambiados). · **Estado:** abierto, a la espera de las imágenes.
 
