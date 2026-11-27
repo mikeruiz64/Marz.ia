@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-016 — 2026-11-27 — Temas del repositorio
+**Alcance:** poner temas en GitHub. · **Acciones:** temas `unity`, `android` y `endless-runner` puestos mediante la API de GitHub. · **Estado:** hecho.
+
 ## AUD-015 — 2026-11-27 — Descripción del repositorio
 **Alcance:** poner la descripción en GitHub. · **Acciones:** descripción puesta mediante la API de GitHub: "Juego 2D para móviles en vertical, de correr sin parar, con Marcy, un robot detective. Hecho en Unity 6." · **Estado:** hecho.
 
