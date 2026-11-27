@@ -37,7 +37,7 @@
 - [ ] 🟡 Tutorial de Canchino: nivel corto, opcional y fuera del canon, en la sección Tutoriales del menú (habrá más, uno por tipo de ataque). Se hace cuando estén sus ataques
 - [ ] 🟡 Ataques de Canchino: se definen cuando esté su diseño exacto (paso 4); los actuales son provisionales. Sin avisos de fase ni pistas de si se salta
 - [x] Ataques en 2 o 3 carriles a la vez, preparados para enemigos futuros (Canchino sigue con 1): el primero va al carril de Marcy, los demás al resto; con los 3 atacados uno se salta; nunca encierran a Marcy con los obstáculos — 2026-11-27
-- [x] El aviso de peligro sale en la fila de Marcy, en el carril atacado — 2026-11-27
+- [x] El aviso de peligro sale en la fila de Marcy, en el carril atacado (probado por el usuario: funciona bien) — 2026-11-27
 - [ ] 🔴 Que el usuario lo pruebe en el editor (Simulator) y en su Android
   - [x] Pruebas automáticas otra vez 10/10 y APK al día (sin cambios desde la última compilación) — 2026-11-27
   - [x] Instalado por USB y probado por el usuario en su móvil — 2026-11-27
