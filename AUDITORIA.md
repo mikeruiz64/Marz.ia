@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-014 — 2026-11-27 — README del repositorio
+**Alcance:** añadir un `README.md`. · **Acciones:** README con la idea del juego, los requisitos (Unity 6000.4.8f1 + Android), cómo abrir el proyecto, la estructura de carpetas y los enlaces a los documentos. · **Estado:** subido.
+
 ## AUD-013 — 2026-11-27 — Primera subida a GitHub
 **Alcance:** publicar el proyecto en https://github.com/mikeruiz64/Marz.ia. · **Hallazgos:** la carpeta `build/` (minúscula) no estaba ignorada; AUDITORIA nombraba el archivo de preferencias global. · **Acciones:** `/build/` añadida al `.gitignore`; texto corregido; `git init` en `main` y primer commit con `Assets/`, `Packages/`, `ProjectSettings/`, `Docs/` y los `.md`. · **Estado:** subido.
 
