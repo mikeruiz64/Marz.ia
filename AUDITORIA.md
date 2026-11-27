@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-015 — 2026-11-27 — Descripción del repositorio
+**Alcance:** poner la descripción en GitHub. · **Acciones:** descripción puesta mediante la API de GitHub: "Juego 2D para móviles en vertical, de correr sin parar, con Marcy, un robot detective. Hecho en Unity 6." · **Estado:** hecho.
+
 ## AUD-014 — 2026-11-27 — README del repositorio
 **Alcance:** añadir un `README.md`. · **Acciones:** README con la idea del juego, los requisitos (Unity 6000.4.8f1 + Android), cómo abrir el proyecto, la estructura de carpetas y los enlaces a los documentos. · **Estado:** subido.
 
