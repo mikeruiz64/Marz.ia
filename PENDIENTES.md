@@ -36,7 +36,8 @@
 - [x] Sin textos de ayuda en el nivel ("Toca la pantalla para lanzar" quitado) — 2026-11-27
 - [ ] 🟡 Tutorial de Canchino: nivel corto, opcional y fuera del canon, en la sección Tutoriales del menú (habrá más, uno por tipo de ataque). Se hace cuando estén sus ataques
 - [ ] 🟡 Ataques de Canchino: se definen cuando esté su diseño exacto (paso 4); los actuales son provisionales. Sin avisos de fase ni pistas de si se salta
-- [ ] 🟡 Ataques en varios carriles (con uno esquivable) para niveles futuros
+- [x] Ataques en 2 o 3 carriles a la vez, preparados para enemigos futuros (Canchino sigue con 1): el primero va al carril de Marcy, los demás al resto; con los 3 atacados uno se salta; nunca encierran a Marcy con los obstáculos — 2026-11-27
+- [x] El aviso de peligro sale en la fila de Marcy, en el carril atacado — 2026-11-27
 - [ ] 🔴 Que el usuario lo pruebe en el editor (Simulator) y en su Android
   - [x] Pruebas automáticas otra vez 10/10 y APK al día (sin cambios desde la última compilación) — 2026-11-27
   - [x] Instalado por USB y probado por el usuario en su móvil — 2026-11-27
@@ -98,3 +99,4 @@
 | 2026-11-27 | IA central: Central Lógica Artificial (CLA). Paso 1 cerrado |
 | 2026-11-27 | Paso 3: el usuario lo prueba en su móvil; selector de velocidad, la rejilla deja pasar el disparo inicial, objeto recto por su carril; pruebas 12/12 |
 | 2026-11-27 | Casillas con icono y "¡Lanzar!" en la mano, cambiar de objeto, objetos en el aire, bajar rápido, vida extra más larga; velocidad Normal; pruebas 15/15 |
+| 2026-11-27 | Aviso de peligro en la fila de Marcy; ataques en varios carriles preparados para el futuro; pruebas 18/18 |

@@ -40,13 +40,13 @@ public static class PruebasPrototipo
         var f = new Nivel(1);
         f.vidaEnemigo = Nivel.VidaEnemigo * 0.5f; bool fase2 = f.Fase == 2;
         f.vidaEnemigo = Nivel.VidaEnemigo * 0.2f;
-        f.ataque = new Ataque { carril = f.carril, alto = true };
+        f.ataque = new Ataque { carriles = { f.carril }, alto = true };
         f.ataque.ys.Add(0.2f);
         f.Saltar();
         f.Paso(1f / 60f);
         Comprobar(fase2 && f.Fase == 3 && f.vidas == 2, "fases por vida y el ataque alto de la fase 3 golpea aunque saltes");
         var g = new Nivel(1);
-        g.ataque = new Ataque { carril = g.carril };
+        g.ataque = new Ataque { carriles = { g.carril } };
         g.ataque.ys.Add(0.2f);
         g.Saltar();
         g.Paso(1f / 60f);
@@ -122,6 +122,50 @@ public static class PruebasPrototipo
         b2.Saltar(); b2.Paso(0.05f); b2.Bajar(); b2.Paso(Nivel.CaidaRapida + 0.01f);
         Comprobar(!b2.EnElAire, "deslizar abajo en el aire baja rápido al suelo");
 
+        // El aviso cae normalmente en el carril de Marcy.
+        var m = new Nivel(1);
+        m.CambiarCarril(1);
+        while (m.ataque == null) { m.obstaculos.Clear(); m.Paso(1f / 60f); }
+        Comprobar(m.ataque.carriles.Count == 1 && m.ataque.carriles[0] == m.carril, "el ataque apunta al carril de Marcy");
+
+        // Ataques en los 3 carriles (preparado para otros enemigos): en el carril bajo se salta, en los otros no.
+        bool Golpeado(int carrilMarcy)
+        {
+            var n = new Nivel(1);
+            n.carril = carrilMarcy;
+            n.vidaEnemigo = Nivel.VidaEnemigo * 0.2f;
+            n.ataque = new Ataque { carriles = { 0, 1, 2 }, bajo = 2, alto = true };
+            n.ataque.ys.Add(0.2f);
+            n.Saltar();
+            n.Paso(1f / 60f);
+            return n.vidas < 3;
+        }
+        Comprobar(!Golpeado(2) && Golpeado(0), "con los 3 carriles atacados, el carril bajo se salta");
+
+        // Con ataques de 2 y 3 carriles Marcy nunca queda encerrada: el bot sigue ganando.
+        var antes = (int[])Nivel.CarrilesFase.Clone();
+        Nivel.CarrilesFase[0] = 2; Nivel.CarrilesFase[1] = 3; Nivel.CarrilesFase[2] = 3;
+        int ganadas = 0;
+        bool siempreEscape = true;
+        for (int semilla = 1; semilla <= 10; semilla++)
+        {
+            var n = new Nivel(semilla);
+            Ataque visto = null;
+            Simular(n, x =>
+            {
+                Bot(x);
+                if (x.ataque != null && x.ataque != visto)
+                {
+                    visto = x.ataque;
+                    siempreEscape &= x.ataque.carriles.Count < 3 || x.ataque.bajo >= 0;
+                    siempreEscape &= x.ataque.carriles.Count == x.ataque.carriles.Distinct().Count();
+                }
+            }, 600f);
+            if (n.estado == EstadoNivel.Ganado) ganadas++;
+        }
+        System.Array.Copy(antes, Nivel.CarrilesFase, antes.Length);
+        Comprobar(siempreEscape && ganadas == 10, $"con ataques de 2 y 3 carriles siempre hay escape ({ganadas}/10)");
+
         Debug.Log(fallos == 0 ? "[OK] Todas las pruebas pasan" : $"[FALLO] {fallos} pruebas fallan");
         if (Application.isBatchMode) EditorApplication.Exit(fallos == 0 ? 0 : 1);
     }
@@ -153,7 +197,7 @@ public static class PruebasPrototipo
             foreach (var o in n.obstaculos)
                 if (o.carril == c && o.y > -0.7f && o.y < 2.5f) return true;
             var a = n.ataque;
-            return a != null && a.carril == c && a.ys.Any(y => y > -0.7f);
+            return a != null && a.carriles.Contains(c) && !a.SeSalta(c) && a.ys.Any(y => y > -0.7f);
         }
 
         var vida = n.recogibles.FirstOrDefault(x => x.esVida);
@@ -162,5 +206,8 @@ public static class PruebasPrototipo
         if (!Peligro(objetivo)) destino = objetivo;
         else if (Peligro(n.carril)) for (int c = 0; c < 3; c++) if (!Peligro(c)) { destino = c; break; }
         while (n.carril != destino && n.resbalon <= 0f) n.CambiarCarril(destino > n.carril ? 1 : -1);
+        // Los proyectiles que se pueden saltar, saltando.
+        var at = n.ataque;
+        if (at != null && at.aviso <= 0f && at.carriles.Contains(n.carril) && at.ys.Any(y => y > 0.6f && y < 2f)) n.Saltar();
     }
 }

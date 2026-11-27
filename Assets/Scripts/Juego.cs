@@ -254,10 +254,20 @@ public class Juego : MonoBehaviour
             if (at.aviso > 0f)
             {
                 float p = 1f - at.aviso / at.avisoTotal; // parpadea cada vez más rápido
-                if (Mathf.Sin(p * p * 60f) > 0f) Caja(R(at.carril, 3f, anchoCarril * 0.8f, u * 1.4f), new Color(1f, 0.55f, 0f), "<b>¡PELIGRO!</b>");
+                // En la fila de Marcy, debajo de ella; el texto, por encima para que no lo tape.
+                if (Mathf.Sin(p * p * 60f) > 0f)
+                    foreach (int c in at.carriles)
+                    {
+                        Caja(R(c, 0f, anchoCarril * 0.9f, u * 2.6f), new Color(1f, 0.55f, 0f));
+                        GUI.Label(R(c, 0.95f, anchoCarril * 0.9f, u * 0.8f), "<b>¡PELIGRO!</b>");
+                    }
             }
-            else foreach (float y in at.ys)
-                if (y <= Nivel.YEnemigo) Caja(R(at.carril, y, at.alto ? anchoCarril * 0.8f : u * 0.7f, at.alto ? u * 1.6f : u * 0.9f), new Color(0.95f, 0.2f, 0.2f));
+            else foreach (int c in at.carriles)
+                foreach (float y in at.ys)
+                {
+                    bool alto = !at.SeSalta(c);
+                    if (y <= Nivel.YEnemigo) Caja(R(c, y, alto ? anchoCarril * 0.8f : u * 0.7f, alto ? u * 1.6f : u * 0.9f), new Color(0.95f, 0.2f, 0.2f));
+                }
         }
 
         Caja(R(Nivel.XEnemigo, Nivel.YEnemigo, anchoCarril * 2.9f, u * 1.6f), new Color(0.85f, 0.45f, 0.2f), "Canchino");

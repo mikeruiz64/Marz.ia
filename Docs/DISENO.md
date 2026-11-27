@@ -63,7 +63,7 @@
 - **Solo vertical**, corriendo hacia arriba con Canchino delante. Sin duración mínima ni máxima; se cuenta el **tiempo** y se guarda el **récord** (para el expediente).
 - **Escenario: un callejón** con sus obstáculos típicos.
 - **Canchino:** perro de **raza china** (que se note que es de China, sin caricatura de rasgos). Criminal de bajo nivel, **robo de banco**. **Ocupa siempre los 3 carriles** (corregido por el usuario): no cambia de carril y cualquier disparo le da salvo que lo pare un escudo.
-- **Ataque:** lanza proyectiles hacia atrás por un carril; antes aparece en ese carril una **advertencia de peligro que parpadea cada vez más rápido**.
+- **Ataque:** lanza proyectiles hacia atrás por un carril; antes aparece en ese carril una **advertencia de peligro que parpadea cada vez más rápido**. La advertencia sale **en la fila de Marcy** (debajo de ella) y el ataque va **normalmente a su carril** (decidido por el usuario, 2026-11-27).
 - **Barra de vida** de Canchino arriba de la pantalla; solo con el disparo tardaría unos 90 s.
 - **Marcy:** 3 vidas, cada golpe quita una. **Vida extra** que aparece en algún sitio al que hay que ir y desaparece a los pocos segundos (4,5 s; antes 3).
 

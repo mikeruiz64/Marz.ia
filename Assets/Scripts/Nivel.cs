@@ -9,8 +9,10 @@ public enum EstadoNivel { Jugando, Ganado, Perdido }
 public class Obstaculo { public TipoObstaculo tipo; public int carril; public float y; public float vida; public int fila; public bool pisado; }
 public class Bala { public int carril; public float y; }
 public class Recogible { public bool esVida, alto; public int carril; public float y; public float restante; }
-// Proyectiles de un ataque: todos por el mismo carril. Los que están por encima de Canchino aún no han salido (ráfaga).
-public class Ataque { public int carril; public float aviso, avisoTotal; public bool alto; public List<float> ys = new(); }
+// Proyectiles de un ataque: uno por carril atacado, a la misma altura. Los que están por encima de Canchino aún no han salido (ráfaga).
+// Si es alto, en el carril "bajo" se puede saltar igualmente (para no encerrar a Marcy cuando se atacan los 3).
+public class Ataque { public List<int> carriles = new(); public int bajo = -1; public float aviso, avisoTotal; public bool alto; public List<float> ys = new();
+    public bool SeSalta(int c) => !alto || c == bajo; }
 public class Lanzado { public float x, y; }
 
 public class Nivel
@@ -30,6 +32,7 @@ public class Nivel
     public static readonly float[] AvisoFase = { 1.5f, 1.1f, 0.9f };
     public static readonly float[] VelFase = { 10f, 12f, 13f };
     public static readonly int[] RafagaFase = { 1, 2, 1 };
+    public static readonly int[] CarrilesFase = { 1, 1, 1 }; // Canchino ataca un carril; otros enemigos podrán usar 2 o 3
     public static readonly float[] EsperaMinFase = { 4f, 3f, 2.5f }, EsperaMaxFase = { 6f, 4.5f, 3.5f };
     public const float SeparacionRafaga = 4f;
     public const float DuracionSalto = 0.6f;
@@ -200,9 +203,14 @@ public class Nivel
         recogibles.Add(new Recogible { esVida = true, carril = otros[rnd.Next(otros.Count)], y = YVidaExtra, restante = DuracionVidaExtra });
     }
 
-    // Un carril vale para atacar si en cada fila que queda por delante sigue habiendo un carril libre distinto de él.
-    public bool CarrilDeAtaqueValido(int c)
+    // Un ataque vale si en cada fila que queda por delante hay un carril libre por el que escapar:
+    // uno no atacado o el carril "bajo" (cuando se atacan los 3). Así Marcy nunca queda encerrada.
+    public bool AtaqueValido(List<int> atacados, int bajo)
     {
+        bool Escape(int l) => !atacados.Contains(l) || l == bajo;
+        bool alguno = false;
+        for (int l = 0; l < 3; l++) alguno |= Escape(l);
+        if (!alguno) return false;
         var porFila = new Dictionary<int, HashSet<int>>();
         foreach (var o in obstaculos)
         {
@@ -213,7 +221,7 @@ public class Nivel
         foreach (var ocupados in porFila.Values)
         {
             bool salida = false;
-            for (int l = 0; l < 3; l++) if (l != c && !ocupados.Contains(l)) salida = true;
+            for (int l = 0; l < 3; l++) if (Escape(l) && !ocupados.Contains(l)) salida = true;
             if (!salida) return false;
         }
         return true;
@@ -225,12 +233,10 @@ public class Nivel
         {
             tAtaque -= dt;
             if (tAtaque > 0f) return;
-            int elegido = -1;
-            if (CarrilDeAtaqueValido(carril)) elegido = carril;
-            else for (int c = 0; c < 3 && elegido < 0; c++) if (CarrilDeAtaqueValido(c)) elegido = c;
-            if (elegido < 0) { tAtaque = 0.5f; return; }
             int f = Fase - 1;
-            ataque = new Ataque { carril = elegido, aviso = AvisoFase[f], avisoTotal = AvisoFase[f], alto = Fase == 3 };
+            var (atacados, bajo) = ElegirCarriles(CarrilesFase[f]);
+            if (atacados == null) { tAtaque = 0.5f; return; }
+            ataque = new Ataque { carriles = atacados, bajo = bajo, aviso = AvisoFase[f], avisoTotal = AvisoFase[f], alto = Fase == 3 };
             for (int i = 0; i < RafagaFase[f]; i++) ataque.ys.Add(YEnemigo + i * SeparacionRafaga);
             tAtaque = Azar(EsperaMinFase[f], EsperaMaxFase[f]);
             return;
@@ -241,11 +247,27 @@ public class Nivel
         {
             float y = ataque.ys[i] - vel * dt;
             // El proyectil alto (fase 3) no se puede saltar: hay que cambiar de carril.
-            if (ataque.carril == carril && Math.Abs(y) < RadioChoque && (!EnElAire || ataque.alto)) { Golpe(null); ataque.ys.RemoveAt(i); }
+            if (ataque.carriles.Contains(carril) && Math.Abs(y) < RadioChoque && (!EnElAire || !ataque.SeSalta(carril))) { Golpe(null); ataque.ys.RemoveAt(i); }
             else if (y < -3f) ataque.ys.RemoveAt(i);
             else ataque.ys[i] = y;
         }
         if (ataque.ys.Count == 0) ataque = null;
+    }
+
+    // Normalmente el primer carril atacado es el de Marcy; los demás, el resto. Con los 3 atacados, uno es "bajo"
+    // (se salta), mejor otro que el de Marcy. Si así no hay escape, se prueba empezando por otro carril.
+    (List<int>, int) ElegirCarriles(int n)
+    {
+        var orden = new List<int> { carril };
+        foreach (int c in Sacar(new List<int> { 0, 1, 2 }, 3)) if (c != carril) orden.Add(c);
+        foreach (int primero in orden)
+        {
+            var atacados = new List<int> { primero };
+            foreach (int c in orden) if (atacados.Count < n && c != primero) atacados.Add(c);
+            if (n < 3) { if (AtaqueValido(atacados, -1)) return (atacados, -1); continue; }
+            for (int k = orden.Count - 1; k >= 0; k--) if (AtaqueValido(atacados, orden[k])) return (atacados, orden[k]);
+        }
+        return (null, -1);
     }
 
     void Disparar(float dt)
