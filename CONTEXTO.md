@@ -47,7 +47,7 @@ Videojuego **2D** en **Unity 6**, **solo para móviles** y **en vertical**. Se l
 
 ## Paso actual
 
-**Paso 3 · Prototipo**: el nivel 1 en gris, jugable en el móvil. Se cierra cuando **5 personas lo jueguen y sea divertido**; si no, se vuelve al paso 2.
+**Paso 3 · Prototipo**: el nivel 1 en gris, jugable en el móvil. Se cierra cuando **el usuario lo da por divertido**; si no, se vuelve al paso 2. Sin prueba con otras personas en este paso: las pruebas con gente son las del paso 7 (decidido por el usuario, 2026-11-27).
 
 Pasos cerrados por el usuario: **1 · Idea** y **2 · Diseño esencial** (ambos el 2026-11-27). Lo escrito aquí y en `Docs/DISENO.md` está aprobado salvo lo marcado como propuesta o pendiente.
 

@@ -17,7 +17,7 @@ Se avanza **un paso cada vez**: no se empieza el siguiente hasta que el usuario 
 |---|---|---|
 | Idea | 1. Concepto, género, historia y alcance | El usuario lo aprueba y no hay contradicciones |
 | Diseño | 2. Diseño esencial: mecánicas, controles táctiles y un nivel en gris, sin arte final | Se puede construir sin inventar nada |
-| Diseño | 3. Prototipo: el primer nivel en gris en el móvil | 5 personas lo juegan y es divertido; si no, se vuelve al 2 |
+| Diseño | 3. Prototipo: el primer nivel en gris en el móvil | El usuario lo da por divertido; si no, se vuelve al 2 (sin prueba con otras personas: esa es la del paso 7) |
 | Diseño | 4. Diseño completo: arte, Marcy, niveles, sonido e interfaz | Está definido lo necesario para producir |
 | Desarrollo | 5. Nivel de muestra con calidad final | Sirve de modelo y se sabe cuánto cuesta cada nivel |
 | Desarrollo | 6. El resto, zona a zona, probando cada una | Se juega de principio a fin |

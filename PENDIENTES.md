@@ -50,7 +50,8 @@
   - [x] El objeto lanzado sale recto por el carril de Marcy (no va al centro del enemigo) — 2026-11-27
 - [ ] 🔴 Afinar ajustes jugando (velocidad, vidas de obstáculos, multiplicador del mazo ×15, frecuencia de ataques)
 - [x] La rejilla deja pasar el disparo inicial; si para o no depende del grosor de cada disparo — 2026-11-27
-- [ ] 🔴 5 personas lo juegan (se deja para después, decidido por el usuario el 2026-11-27)
+- [x] Se quita la prueba con 5 personas del paso 3: las pruebas con gente son las del paso 7 (decidido por el usuario) — 2026-11-27
+- [ ] 🔴 El usuario da el prototipo por divertido y cierra el paso 3
 - [ ] 🟡 Paso 4: buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
 - [ ] 🟢 Idea del usuario: velocidades distintas con ciertos enemigos o jefes futuros
 - [x] Casilla llena con el icono del objeto en color; en la mano dice "¡Lanzar!" y tocarla lo lanza; con varios objetos se puede cambiar el de la mano — 2026-11-27

@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-020 — 2026-11-27 — Cierre del paso 3 sin prueba con 5 personas
+**Alcance:** el usuario cree que aún no es momento de probar con otras personas y que eso es parte de las pruebas. · **Decisión del usuario:** se quita la prueba con 5 personas del paso 3; el paso se cierra cuando él lo da por divertido. Las pruebas con gente quedan solo en el paso 7 (10 personas). · **Acciones:** criterio cambiado en INSTRUCCIONES, CONTEXTO y PENDIENTES. · **Riesgos:** nadie de fuera juega antes del paso 7; si el juego no engancha a otros, se sabrá después de hacer el arte y los niveles. · **Estado:** cerrado.
+
 ## AUD-019 — 2026-11-27 — Aviso en Marcy y ataques en varios carriles
 **Alcance:** pedido del usuario: el aviso de peligro donde está Marcy y ataques de 2 o 3 a la vez sin encerrarla. · **Decisiones del usuario:** el aviso sale en la fila de Marcy, debajo de ella; los ataques múltiples quedan preparados para enemigos futuros y Canchino sigue con uno (`CarrilesFase = {1,1,1}`). · **Cambios:** `Ataque` pasa a tener una lista de carriles y un carril "bajo" que se salta aunque el ataque sea alto; el primer carril es el de Marcy, los demás el resto; `AtaqueValido` exige en cada fila de obstáculos un carril libre que no esté atacado (o el bajo), y si empezando por Marcy no hay escape se prueba con otro carril. El bot de las pruebas ahora salta los proyectiles que se saltan. · **Pruebas:** 18/18 [OK] (tres nuevas: el ataque apunta a Marcy; el carril bajo se salta; con ataques de 2 y 3 carriles el bot gana 10/10). Simulación: primer ataque a los 3 s y luego cada ~7 s, casi siempre al carril de Marcy. APK instalado y aviso comprobado con captura en el móvil. · **Riesgos:** el texto "¡PELIGRO!" va encima de Marcy y su caja la tapa en parte; con arte se verá de otra forma. · **Estado:** cerrado; el usuario lo probó en su móvil y funciona bien.
 
