@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-021 — 2026-11-27 — Paso 3 cerrado
+**Alcance:** el usuario da el prototipo por divertido. · **Acciones:** paso 3 cerrado en CONTEXTO y PENDIENTES; paso actual: 4 · Diseño completo, con sus primeras tareas (estilo de arte y aspecto de Marcy, animación de cambio de carril, diseño y ataques de Canchino, interfaz, sonido y niveles). · **Estado:** cerrado.
+
 ## AUD-020 — 2026-11-27 — Cierre del paso 3 sin prueba con 5 personas
 **Alcance:** el usuario cree que aún no es momento de probar con otras personas y que eso es parte de las pruebas. · **Decisión del usuario:** se quita la prueba con 5 personas del paso 3; el paso se cierra cuando él lo da por divertido. Las pruebas con gente quedan solo en el paso 7 (10 personas). · **Acciones:** criterio cambiado en INSTRUCCIONES, CONTEXTO y PENDIENTES. · **Riesgos:** nadie de fuera juega antes del paso 7; si el juego no engancha a otros, se sabrá después de hacer el arte y los niveles. · **Estado:** cerrado.
 

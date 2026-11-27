@@ -25,7 +25,14 @@
 - [x] En horizontal se lanza deslizando hacia el enemigo; un objeto tocado no se puede guardar — 2026-11-27
 - [x] **Paso 2 · Diseño esencial cerrado** por el usuario — 2026-11-27
 
-## Paso 3 · Prototipo (actual)
+## Paso 4 · Diseño completo (actual)
+
+- [ ] 🔴 Estilo de arte (se probó pixel art, sin decidir) y aspecto de Marcy: propuestas en `Arte/Marcy/revision`
+- [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
+- [ ] 🟡 Diseño exacto de Canchino (raza sin caricatura) y sus ataques definitivos; luego su tutorial
+- [ ] 🟡 Interfaz (un poco al estilo de Bendy in Nightmare Run, sin copiarlo), sonido y resto de niveles
+
+## Paso 3 · Prototipo (cerrado)
 
 - [x] Nivel 1 en gris jugable: carriles, toques, disparo, mazo, ataques con aviso, escudos, charco, vidas, vida extra, tiempo, preparación, pausa, victoria y derrota — 2026-11-27
 - [x] Pruebas automáticas (8/8): reglas de las filas, bot gana 10/10 en 76-130 s, charco, casillas, escudos — 2026-11-27
@@ -48,11 +55,10 @@
   - [x] ¿Algo se siente raro al tocar o deslizar? Algo, quizá por ser un cubo: ver la animación de cambio de carril en el paso 4 — 2026-11-27
   - [x] ¿Va fluido? Sí, por ahora — 2026-11-27
   - [x] El objeto lanzado sale recto por el carril de Marcy (no va al centro del enemigo) — 2026-11-27
-- [ ] 🔴 Afinar ajustes jugando (velocidad, vidas de obstáculos, multiplicador del mazo ×15, frecuencia de ataques)
+- [x] Ajustes afinados jugando por el usuario; se seguirán retocando si hace falta — 2026-11-27
 - [x] La rejilla deja pasar el disparo inicial; si para o no depende del grosor de cada disparo — 2026-11-27
 - [x] Se quita la prueba con 5 personas del paso 3: las pruebas con gente son las del paso 7 (decidido por el usuario) — 2026-11-27
-- [ ] 🔴 El usuario da el prototipo por divertido y cierra el paso 3
-- [ ] 🟡 Paso 4: buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
+- [x] **Paso 3 · Prototipo cerrado** por el usuario: es divertido — 2026-11-27
 - [ ] 🟢 Idea del usuario: velocidades distintas con ciertos enemigos o jefes futuros
 - [x] Casilla llena con el icono del objeto en color; en la mano dice "¡Lanzar!" y tocarla lo lanza; con varios objetos se puede cambiar el de la mano — 2026-11-27
 - [x] Objetos del suelo que no se cogen saltando y objetos en el aire que solo se cogen saltando (40 %) — 2026-11-27
@@ -101,3 +107,4 @@
 | 2026-11-27 | Paso 3: el usuario lo prueba en su móvil; selector de velocidad, la rejilla deja pasar el disparo inicial, objeto recto por su carril; pruebas 12/12 |
 | 2026-11-27 | Casillas con icono y "¡Lanzar!" en la mano, cambiar de objeto, objetos en el aire, bajar rápido, vida extra más larga; velocidad Normal; pruebas 15/15 |
 | 2026-11-27 | Aviso de peligro en la fila de Marcy; ataques en varios carriles preparados para el futuro; pruebas 18/18 |
+| 2026-11-27 | Paso 3 cerrado por el usuario; empieza el paso 4 · Diseño completo |
