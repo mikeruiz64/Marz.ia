@@ -8,7 +8,7 @@
 
 Videojuego **2D** en **Unity 6**, **solo para móviles** y **en vertical**. Se llama **Marz.IA** (decidido por el usuario el 2026-11-27; antes "Marzia.la" y "Marzia.IA"). La carpeta se llama `Marz.IA` (antes `Marzia.la`, renombrada el 2026-11-27).
 
-**Género:** juego de correr sin parar (*auto-runner* / *endless runner*). El protagonista corre solo. Unas zonas son de plataformas de perfil (como *Mario Run*) y otras de carriles con deslizamientos del dedo (como *Subway Surfers*). Usa **las 4 direcciones**: según el tramo, el camino va hacia arriba, abajo, izquierda o derecha de la pantalla, pero sin llegar a ser un laberinto. **Estilo:** **no** pixel art (descartado por el usuario el 2026-11-27); Marcy como robot adorable en 3D estilizado, generado por el usuario con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`).
+**Género:** juego de correr sin parar (*auto-runner* / *endless runner*). El protagonista corre solo. Unas zonas son de plataformas de perfil (como *Mario Run*) y otras de carriles con deslizamientos del dedo (como *Subway Surfers*). Usa **las 4 direcciones**: según el tramo, el camino va hacia arriba, abajo, izquierda o derecha de la pantalla, pero sin llegar a ser un laberinto. **Estilo:** **no** pixel art (descartado por el usuario el 2026-11-27); **2D con dibujo cartoon** (no 3D, decidido por el usuario el 2026-11-27); Marcy como robot adorable, generado por el usuario con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`).
 
 **Historia (del usuario, 2026-11-27):**
 - Marcy es un **robot detective** que caza criminales que han roto la **ley universal**: actúa en muchos planetas y galaxias.

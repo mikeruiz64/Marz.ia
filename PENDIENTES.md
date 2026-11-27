@@ -27,7 +27,7 @@
 
 ## Paso 4 · Diseño completo (actual)
 
-- [x] Estilo: no pixel art; robot adorable en 3D estilizado. Dos tandas en pixel art descartadas — 2026-11-27
+- [x] Estilo: 2D con dibujo cartoon (ni pixel art ni 3D); robot adorable. Dos tandas en pixel art descartadas — 2026-11-27
 - [ ] 🔴 Aspecto de Marcy: el usuario lo genera con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`) y lo trae para elegir
 - [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
 - [ ] 🟡 Diseño exacto de Canchino (raza sin caricatura) y sus ataques definitivos; luego su tutorial
