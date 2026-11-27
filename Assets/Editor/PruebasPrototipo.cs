@@ -60,7 +60,7 @@ public static class PruebasPrototipo
         c.CambiarCarril(1);
         Comprobar(c.enMano < 0 && !c.casillas[0] && c.carril == 1 && c.vidas == 3, "el charco tira el objeto y no deja cambiar de carril");
 
-        // Recoger el mazo rellena la casilla vacía; un objeto tocado no se guarda.
+        // Recoger el mazo rellena la casilla vacía; tocar dos veces la casilla lo lanza.
         var r = new Nivel(1);
         r.TocarCasilla(0); r.TocarCasilla(0); r.Lanzar();
         r.recogibles.Add(new Recogible { carril = r.carril, y = 0f, restante = 5f });
@@ -96,6 +96,31 @@ public static class PruebasPrototipo
         bool recto = true;
         for (int i = 0; i < 60 && t.lanzados.Count > 0; i++) { t.Paso(1f / 60f); recto &= t.lanzados.All(l => l.x == 0); }
         Comprobar(recto && t.lanzados.Count == 0 && t.vidaEnemigo <= Nivel.VidaEnemigo - Nivel.MultObjeto, "el objeto sube recto por su carril y acierta");
+
+        // Con dos objetos se puede cambiar de elección; tocar la casilla del que está en la mano lo lanza.
+        var s = new Nivel(1);
+        s.casillas[1] = true;
+        s.TocarCasilla(0); s.TocarCasilla(1);
+        bool cambiado = s.enMano == 1 && s.casillas[0] && !s.casillas[1] && s.lanzados.Count == 0;
+        s.TocarCasilla(1);
+        Comprobar(cambiado && s.enMano < 0 && s.lanzados.Count == 1 && s.casillas[0], "cambiar de objeto en la mano y lanzarlo tocando su casilla");
+
+        // Objetos en el suelo: saltando no se cogen. En el aire: solo saltando.
+        bool Coge(bool alto, bool saltando)
+        {
+            var n = new Nivel(1);
+            n.casillas[0] = false;
+            n.recogibles.Add(new Recogible { carril = n.carril, y = 0f, restante = 5f, alto = alto });
+            if (saltando) n.Saltar();
+            n.Paso(0.01f);
+            return n.casillas[0];
+        }
+        Comprobar(Coge(false, false) && !Coge(false, true) && Coge(true, true) && !Coge(true, false), "los objetos del suelo no se cogen saltando y los del aire solo saltando");
+
+        // Deslizar abajo en el aire: baja enseguida.
+        var b2 = new Nivel(1);
+        b2.Saltar(); b2.Paso(0.05f); b2.Bajar(); b2.Paso(Nivel.CaidaRapida + 0.01f);
+        Comprobar(!b2.EnElAire, "deslizar abajo en el aire baja rápido al suelo");
 
         Debug.Log(fallos == 0 ? "[OK] Todas las pruebas pasan" : $"[FALLO] {fallos} pruebas fallan");
         if (Application.isBatchMode) EditorApplication.Exit(fallos == 0 ? 0 : 1);

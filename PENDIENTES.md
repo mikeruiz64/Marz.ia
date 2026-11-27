@@ -41,7 +41,7 @@
   - [x] Pruebas automáticas otra vez 10/10 y APK al día (sin cambios desde la última compilación) — 2026-11-27
   - [x] Instalado por USB y probado por el usuario en su móvil — 2026-11-27
 - [ ] 🔴 Preguntas para afinar (se responden mientras se avanza en el paso 3):
-  - [~] ¿Va muy rápido o muy lento? Se nota bien; el usuario quiere comparar: selector provisional Lenta (×0,8) / Normal / Rápida (×1,25) en la preparación. El récord solo cuenta en Normal. Quitar el selector al decidir
+  - [x] ¿Va muy rápido o muy lento? Comparado con Lenta y Rápida: se queda la Normal y se quita el selector — 2026-11-27
   - [x] ¿Canchino tarda mucho o poco en caer? Bien por ahora; más adelante se compara con otros enemigos — 2026-11-27
   - [x] ¿Los ataques se ven venir a tiempo? Sí — 2026-11-27
   - [x] ¿Algo se siente raro al tocar o deslizar? Algo, quizá por ser un cubo: ver la animación de cambio de carril en el paso 4 — 2026-11-27
@@ -51,6 +51,11 @@
 - [x] La rejilla deja pasar el disparo inicial; si para o no depende del grosor de cada disparo — 2026-11-27
 - [ ] 🔴 5 personas lo juegan (se deja para después, decidido por el usuario el 2026-11-27)
 - [ ] 🟡 Paso 4: buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
+- [ ] 🟢 Idea del usuario: velocidades distintas con ciertos enemigos o jefes futuros
+- [x] Casilla llena con el icono del objeto en color; en la mano dice "¡Lanzar!" y tocarla lo lanza; con varios objetos se puede cambiar el de la mano — 2026-11-27
+- [x] Objetos del suelo que no se cogen saltando y objetos en el aire que solo se cogen saltando (40 %) — 2026-11-27
+- [x] Deslizar abajo en el aire baja rápido al suelo — 2026-11-27
+- [x] La vida extra dura 4,5 s (antes 3) — 2026-11-27
 
 ## Paso 2 · Diseño esencial (cerrado)
 - [ ] 🟡 Vida extra en horizontal
@@ -92,3 +97,4 @@
 | 2026-11-27 | Historia, persecuciones, libro y expedientes; el juego pasa a llamarse Marz.IA y el robot Marz |
 | 2026-11-27 | IA central: Central Lógica Artificial (CLA). Paso 1 cerrado |
 | 2026-11-27 | Paso 3: el usuario lo prueba en su móvil; selector de velocidad, la rejilla deja pasar el disparo inicial, objeto recto por su carril; pruebas 12/12 |
+| 2026-11-27 | Casillas con icono y "¡Lanzar!" en la mano, cambiar de objeto, objetos en el aire, bajar rápido, vida extra más larga; velocidad Normal; pruebas 15/15 |

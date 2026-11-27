@@ -17,7 +17,10 @@
 - Arma trasera: se desbloquea tras el primer nivel de persecución.
 - **Lanzar un objeto (corregido por el usuario, 2026-11-27):** tocar la casilla del objeto → Marcy **deja de disparar** y lo lleva en la mano → **tocar otra vez cualquier parte de la pantalla** para lanzarlo → vuelve a disparar. Mientras lo lleva puede seguir cambiando de carril y saltando.
 - **En horizontal:** tocar la casilla → **deslizar hacia el enemigo** para lanzarlo (tocar la pantalla sigue siendo saltar).
-- **No se puede guardar** un objeto ya tocado: una vez en la mano hay que lanzarlo (o se pierde en un charco).
+- **No se puede guardar** un objeto ya tocado: una vez en la mano hay que lanzarlo (o se pierde en un charco). **Sí se puede cambiar** por otro: tocar otra casilla llena cambia el de la mano y el anterior vuelve a su casilla (decidido por el usuario, 2026-11-27).
+- Con el objeto en la mano su casilla dice **"¡Lanzar!"** y tocarla también lo lanza (además de tocar cualquier otro sitio).
+- **Recoger objetos (2026-11-27):** los del suelo no se cogen saltando; algunos salen **en el aire** y solo se cogen saltando (pasar por debajo no los coge).
+- **Bajar rápido:** en el aire, deslizar hacia abajo hace caer enseguida al suelo.
 
 
 ## 2. Pantallas
@@ -26,7 +29,7 @@
 2. **Arsenal:** elegir el disparo y los 3 objetos.
 3. **Selección de niveles:** con el aviso de historia actualizada.
 4. **Preparación** (aprobada): el enemigo del nivel con un botón a su expediente, el disparo y los objetos que lleva (**solo se ven**: para cambiarlos hay que volver al Arsenal) y el botón para empezar. Botón: **"¡Atrápalo!"**.
-5. **Juego:** vidas de Marcy como **iconos de Marcy** (no barra), barra de vida del enemigo **con porcentaje** que cambia de color (verde > 60 %, amarillo > 30 %, rojo), casillas que dicen **"¡Lanzar!"** cuando tienen objeto, casillas de objetos, advertencias de peligro, **tiempo** y pausa. Referencia de interfaz del usuario: inspirarse *un poco* en Bendy in Nightmare Run (sin copiarlo).
+5. **Juego:** vidas de Marcy como **iconos de Marcy** (no barra), barra de vida del enemigo **con porcentaje** que cambia de color (verde > 60 %, amarillo > 30 %, rojo), casillas con el **icono del objeto en color** cuando lo tienen y **"¡Lanzar!"** cuando está en la mano (cambiado por el usuario, 2026-11-27), casillas de objetos, advertencias de peligro, **tiempo** y pausa. Referencia de interfaz del usuario: inspirarse *un poco* en Bendy in Nightmare Run (sin copiarlo).
 6. **Pausa:** Continuar, Reiniciar, Menú.
 7. **Victoria:** la derrota del enemigo (siempre igual), el tiempo y el **récord**, y lo desbloqueado. Los avisos **"Nuevo expediente"** e **"Historia actualizada"** no salen aquí: aparecen como **notificación al volver al menú**.
 8. **Derrota:** Marcy explota; Reintentar o Menú.
@@ -62,7 +65,7 @@
 - **Canchino:** perro de **raza china** (que se note que es de China, sin caricatura de rasgos). Criminal de bajo nivel, **robo de banco**. **Ocupa siempre los 3 carriles** (corregido por el usuario): no cambia de carril y cualquier disparo le da salvo que lo pare un escudo.
 - **Ataque:** lanza proyectiles hacia atrás por un carril; antes aparece en ese carril una **advertencia de peligro que parpadea cada vez más rápido**.
 - **Barra de vida** de Canchino arriba de la pantalla; solo con el disparo tardaría unos 90 s.
-- **Marcy:** 3 vidas, cada golpe quita una. **Vida extra** que aparece en algún sitio al que hay que ir y desaparece a los pocos segundos.
+- **Marcy:** 3 vidas, cada golpe quita una. **Vida extra** que aparece en algún sitio al que hay que ir y desaparece a los pocos segundos (4,5 s; antes 3).
 
 **Aprobado:** obstáculos del callejón (sección 4).
 

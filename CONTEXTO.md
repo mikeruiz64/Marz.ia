@@ -39,7 +39,8 @@ Videojuego **2D** en **Unity 6**, **solo para móviles** y **en vertical**. Se l
 |---|---|---|
 | Cambiar de carril | deslizar izquierda / derecha | deslizar arriba / abajo |
 | Saltar | deslizar arriba | tocar la pantalla |
-| Lanzar objeto | tocar su casilla (abajo, 3 casillas): deja de disparar; tocar otra vez cualquier parte de la pantalla: lo lanza solo al enemigo, esté delante o detrás, sin fallar, y vuelve a disparar | tocar su casilla (deja de disparar) y deslizar hacia el enemigo (izquierda o derecha), también si está detrás; arriba o abajo cambia de carril. Un objeto tocado no se puede guardar |
+| Bajar rápido (en el aire) | deslizar abajo | por definir |
+| Lanzar objeto | tocar su casilla (abajo, 3 casillas): deja de disparar; tocar otra vez cualquier parte de la pantalla: lo lanza solo al enemigo, esté delante o detrás, sin fallar, y vuelve a disparar | tocar su casilla (deja de disparar) y deslizar hacia el enemigo (izquierda o derecha), también si está detrás; arriba o abajo cambia de carril. Un objeto tocado no se puede guardar, pero sí cambiar por otro |
 - La posición del enemigo depende del nivel y de la dirección de la carrera (se verá más adelante). **Por defecto, nivel 1:** el enemigo va delante, a cierta distancia, y Marcy corre hacia él, hacia arriba de la pantalla.
 
 **Protagonista:** un robot llamado **Marz** (de cariño, **Marcy**). El personaje principal se describe en [Docs/CONTEXTO_PERSONAJE.md](Docs/CONTEXTO_PERSONAJE.md), que es la **fuente de verdad** del personaje.

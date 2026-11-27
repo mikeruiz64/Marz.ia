@@ -8,7 +8,7 @@ public enum EstadoNivel { Jugando, Ganado, Perdido }
 
 public class Obstaculo { public TipoObstaculo tipo; public int carril; public float y; public float vida; public int fila; public bool pisado; }
 public class Bala { public int carril; public float y; }
-public class Recogible { public bool esVida; public int carril; public float y; public float restante; }
+public class Recogible { public bool esVida, alto; public int carril; public float y; public float restante; }
 // Proyectiles de un ataque: todos por el mismo carril. Los que están por encima de Canchino aún no han salido (ráfaga).
 public class Ataque { public int carril; public float aviso, avisoTotal; public bool alto; public List<float> ys = new(); }
 public class Lanzado { public float x, y; }
@@ -16,8 +16,7 @@ public class Lanzado { public float x, y; }
 public class Nivel
 {
     // Ajustes del prototipo: se afinan jugando (paso 3).
-    public const float VelocidadNormal = 6f;
-    public static float Velocidad = VelocidadNormal; // provisional: se cambia en la preparación para comparar
+    public const float Velocidad = 6f;
     public const float YEnemigo = 9f;
     public const float YAparicion = 14f;
     public const float CadenciaDisparo = 0.25f;
@@ -36,9 +35,11 @@ public class Nivel
     public const float DuracionSalto = 0.6f;
     public const float DuracionResbalon = 0.7f;
     public const float Invulnerable = 1.5f;
-    public static float SeparacionMin => Velocidad * 1.2f; // al menos ~1 s para reaccionar entre filas
+    public const float SeparacionMin = Velocidad * 1.2f; // al menos ~1 s para reaccionar entre filas
     public const float RadioChoque = 0.6f;
-    public const float DuracionVidaExtra = 3f;
+    public const float DuracionVidaExtra = 4.5f;
+    public const float ProbObjetoAlto = 0.4f; // parte de los objetos sale en el aire: solo se cogen saltando
+    public const float CaidaRapida = 0.08f;   // deslizar abajo en el aire: lo que queda de salto
     public const float YVidaExtra = 2f;
 
     public static float VidaDe(TipoObstaculo t) => t switch
@@ -87,12 +88,22 @@ public class Nivel
         if (estado == EstadoNivel.Jugando && salto <= 0f) salto = DuracionSalto;
     }
 
-    // Primer toque: coge el objeto y deja de disparar. No se puede volver a guardar.
+    // Tocar una casilla llena coge su objeto y deja de disparar. Con otro en la mano se cambia
+    // (el anterior vuelve a su casilla): se puede cambiar de elección, pero no dejar de lanzar.
+    // Tocar la casilla del objeto en la mano lo lanza.
     public void TocarCasilla(int i)
     {
-        if (estado != EstadoNivel.Jugando || enMano >= 0 || !casillas[i]) return;
+        if (estado != EstadoNivel.Jugando) return;
+        if (enMano == i) { Lanzar(); return; }
+        if (!casillas[i]) return;
+        if (enMano >= 0) casillas[enMano] = true;
         casillas[i] = false;
         enMano = i;
+    }
+
+    public void Bajar()
+    {
+        if (estado == EstadoNivel.Jugando && EnElAire) salto = Math.Min(salto, CaidaRapida);
     }
 
     // Segundo toque: lo lanza; siempre acierta y no choca con los escudos.
@@ -161,7 +172,7 @@ public class Nivel
         }
 
         if (rnd.NextDouble() < 0.3)
-            recogibles.Add(new Recogible { carril = libres[rnd.Next(libres.Count)], y = YAparicion, restante = 99f });
+            recogibles.Add(new Recogible { carril = libres[rnd.Next(libres.Count)], y = YAparicion, restante = 99f, alto = rnd.NextDouble() < ProbObjetoAlto });
     }
 
     int[] Sacar(List<int> de, int n)
@@ -307,6 +318,7 @@ public class Nivel
         {
             var r = recogibles[i];
             if (r.carril != carril || Math.Abs(r.y - (r.esVida ? YVidaExtra : 0f)) >= RadioChoque) continue;
+            if (r.alto != EnElAire) continue; // en el suelo no se coge saltando; en el aire, solo saltando
             if (r.esVida) { if (vidas < 3) vidas++; }
             else if (!casillas[0] && enMano != 0) casillas[0] = true; // rellena la casilla vacía, nunca más de 1
             else continue;

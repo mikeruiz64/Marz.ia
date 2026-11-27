@@ -81,15 +81,15 @@ public class Juego : MonoBehaviour
         xMarcy = Mathf.MoveTowards(xMarcy, nivel.carril, 12f * Time.deltaTime);        if (nivel.estado == EstadoNivel.Ganado)
         {
             float record = PlayerPrefs.GetFloat(ClaveRecord, float.MaxValue);
-            nuevoRecord = nivel.tiempo < record && Nivel.Velocidad == Nivel.VelocidadNormal; // a otra velocidad no cuenta
+            nuevoRecord = nivel.tiempo < record;
             if (nuevoRecord) { PlayerPrefs.SetFloat(ClaveRecord, nivel.tiempo); PlayerPrefs.Save(); }
             avisoPendiente = true; // "Nuevo expediente" e "Historia actualizada" se avisan al volver al menú
             pantalla = Pantalla.Victoria;
         }
     }
 
-    // Deslizar: izquierda/derecha cambia de carril, arriba salta, abajo no hace nada.
-    // Tocar: pausa, casilla de objeto o, con un objeto en la mano, lanzarlo.
+    // Deslizar: izquierda/derecha cambia de carril, arriba salta, abajo baja rápido si está en el aire.
+    // Tocar: pausa, casilla de objeto (coger, cambiar o lanzar) o, con un objeto en la mano, lanzarlo.
     void LeerToques()
     {
         var p = Pointer.current;
@@ -106,6 +106,7 @@ public class Juego : MonoBehaviour
                 gestoHecho = true;
                 if (Mathf.Abs(d.x) > Mathf.Abs(d.y)) nivel.CambiarCarril(d.x > 0 ? 1 : -1);
                 else if (d.y > 0) nivel.Saltar();
+                else nivel.Bajar();
             }
         }
 
@@ -184,17 +185,7 @@ public class Juego : MonoBehaviour
         GUI.Button(new Rect(x, y, ancho, alto), "Expediente (próximamente)"); y += alto * 1.8f;
         GUI.enabled = true;
         Caja(new Rect(x, y, ancho, alto * 2.6f), new Color(0.2f, 0.2f, 0.23f),
-            "Disparo: medio\nObjeto: mazo de policía\n(se cambian en el Arsenal)"); y += alto * 2.9f;
-        // shortcut: selector provisional para comparar velocidades en el paso 3; se quita al decidir la velocidad.
-        (string nombre, float vel)[] velocidades = { ("Lenta", Nivel.VelocidadNormal * 0.8f), ("Normal", Nivel.VelocidadNormal), ("Rápida", Nivel.VelocidadNormal * 1.25f) };
-        float anchoV = (ancho - letra) / 3f;
-        for (int i = 0; i < 3; i++)
-        {
-            bool elegida = Mathf.Approximately(Nivel.Velocidad, velocidades[i].vel);
-            if (GUI.Button(new Rect(x + i * (anchoV + letra * 0.5f), y, anchoV, alto), elegida ? $"<b>[{velocidades[i].nombre}]</b>" : velocidades[i].nombre))
-                Nivel.Velocidad = velocidades[i].vel;
-        }
-        y += alto * 1.5f;
+            "Disparo: medio\nObjeto: mazo de policía\n(se cambian en el Arsenal)"); y += alto * 3.4f;
         if (GUI.Button(new Rect(x, y, ancho, alto * 1.6f), $"<b>¡Atrápalo!</b>")) Empezar();
     }
 
@@ -248,7 +239,10 @@ public class Juego : MonoBehaviour
         {
             if (r.y > 14f) continue;
             bool parpadeo = r.restante < 1.2f && Mathf.Repeat(Time.time * 6f, 1f) < 0.5f;
-            if (!parpadeo) Caja(R(r.carril, r.y, u * 1.6f, u * 1.1f), r.esVida ? new Color(0.9f, 0.35f, 0.5f) : new Color(0.3f, 0.6f, 0.95f), r.esVida ? "+1 vida" : "Mazo");
+            if (parpadeo) continue;
+            // En el aire: sombra en el suelo y el objeto más arriba (solo se coge saltando).
+            if (r.alto) Caja(R(r.carril, r.y, u * 1.2f, u * 0.4f), new Color(0.1f, 0.1f, 0.12f, 0.6f));
+            Caja(R(r.carril, r.y + (r.alto ? 1.2f : 0f), u * 1.6f, u * 1.1f), r.esVida ? new Color(0.9f, 0.35f, 0.5f) : new Color(0.3f, 0.6f, 0.95f), r.esVida ? "+1 vida" : "Mazo");
         }
 
         foreach (var b in nivel.balas) Caja(R(b.carril, b.y, u * 0.25f, u * 0.5f), new Color(1f, 0.9f, 0.3f));
@@ -302,9 +296,10 @@ public class Juego : MonoBehaviour
 
         for (int i = 0; i < ObjetosEquipados; i++)
         {
-            bool lleno = nivel.casillas[i];
-            GUI.contentColor = lleno ? Color.white : new Color(0.5f, 0.5f, 0.5f);
-            Caja(rCasillas[i], lleno ? new Color(0.25f, 0.45f, 0.75f) : new Color(0.3f, 0.3f, 0.32f), nivel.enMano == i ? "En la mano" : lleno ? "<b>¡Lanzar!</b>" : "Mazo");
+            // Llena: el icono del objeto en color (provisional: su nombre). En la mano: "¡Lanzar!" y tocarla lo lanza.
+            bool mano = nivel.enMano == i, lleno = nivel.casillas[i];
+            GUI.contentColor = lleno || mano ? Color.white : new Color(0.5f, 0.5f, 0.5f);
+            Caja(rCasillas[i], mano ? new Color(0.9f, 0.55f, 0.15f) : lleno ? new Color(0.25f, 0.45f, 0.75f) : new Color(0.3f, 0.3f, 0.32f), mano ? "<b>¡Lanzar!</b>" : "Mazo");
             GUI.contentColor = Color.white;
         }
     }
