@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-040 — 2026-11-27 — Salto de 7 fotogramas
+**Alcance:** tira de 7 fotogramas traída por el usuario (`Arte/Marcy/originales/salto_espalda_2.png`, prompt 6c). · **Hallazgos:** posturas encadenadas (despega, sube, arriba con brazos abiertos, cae, aterriza agachado); Marcy un 18 % más pequeño que en la carrera (cabeza 229 px frente a 270); la tira ya dibuja la subida (≈ 0,4 alturas en los del medio); el cañón enseña la boca en los del medio. `fotogramas.py` medía la cabeza a la misma altura en todos los fotogramas y fallaba cuando Marcy sube dentro de la tira: ahora la mide en lo alto de cada uno (en la carrera da lo mismo: 270). · **Acciones:** recortada en `Arte/Marcy/salto_espalda_2/`; `revision/salto.html` compara el salto C con 4 dibujos, con 7 y con 7 con fundido (escala ×1,18 y solo la altura que falta). Con fundido se ve la cabeza doble al cambiar de dibujo. · **Estado:** abierto, a la espera del usuario.
+
 ## AUD-039 — 2026-11-27 — Salto C
 **Alcance:** el usuario elige el salto C y pregunta si conviene más fotogramas. · **Respuesta:** la sensación depende del tiempo y la curva; los fotogramas dan fluidez, sobre todo en el rato que pasa arriba. Primero el tiempo, luego los fotogramas justos. · **Cambios:** `Nivel.DuracionSalto` 0,6 → 0,8 s; `Juego.cs` dibuja el salto con la curva C (sube frenando el 25 %, arriba el 30 %, cae acelerando el 45 %; 0,9 alturas de Marcy) y una sombra elíptica en el suelo que encoge al subir; el modo `-captura` ya no deja a Marcy parpadeando en las capturas del salto. · **Pruebas:** todas [OK] (el bot sigue ganando 10/10, 80-94 s); capturas de Windows: corre, sube, arriba y cae, bien; APK instalado. Prompt 6c para 7 fotogramas. · **Riesgos:** con más tiempo en el aire cambia la dificultad; a revisar jugando. · **Estado:** abierto.
 

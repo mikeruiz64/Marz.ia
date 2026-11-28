@@ -24,21 +24,24 @@
 </style>
 </head>
 <body>
-<h1>Marcy · propuestas de salto</h1>
-<p class="nota">Basadas en lo medido en los vídeos de referencia (ver <code>Docs/REFERENCIAS_ANIMACION.md</code>): allí el salto dura casi 1 s, sube rápido, se queda arriba un momento y es mucho más alto que el de Marcy ahora (0,6 s). Mismos 4 dibujos de Marcy; cambia el tiempo, la altura y la curva. La sombra se queda en el suelo. Se encadena carrera → salto → carrera.</p>
+<h1>Marcy · salto C: 4 dibujos o 7</h1>
+<p class="nota">Salto C (0,8 s, elegido). Comparación entre los 4 dibujos que hay ahora en el juego y los 7 de la tira nueva (<code>originales/salto_espalda_2.png</code>), escalados para que la cabeza mida lo mismo que en la carrera. La tira nueva ya trae a Marcy más alto en los dibujos del medio; el resto de la altura lo pone el juego. Se encadena carrera → salto → carrera; usa la cámara lenta para ver cada dibujo.</p>
 <div class="botones" id="botones"></div>
 <div class="rejilla" id="rejilla"></div>
 <script>
 const CORRER = { src: [1, 2, 3, 4, 5, 6].map(i => `../carrera_espalda_3/correr_${i}.png`), ancho: 310, alto: 423, cabeza: 270 };
-const SALTAR = { src: [1, 2, 3, 4].map(i => `../salto_espalda/saltar_${i}.png`), ancho: 484, alto: 579, cabeza: 299 };
-const ESCALA = CORRER.cabeza / SALTAR.cabeza;
+const SALTO4 = { src: [1, 2, 3, 4].map(i => `../salto_espalda/saltar_${i}.png`), ancho: 484, alto: 579, cabeza: 299, extra: 1,
+  fot: (fase, b) => fase === 0 ? 1 : fase === 1 ? 2 : b < 0.85 ? 3 : 0 };
+// 7 dibujos: la tira ya trae a Marcy más alto en los del medio (≈ 0,4 alturas); el juego añade el resto hasta la altura del salto.
+const SALTO7 = { src: [1, 2, 3, 4, 5, 6, 7].map(i => `../salto_espalda_2/saltar_${i}.png`), ancho: 330, alto: 437, cabeza: 229, extra: 0.55,
+  fot: (fase, b, p) => p < 0.06 ? 0 : p < 0.15 ? 1 : p < 0.27 ? 2 : p < 0.52 ? 3 : p < 0.68 ? 4 : p < 0.86 ? 5 : 6 };
 const CORRIENDO = 1.0;
 // dur: segundos · sube/arriba: fracción del salto subiendo y quieto arriba (el resto, bajando) · altura: en alturas de Marcy
+const C = { dur: 0.8, sube: 0.25, arriba: 0.3, altura: 0.9 };
 const PROPUESTAS = [
-  { id: 'A', nombre: 'Actual', texto: 'Como está ahora en el juego: 0,6 s, sube y baja en arco, poca altura. Para comparar.', dur: 0.6, sube: 0.5, arriba: 0, altura: 0.45 },
-  { id: 'B', nombre: 'Tipo Bendy', texto: '0,95 s: sube en 0,2 s, se queda arriba 0,4 s con los brazos abiertos y baja en 0,35 s. Muy alto.', dur: 0.95, sube: 0.21, arriba: 0.42, altura: 1.3 },
-  { id: 'C', nombre: 'Intermedio', texto: '0,8 s: sube rápido, se queda arriba un poco y baja. Altura media. Más fácil de controlar.', dur: 0.8, sube: 0.25, arriba: 0.3, altura: 0.9 },
-  { id: 'D', nombre: 'Tipo Mario, flotando', texto: '1,1 s: sube rápido, arriba un momento y baja despacio, como planeando.', dur: 1.1, sube: 0.25, arriba: 0.25, altura: 1.1 },
+  { id: '4', nombre: 'Salto C · 4 dibujos', texto: 'El que está ahora en el juego.', ...C, tira: SALTO4 },
+  { id: '7', nombre: 'Salto C · 7 dibujos', texto: 'La tira nueva (originales/salto_espalda_2.png): un dibujo para cada momento del salto.', ...C, tira: SALTO7 },
+  { id: '7+', nombre: 'Salto C · 7 dibujos con fundido', texto: 'La tira nueva, mezclando cada dibujo con el siguiente como en la carrera.', ...C, tira: SALTO7, fundido: true },
 ];
 let lento = 1;
 for (const [n, v] of [['Velocidad real', 1], ['A cámara lenta (×4)', 4]]) {
@@ -50,13 +53,13 @@ for (const [n, v] of [['Velocidad real', 1], ['A cámara lenta (×4)', 4]]) {
 const sale = x => 1 - (1 - x) * (1 - x), entra = x => x * x; // subir frenando, caer acelerando
 function curva(a, p) {  // altura (0-1) y fotograma según la fase del salto
   const s = a.sube, q = a.arriba;
-  if (p < s) return [sale(p / s), 1];
-  if (p < s + q) return [1 - 0.04 * Math.sin((p - s) / q * Math.PI), 2];
+  if (p < s) return [sale(p / s), 0, 0];
+  if (p < s + q) return [1 - 0.04 * Math.sin((p - s) / q * Math.PI), 1, 0];
   const b = (p - s - q) / (1 - s - q);
-  return [1 - entra(b), b < 0.85 ? 3 : 0];
+  return [1 - entra(b), 2, b];
 }
 function poner(im, src, tira, cont, altoCorrer, suelo, sube) {
-  const k = altoCorrer / CORRER.alto * (tira === SALTAR ? ESCALA : 1);
+  const k = altoCorrer / CORRER.alto * (tira === CORRER ? 1 : CORRER.cabeza / tira.cabeza);
   if (!im.src.endsWith(src.slice(2))) im.src = src;
   im.style.width = tira.ancho * k + 'px'; im.style.height = tira.alto * k + 'px';
   im.style.left = (cont.clientWidth - tira.ancho * k) / 2 + 'px'; im.style.bottom = suelo + sube + 'px';
@@ -74,16 +77,23 @@ function bucle(ms) {
   if (t0 === null) t0 = ms;
   for (const [a, cont, alto, suelo] of vistas) {
     const [im0, im1] = cont.querySelectorAll('img'), sombra = cont.querySelector('.sombra');
-    const t = ((ms - t0) / 1000 / lento) % (CORRIENDO + a.dur);
+    const fijo = new URLSearchParams(location.search).get('t'); // ?t=1.3 congela ese instante (para revisar)
+    const t = fijo !== null ? +fijo : ((ms - t0) / 1000 / lento) % (CORRIENDO + a.dur);
     let sube = 0;
     if (t < CORRIENDO) {
       const pos = t * 12, k = Math.floor(pos) % 6, f = Math.min(1, Math.max(0, (pos % 1 - .6) / .4));
       poner(im0, CORRER.src[k], CORRER, cont, alto, suelo, 0); poner(im1, CORRER.src[(k + 1) % 6], CORRER, cont, alto, suelo, 0);
       im1.style.opacity = f * f * (3 - 2 * f);
     } else {
-      const [h, fot] = curva(a, (t - CORRIENDO) / a.dur);
+      const p = (t - CORRIENDO) / a.dur, [h, fase, b] = curva(a, p), T = a.tira;
       sube = h * a.altura * alto;
-      poner(im0, SALTAR.src[fot], SALTAR, cont, alto, suelo, sube); im1.style.opacity = 0;
+      const f = T.fot(fase, b, p);
+      poner(im0, T.src[f], T, cont, alto, suelo, sube * T.extra);
+      if (a.fundido && f < T.src.length - 1) {   // mezcla con el siguiente dibujo según lo cerca que esté de su turno
+        const lim = [0.06, 0.15, 0.27, 0.52, 0.68, 0.86, 1], ini = f ? lim[f - 1] : 0, x = (p - ini) / (lim[f] - ini);
+        const g = Math.min(1, Math.max(0, (x - .6) / .4));
+        poner(im1, T.src[f + 1], T, cont, alto, suelo, sube * T.extra); im1.style.opacity = g * g * (3 - 2 * g);
+      } else im1.style.opacity = 0;
     }
     const w = alto * .55 * (1 - .4 * sube / (alto * 1.3 + 1));
     Object.assign(sombra.style, { width: w + 'px', height: w * .22 + 'px', left: (cont.clientWidth - w) / 2 + 'px', bottom: suelo - w * .08 + 'px' });

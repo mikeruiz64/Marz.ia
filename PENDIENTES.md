@@ -57,7 +57,8 @@
 - [ ] 🟡 Cañón del salto: enseña la boca en los 4 fotogramas (prompt 6b)
 - [x] Vídeos de referencia (Bendy in Nightmare Run y Super Mario Run) estudiados fotograma a fotograma; medidas en `Docs/REFERENCIAS_ANIMACION.md`. Vídeos en `Arte/Referencias/`, fuera de git — 2026-11-27
 - [x] Salto elegido: C (0,8 s; sube 25 %, arriba 30 %, cae 45 %; 0,9 alturas de Marcy) con sombra en el suelo. Puesto en el juego con los 4 dibujos; pruebas [OK]; instalado en el móvil — 2026-11-27
-- [ ] 🔴 Salto de 7 fotogramas para que sea fluido (prompt 6c)
+- [x] Salto de 7 fotogramas (`originales/salto_espalda_2.png` → `Arte/Marcy/salto_espalda_2/`): Marcy un 18 % más pequeño que en la carrera (se iguala) y con la subida ya dibujada (≈ 0,4 alturas; el juego añade el resto) — 2026-11-27
+- [ ] 🔴 El usuario elige en `revision/salto.html`: 4 dibujos, 7, o 7 con fundido
 - [ ] 🟡 Niveles de persecución: Marcy de frente, corriendo hacia la cámara (como en la referencia de Bendy); hará falta su carrera de frente
 - [ ] 🟡 Tramos horizontales: Marcy de perfil (referencia: Super Mario Run)
 - [ ] 🟡 Animaciones de Marcy que faltan: cambiar de carril, daño y explosión
