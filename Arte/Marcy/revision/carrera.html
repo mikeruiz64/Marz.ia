@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcy · carrera en bucle</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1c1c22; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.nota { margin: 0 0 18px; color: #a8a8b4; max-width: 80ch; }
+  .fila { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-end; }
+  .escena { width: 320px; height: 420px; background: #87878d; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; }
+  .escena img { width: 260px; margin-bottom: 16px; }
+  .juego { display: flex; gap: 4px; background: #2a2a2e; padding: 8px; border-radius: 8px; }
+  .carril { width: 80px; height: 130px; background: #87878d; display: flex; align-items: flex-end; justify-content: center; }
+  .carril img { width: 56px; margin-bottom: 6px; }
+  .botones { margin: 12px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  button { background: #34343e; color: #e8e8ee; border: 1px solid #4a4a56; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.activo { background: #3ee0ff; color: #12121a; border-color: #3ee0ff; }
+  .tira { display: flex; gap: 6px; margin-top: 18px; }
+  .tira img { width: 120px; background: #87878d; border-radius: 6px; }
+  .tira div { text-align: center; color: #8c8c98; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Marcy · carrera de espaldas en bucle</h1>
+<p class="nota">Los 6 fotogramas de <code>originales/carrera_espalda_2.png</code>, recortados y centrados por la cabeza, sin retocar el dibujo. Cambia la velocidad con los botones.</p>
+<div class="botones" id="botones"></div>
+<div class="fila">
+  <div class="escena"><img id="grande" alt="Marcy corriendo"></div>
+  <div><div class="juego"><div class="carril"></div><div class="carril"><img id="peque" alt=""></div><div class="carril"></div></div><p class="nota" style="margin-top:6px">tamaño en el juego (aprox.)</p></div>
+</div>
+<div class="tira" id="tira"></div>
+<script>
+const TODOS = [1, 2, 3, 4, 5, 6].map(i => `../carrera_espalda/correr_${i}.png`);
+let F = TODOS, fps = 10, i = 0, ultimo = 0;
+for (const v of [6, 8, 10, 12, 15]) {
+  const b = document.createElement('button'); b.textContent = `${v} fotogramas/s`;
+  b.onclick = () => { fps = v; document.querySelectorAll('button[data-fps]').forEach(x => x.classList.toggle('activo', x === b)); };
+  if (v === fps) b.classList.add('activo');
+  b.dataset.fps = 1;
+  document.getElementById('botones').appendChild(b);
+}
+const s1 = document.createElement('button'); s1.textContent = 'Sin el fotograma 1';
+s1.onclick = () => { F = F === TODOS ? TODOS.slice(1) : TODOS; i = 0; s1.classList.toggle('activo', F !== TODOS); };
+document.getElementById('botones').appendChild(s1);
+TODOS.forEach((src, k) => { const d = document.createElement('div'); d.innerHTML = `<img src="${src}"><br>${k + 1}`; document.getElementById('tira').appendChild(d); });
+const g = document.getElementById('grande'), p = document.getElementById('peque');
+function bucle(ms) {
+  if (ms - ultimo >= 1000 / fps) { ultimo = ms; g.src = p.src = F[i]; i = (i + 1) % F.length; }
+  requestAnimationFrame(bucle);
+}
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>

@@ -42,7 +42,8 @@
 - [x] Carrera de espaldas animada por piezas (`Arte/Marcy/revision/correr.html`): **rechazada** por el usuario («horribles») — 2026-11-27
 - [x] Forma de animar: fotograma a fotograma generado con ChatGPT — 2026-11-27
 - [x] Primer ciclo de 6 fotogramas (`originales/carrera_espalda_1.png`): buen formato, pero al usuario le gusta más el movimiento de `poses_espalda_1.png`; el cañón apunta hacia atrás — 2026-11-27
-- [ ] 🔴 Ciclo de carrera con el formato del primero y el movimiento de las poses (prompt 5)
+- [x] Ciclo de carrera con el prompt 5 (`originales/carrera_espalda_2.png`), separado en 6 fotogramas (`Arte/Marcy/carrera_espalda/`, script `fotogramas.py`) y en bucle en `revision/carrera.html` — 2026-11-27
+- [ ] 🔴 El usuario revisa la carrera en bucle (velocidad, ¿sin el fotograma 1?, cañón que aún enseña la boca)
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`
