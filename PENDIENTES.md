@@ -48,7 +48,8 @@
 - [x] Marcy en el prototipo: carrera de espaldas a 12 fotogramas/s con fundido, en lugar del cubo (`Assets/Resources/Marcy/`); el aviso de peligro, más alto para que su texto quede encima de la cabeza — 2026-11-27
 - [x] Quitado el filo blanco del borde de Marcy (los scripts de recorte limpian la mezcla con el fondo) y ajustada la importación en Unity (mipmaps sí, sin compresión) — 2026-11-27
 - [ ] 🔴 Instalar el APK nuevo en el móvil (no estaba conectado) y que el usuario lo vea
-- [ ] 🔴 Corregir los fotogramas de la carrera (cabeza igual en todos, cañón visto por detrás): prompt 5c de `Arte/Marcy/prompt.md`
+- [x] Tira corregida con el prompt 5c (`originales/carrera_espalda_3.png`, fotogramas en `Arte/Marcy/carrera_espalda_3/`): mismas posturas, cabeza igual en todos; el cañón ya no enseña la boca salvo en el fotograma 2 — 2026-11-27
+- [ ] 🔴 El usuario elige entre la tira 2 y la 3 en `revision/carrera.html`
 - [x] Fundido limitado al último 40 % de cada fotograma (menos tiempo con brazos y piernas transparentes), en el juego y en la página de revisión — 2026-11-27
 - [ ] 🟡 Animaciones de Marcy que faltan: saltar, cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo

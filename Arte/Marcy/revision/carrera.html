@@ -25,7 +25,7 @@
 </head>
 <body>
 <h1>Marcy · carrera de espaldas en bucle</h1>
-<p class="nota">Los 6 fotogramas de <code>originales/carrera_espalda_2.png</code>, recortados y centrados por la cabeza, sin retocar el dibujo. Cambia la velocidad con los botones.</p>
+<p class="nota">Los 6 fotogramas de la tira elegida (<code>originales/carrera_espalda_2.png</code> o <code>_3.png</code>), recortados y centrados por la cabeza, sin retocar el dibujo. Cambia la velocidad con los botones.</p>
 <div class="botones" id="botones"></div>
 <div class="fila">
   <div class="escena"><img id="g0" alt="Marcy corriendo"><img id="g1" alt=""></div>
@@ -33,14 +33,25 @@
 </div>
 <div class="tira" id="tira"></div>
 <script>
-const TODOS = [1, 2, 3, 4, 5, 6].map(i => `../carrera_espalda/correr_${i}.png`);
-let F = TODOS, fps = 12, modo = 'C';
+const VERS = { 'Tira 2 (en el juego)': 'carrera_espalda', 'Tira 3 (corregida)': 'carrera_espalda_3' };
+const lista = c => [1, 2, 3, 4, 5, 6].map(i => `../${c}/correr_${i}.png?v=4`);
+let TODOS = lista('carrera_espalda_3');
+let F = TODOS, fps = 12, modo = 'B';
 for (const v of [6, 8, 10, 12, 15]) {
   const b = document.createElement('button'); b.textContent = `${v} fotogramas/s`;
   b.onclick = () => { fps = v; document.querySelectorAll('button[data-fps]').forEach(x => x.classList.toggle('activo', x === b)); };
   if (v === fps) b.classList.add('activo');
   b.dataset.fps = 1;
   document.getElementById('botones').appendChild(b);
+}
+const cajaV = document.createElement('div'); cajaV.className = 'botones';
+document.getElementById('botones').before(cajaV);
+for (const [n, c] of Object.entries(VERS)) {
+  const b = document.createElement('button'); b.textContent = n;
+  b.onclick = () => { TODOS = lista(c); F = TODOS; cajaV.querySelectorAll('button').forEach(x => x.classList.toggle('activo', x === b));
+    document.querySelectorAll('#tira img').forEach((im, k) => im.src = TODOS[k]); };
+  if (c === 'carrera_espalda_3') b.classList.add('activo');
+  cajaV.appendChild(b);
 }
 const s1 = document.createElement('button'); s1.textContent = 'Sin el fotograma 1';
 s1.onclick = () => { F = F === TODOS ? TODOS.slice(1) : TODOS; i = 0; s1.classList.toggle('activo', F !== TODOS); };
