@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-027 — 2026-11-27 — Versión 5 de Marcy y cañón transformable
+**Alcance:** el usuario trae la v5 (frente y espalda con cañón y mochila). · **Hallazgos:** cañón en el antebrazo derecho, coherente en la vista de espaldas; mochila con luz azul; casco sin cambios. · **Decisión del usuario:** el cañón se transforma: cada antebrazo puede ser mano o cañón, y en el futuro podrá disparar con los dos. · **Acciones:** original guardado; prompt 1e (hoja con manos y con cañón en un brazo, en el otro y en los dos); apuntado en CONTEXTO_PERSONAJE y DISENO. · **Estado:** abierto.
+
 ## AUD-026 — 2026-11-27 — Armadura, cañón y mochila de Marcy
 **Alcance:** el usuario añade gris y piezas de armadura (v4, `Arte/Marcy/originales/marcy_v4.png`) y pide recomendaciones. · **Propuestas:** mochila en la espalda (en vertical se le ve de espaldas), cañón en el antebrazo (de dónde sale el disparo) y luz de sirena. · **Decisión del usuario:** cañón y mochila sí; sirena no. · **Acciones:** prompt 1d; hoja de personaje pendiente de rehacer con la versión final. · **Estado:** abierto.
 

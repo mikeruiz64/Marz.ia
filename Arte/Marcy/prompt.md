@@ -62,6 +62,20 @@ No añadas nada en el casco.
 Haz una sola imagen con el personaje dos veces, de frente y de espaldas, de cuerpo entero, a la misma escala, sobre fondo blanco liso, sin texto ni logotipos.
 ```
 
+## 1e. Hoja de personaje con mano y cañón (sobre `originales/marcy_v5_frente_espalda.png`)
+
+Cada brazo puede transformarse de mano a cañón y al revés (decidido por el usuario).
+
+```
+Con este mismo personaje, sin cambiar nada de su diseño, colores, armadura, mochila ni estilo de dibujo 2D cartoon, haz una hoja de personaje para el videojuego, todo de cuerpo entero, a la misma escala, sobre fondo blanco liso y sin texto:
+
+Fila de arriba (las dos manos normales, sin cañón): de frente, de espaldas, de perfil derecho y de tres cuartos.
+
+Fila de abajo, de frente: (1) solo el antebrazo derecho transformado en cañón, (2) solo el antebrazo izquierdo transformado en cañón, (3) los dos antebrazos transformados en cañón.
+
+El cañón sale del propio antebrazo al transformarse, como una pieza de armadura que se abre: cuando es mano, el antebrazo es igual que el otro.
+```
+
 ## 2. Hoja de personaje (con la versión elegida)
 
 ```

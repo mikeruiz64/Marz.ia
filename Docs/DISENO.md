@@ -10,6 +10,7 @@
 - Cada disparo nuevo tiene **otra gracia** además de más daño (opción A), para que elegir tenga sentido.
 - Daño base: disparo n = 2^(n-1) (1, 2, 4, 8…).
 - Los objetos hacen **mucho más** que el disparo (propuesta aceptada: ×10 o ×20 del disparo; el número exacto se ajusta en el prototipo).
+- **De dónde sale el disparo (2026-11-27):** de un cañón que se forma en el antebrazo de Marcy; cada brazo puede ser mano o cañón, y más adelante podrá disparar con los dos.
 - Objeto inicial: **mazo de policía**. Disparo inicial: uno solo, de velocidad y fuerza medias.
 - En el nivel solo se ven **tantas casillas como objetos se equiparon** (1, 2 o 3). Una casilla vacía muestra **el mismo dibujo del objeto, sin color**.
 - Se equipan hasta **3 objetos** (objeto 1, 2 y 3), **una unidad cada uno** hasta usarlo. El nivel **empieza con las casillas llenas**. Si una casilla está vacía y Marcy recoge ese objeto en el camino, **se vuelve a llenar** (nunca más de 1). Lo recogido no suma al inventario de armas.

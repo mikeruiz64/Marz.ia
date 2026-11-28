@@ -33,7 +33,9 @@
 - [x] Diseño de Marcy: `Arte/Marcy/originales/marcy_v3.png` (cejas más tranquilas que la v2) — 2026-11-27
 - [x] Hoja de personaje: `Arte/Marcy/originales/hoja_personaje_1.png` — 2026-11-27
 - [x] v4: gris en articulaciones y piezas de armadura (`marcy_v4.png`) — 2026-11-27
-- [ ] 🔴 Cañón en el antebrazo y mochila en la espalda (prompt 1d); después rehacer la hoja de personaje
+- [x] v5 con cañón en el antebrazo y mochila (`marcy_v5_frente_espalda.png`); el cañón se transforma en mano y al revés, en cualquier brazo — 2026-11-27
+- [ ] 🔴 Hoja de personaje final con manos y con cañón (prompt 1e)
+- [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`
 - [ ] 🟡 Trajes para vestir a Marcy (p. ej. de detective): cuáles, cómo se consiguen y dónde se eligen (¿en el Arsenal?)
 - [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
