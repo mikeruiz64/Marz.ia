@@ -1,12 +1,12 @@
 # Separa una tira de fotogramas con fondo blanco en PNG transparentes del mismo tamaño, sin tocar el dibujo.
 # Todos se recortan a la misma altura (la de la tira) y se centran por la cabeza, para que al pasarlos en bucle no bailen.
-# Uso: python -I Arte/Marcy/scripts/fotogramas.py <tira.png> <carpeta_salida> [nombre]
+# Uso: python -I Arte/Marcy/scripts/fotogramas.py <tira.png> <carpeta_salida> [nombre] [--cabeza-ancha]
 import json, os, sys
 from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from recortar import leer_png, guardar_png, es_fondo, mapa_borde, color_final
 
-def separar(entrada, carpeta, nombre='f', hueco=12):
+def separar(entrada, carpeta, nombre='f', hueco=12, ancha=False):
     w, h, pix = leer_png(entrada)
     fondo = [[False] * w for _ in range(h)]
     cola = deque((x, y) for x in range(w) for y in (0, h - 1)); cola.extend((x, y) for y in range(h) for x in (0, w - 1))
@@ -31,7 +31,15 @@ def separar(entrada, carpeta, nombre='f', hueco=12):
         # La cabeza: el 30 % de arriba de cada fotograma (Marcy puede estar más alto o más bajo en la tira).
         ys = [y for y in range(y1, y2 + 1) if any(not fondo[y][x] for x in range(a, b + 1))]
         yt = min(ys); alto_cabeza = max(1, (max(ys) - yt) * 3 // 10)
-        cols = [x for x in range(a, b + 1) if any(not fondo[y][x] for y in range(yt, yt + alto_cabeza))]
+        if ancha:
+            # Con un brazo levantado, lo más alto no es la cabeza: se toma la fila más ancha del 45 % de arriba (los auriculares).
+            mejor = (0, a, a)
+            for y in range(yt, yt + (max(ys) - yt) * 45 // 100):
+                xs = [x for x in range(a, b + 1) if not fondo[y][x]]
+                if xs and max(xs) - min(xs) > mejor[0]: mejor = (max(xs) - min(xs), min(xs), max(xs))
+            cols = [mejor[1], mejor[2]]
+        else:
+            cols = [x for x in range(a, b + 1) if any(not fondo[y][x] for y in range(yt, yt + alto_cabeza))]
         centros.append((min(cols) + max(cols)) // 2); cabezas.append(max(cols) - min(cols) + 1)
         anchos.append(max(centros[-1] - a, b - centros[-1]))
     media = max(anchos) + 4
@@ -53,4 +61,5 @@ def separar(entrada, carpeta, nombre='f', hueco=12):
     return archivos
 
 if __name__ == '__main__':
-    print(separar(sys.argv[1], sys.argv[2], *(sys.argv[3:4] or [])))
+    args = [a for a in sys.argv[1:] if a != '--cabeza-ancha']
+    print(separar(args[0], args[1], *(args[2:3] or []), ancha='--cabeza-ancha' in sys.argv))

@@ -67,7 +67,8 @@
 - [x] Las balas salen de la punta del cañón (posición medida en cada dibujo de carrera y salto con `scripts/canon.py`) y siguen rectas por su carril — 2026-11-27
 - [x] Primeras tiras apuntando (`originales/apuntar_der_1.png`, `apuntar_ambas_1.png`): **apuntan hacia atrás** (se ve la boca del cañón); se guardan por si sirven para el arma que dispara hacia atrás (niveles de persecución) — 2026-11-27
 - [x] Tira con el prompt 8c (`originales/apuntar_der_2.png`): sin luz, pero el brazo va hacia el lado y se ve el agujero de la boca de frente: sigue apuntando hacia nosotros — 2026-11-27
-- [ ] 🔴 Marcy apuntando al frente con la cámara del juego (brazo hacia arriba en la imagen): prompt 8d
+- [x] Tira con el prompt 8d (`originales/apuntar_der_3.png`): apunta al frente (brazo hacia arriba en la imagen, sin luz ni boca de frente). Recortada con `--cabeza-ancha` (la cabeza se mide por su fila más ancha), escala ×1,08, izquierda volteada, punta medida con `canon.py --punta`; en `revision/apuntar.html` — 2026-11-27
+- [ ] 🔴 El usuario aprueba la tira de apuntar; después: la de las dos manos con el mismo prompt, y ponerlas en el juego con un selector provisional (derecha / izquierda / las dos)
 - [ ] 🔴 Después: animaciones de daño y explosión de Marcy, o empezar con Canchino (lo elige el usuario)
 - [ ] 🟡 Disparo y lanzamiento del mazo con dibujo (ahora son rectángulos); cañón en el otro brazo o en los dos (más adelante)
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)

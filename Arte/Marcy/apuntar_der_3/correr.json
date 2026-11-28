@@ -1,0 +1,22 @@
+{
+ "origen": "apuntar_der_3.png",
+ "ancho": 282,
+ "alto": 477,
+ "fotogramas": [
+  "correr_1.png",
+  "correr_2.png",
+  "correr_3.png",
+  "correr_4.png",
+  "correr_5.png",
+  "correr_6.png"
+ ],
+ "cabeza": 251,
+ "cabezas": [
+  254,
+  250,
+  249,
+  251,
+  251,
+  251
+ ]
+}

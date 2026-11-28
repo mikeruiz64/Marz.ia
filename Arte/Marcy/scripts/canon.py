@@ -18,5 +18,19 @@ def medir(carpeta, nombre, n, lado='der'):
         salida.append((round(sum(p[0] for p in pts) / len(pts) / w, 3), round(sum(p[1] for p in pts) / len(pts) / h, 3)))
     return salida
 
+def medir_punta(carpeta, nombre, n, lado='der'):
+    """Cañón levantado sin luz: la punta es lo más alto de su mitad del fotograma (se promedian las 6 filas de arriba)."""
+    from voltear import leer_rgba
+    salida = []
+    for i in range(1, n + 1):
+        pix = leer_rgba(os.path.join(carpeta, f'{nombre}_{i}.png')); h, w = len(pix), len(pix[0])
+        xs = range(w // 2, w) if lado == 'der' else range(0, w // 2)
+        filas = [y for y in range(h) if any(pix[y][x][3] > 128 for x in xs)]
+        pts = [(x, y) for y in range(filas[0], filas[0] + 6) for x in xs if pix[y][x][3] > 128]
+        salida.append((round(sum(p[0] for p in pts) / len(pts) / w, 3), round(filas[0] / h, 3)))
+    return salida
+
 if __name__ == '__main__':
-    print(medir(sys.argv[1], sys.argv[2], int(sys.argv[3]), *(sys.argv[4:5] or [])))  # lado: der (por defecto) o izq
+    args = [x for x in sys.argv[1:] if x != '--punta']
+    f = medir_punta if '--punta' in sys.argv else medir
+    print(f(args[0], args[1], int(args[2]), *(args[3:4] or [])))  # lado: der (por defecto) o izq; --punta: cañón levantado sin luz

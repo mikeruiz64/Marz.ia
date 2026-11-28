@@ -19,18 +19,16 @@
 </head>
 <body>
 <h1>Marcy · corriendo y apuntando</h1>
-<p class="nota">Tiras de <code>originales/apuntar_der_1.png</code> (derecha) y <code>apuntar_ambas_1.png</code> (las dos); la izquierda es la derecha volteada (de espaldas Marcy es simétrico). Corre a 12 fotogramas/s con fundido, como en el juego, y dispara cada 0,25 s desde la punta del cañón (medida en cada dibujo). Con las dos manos dispara alternando.</p>
+<p class="nota">Tira de <code>originales/apuntar_der_3.png</code> (prompt 8d: cámara desde atrás y un poco desde arriba, brazo hacia arriba en la imagen); la izquierda es la derecha volteada. Escalada ×1,08 para que la cabeza mida como en la carrera. Corre a 12 fotogramas/s con fundido y dispara cada 0,25 s desde la punta del cañón. La versión con las dos manos se pedirá igual.</p>
 <div class="botones" id="botones"></div>
 <div class="rejilla" id="rejilla"></div>
 <script>
 const carga = (c) => [1, 2, 3, 4, 5, 6].map(i => { const im = new Image(); im.src = `../${c}/correr_${i}.png`; return im; });
 const OP = [
-  { nombre: 'Derecha', fr: carga('apuntar_der'), ancho: 336, alto: 429, cabeza: 274,
-    canones: [[[.769,.497],[.775,.482],[.779,.486],[.771,.484],[.778,.486],[.773,.483]]] },
-  { nombre: 'Izquierda', fr: carga('apuntar_izq'), ancho: 336, alto: 429, cabeza: 274,
-    canones: [[[.228,.497],[.222,.482],[.218,.486],[.225,.485],[.219,.486],[.224,.483]]] },
-  { nombre: 'Las dos', fr: carga('apuntar_ambas'), ancho: 288, alto: 436, cabeza: 270,
-    canones: [[[.789,.496],[.81,.443],[.819,.446],[.811,.445],[.823,.444],[.82,.444]], [[.186,.509],[.19,.5],[.208,.528],[.194,.542],[.204,.52],[.211,.557]]] },
+  { nombre: 'Derecha', fr: carga('apuntar_der_3'), ancho: 282, alto: 477, cabeza: 251,
+    canones: [[[.845,.002],[.836,.002],[.834,.002],[.841,.002],[.839,.002],[.839,.002]]] },
+  { nombre: 'Izquierda (volteada)', fr: carga('apuntar_izq_3'), ancho: 282, alto: 477, cabeza: 251,
+    canones: [[[.152,.002],[.161,.002],[.162,.002],[.156,.002],[.158,.002],[.157,.002]]] },
   { nombre: 'Como ahora (para comparar)', fr: carga('carrera_espalda_3'), ancho: 310, alto: 423, cabeza: 270,
     canones: [[[.798,.502],[.778,.484],[.809,.498],[.793,.492],[.797,.489],[.811,.505]]] },
 ];
