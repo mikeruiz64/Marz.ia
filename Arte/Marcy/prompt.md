@@ -149,6 +149,12 @@ Adjuntar `originales/carrera_espalda_3.png`.
 Con este mismo robot visto desde atrás (adjunto su animación de carrera), haz una animación de SALTO de 4 fotogramas en una sola fila, con el mismo tamaño, el mismo estilo de dibujo 2D y la cabeza igual que en la carrera: 1) se agacha un poco para impulsarse, 2) sube estirado con las piernas recogidas, 3) en lo más alto, con las piernas dobladas y los brazos abiertos, 4) cae preparando las piernas para aterrizar. El cañón en el antebrazo derecho (a la derecha de la imagen), visto por detrás, sin la boca de luz. Sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 6b. Corregir el cañón del salto (`originales/salto_espalda_1.png`)
+
+```
+Esta es una animación de salto de 4 fotogramas de un robot visto desde atrás. Rehazla manteniendo EXACTAMENTE las mismas 4 posturas, el mismo tamaño, la misma posición de cada fotograma y el mismo estilo de dibujo 2D, corrigiendo solo esto: el cañón del antebrazo derecho (a la derecha de la imagen) se ve desde atrás, apuntando hacia el fondo, así que NO se ve su boca: su extremo es redondo y liso, igual que en la animación de carrera que adjunto. Todo lo demás sin cambios. Una sola fila de 4 fotogramas, sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

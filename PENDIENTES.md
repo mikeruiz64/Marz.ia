@@ -53,7 +53,8 @@
 - [x] Elegida la tira 3 y puesta en el juego — 2026-11-27
 - [ ] 🟢 Opcional: corregir solo el fotograma 2 de la tira 3 (aún enseña la boca del cañón)
 - [x] Fundido limitado al último 40 % de cada fotograma (menos tiempo con brazos y piernas transparentes), en el juego y en la página de revisión — 2026-11-27
-- [~] 🔴 Salto: 4 fotogramas (`originales/salto_espalda_1.png` → `Arte/Marcy/salto_espalda/`), escalados ×0,90 para igualar la cabeza con la carrera; en `revision/salto.html`. Esperando a que el usuario lo apruebe
+- [x] Salto en el juego: 4 fotogramas (`Arte/Marcy/salto_espalda/`) escalados ×0,90, más una subida extra de 1,2 unidades en arco; comprobado con capturas en Windows (sube, arriba, cae) e instalado en el móvil — 2026-11-27
+- [ ] 🟡 Cañón del salto: enseña la boca en los 4 fotogramas (prompt 6b)
 - [ ] 🟡 Animaciones de Marcy que faltan: cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos

@@ -10,7 +10,8 @@ public class Juego : MonoBehaviour
     Pantalla pantalla = Pantalla.Preparacion;
     Nivel nivel;
     float xMarcy = 1f, tExplosion;
-    static Texture2D[] correr; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3)
+    static Texture2D[] correr, saltar; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3 y salto_espalda)
+    const float EscalaSalto = 270f / 299f; // en la tira del salto Marcy sale más grande: iguala el ancho de la cabeza (ver los .json de Arte/Marcy)
 
     Vector2 inicioToque;
     bool tocando, gestoHecho;
@@ -48,6 +49,15 @@ public class Juego : MonoBehaviour
         Empezar();
         yield return new WaitForSeconds(4f);
         ScreenCapture.CaptureScreenshot(ruta);
+        // Y tres momentos de un salto (sube, arriba, cae), que en el móvil no da tiempo a capturar.
+        yield return new WaitForSeconds(0.5f);
+        nivel.invulnerable = 99f;
+        nivel.Saltar();
+        foreach (float espera in new[] { 0.06f, 0.2f, 0.17f })
+        {
+            yield return new WaitForSeconds(espera);
+            ScreenCapture.CaptureScreenshot(ruta.Replace(".png", $"_salto{nivel.salto:0.00}.png"));
+        }
         yield return new WaitForSeconds(1f);
         Application.Quit();
     }
@@ -278,21 +288,32 @@ public class Juego : MonoBehaviour
         else
         {
             bool visible = nivel.invulnerable <= 0f || Mathf.Repeat(Time.time * 10f, 1f) < 0.5f;
-            float t = nivel.EnElAire ? 1.35f : 1f;
             string estado = nivel.resbalon > 0f ? "resbala" : nivel.vidas == 2 ? "chispas" : nivel.vidas == 1 ? "humo" : "";
             if (visible)
             {
-                // Carrera de espaldas a 12 fotogramas/s con fundido: el siguiente dibujo aparece poco a poco sobre el actual.
                 correr ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6 }, i => Resources.Load<Texture2D>($"Marcy/correr_{i}"));
-                float pos = Time.time * 12f, f = Mathf.Clamp01((pos % 1f - 0.6f) / 0.4f); // fundido solo en el último 40 % de cada fotograma: menos tiempo con brazos y piernas transparentes
-                int k = (int)pos % correr.Length;
-                float alto = u * 2.4f * t, ancho = alto * correr[k].width / correr[k].height;
-                var r = R(xMarcy, 0.5f + (t - 1f) * 1.5f, ancho, alto);
-                GUI.DrawTexture(r, correr[k]);
-                var antes = GUI.color;
-                GUI.color = new Color(1f, 1f, 1f, f * f * (3f - 2f * f));
-                GUI.DrawTexture(r, correr[(k + 1) % correr.Length]);
-                GUI.color = antes;
+                saltar ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4 }, i => Resources.Load<Texture2D>($"Marcy/saltar_{i}"));
+                float alto = u * 2.4f, ancho = alto * correr[0].width / correr[0].height;
+                var r = R(xMarcy, 0.5f, ancho, alto); // rectángulo de la carrera: su borde de abajo es el suelo
+                if (nivel.EnElAire)
+                {
+                    // Salto de 0,6 s: 2 sube, 3 arriba, 4 cae, 1 aterriza (el 1 no se usa al despegar: el salto responde al instante).
+                    float p = 1f - nivel.salto / Nivel.DuracionSalto;
+                    var tex = saltar[p < 0.2f ? 1 : p < 0.6f ? 2 : p < 0.85f ? 3 : 0];
+                    float k = alto / correr[0].height * EscalaSalto, sube = Mathf.Sin(p * Mathf.PI) * u * 1.2f; // el dibujo sube poco: se eleva algo más
+                    GUI.DrawTexture(new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k - sube, tex.width * k, tex.height * k), tex);
+                }
+                else
+                {
+                    // Carrera de espaldas a 12 fotogramas/s con fundido: el siguiente dibujo aparece poco a poco sobre el actual.
+                    float pos = Time.time * 12f, f = Mathf.Clamp01((pos % 1f - 0.6f) / 0.4f); // fundido solo en el último 40 % de cada fotograma: menos tiempo con brazos y piernas transparentes
+                    int k = (int)pos % correr.Length;
+                    GUI.DrawTexture(r, correr[k]);
+                    var antes = GUI.color;
+                    GUI.color = new Color(1f, 1f, 1f, f * f * (3f - 2f * f));
+                    GUI.DrawTexture(r, correr[(k + 1) % correr.Length]);
+                    GUI.color = antes;
+                }
                 if (estado != "") GUI.Label(new Rect(r.x - ancho, r.yMax, ancho * 3f, u * 0.8f), estado); // provisional hasta tener el arte del daño
             }
         }
