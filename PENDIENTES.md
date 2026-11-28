@@ -63,7 +63,7 @@
 - [ ] 🟡 Tramos horizontales: Marcy de perfil (referencia: Super Mario Run)
 - [x] Cambio de carril D en el juego: 0,12 s con arranque y frenado suaves e inclinación de 10° que se endereza en 0,24 s; sombra también al correr; comprobado con captura e instalado — 2026-11-27
 - [x] Hoja de efectos traída (`originales/efectos_1.png`), recortada en `Arte/Efectos/` con `scripts/efectos.py` (cierra los huecos del borde para no vaciar el blanco de dentro; corta los fotogramas por los huecos más anchos) — 2026-11-27
-- [~] 🔴 Efectos puestos como en el juego en `revision/efectos.html` (paso cada 0,25 s, despegue, aterrizaje, líneas al cambiar de carril); esperando a que el usuario los apruebe
+- [x] Efectos aprobados y puestos en el juego (`Assets/Resources/Efectos/`): polvo en cada paso que se queda en el suelo, impulso al despegar, nube al aterrizar y líneas de velocidad al cambiar de carril; comprobado con capturas e instalado — 2026-11-27
 - [ ] 🟡 Animaciones de Marcy que faltan: daño y explosión
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo

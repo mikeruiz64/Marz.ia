@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +18,20 @@ public class Juego : MonoBehaviour
     int carrilVisto = 1;
     static Texture2D[] correr, saltar; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3 y salto_espalda_2)
     static Texture2D sombra;
+
+    // Efectos de polvo y movimiento (Arte/Efectos, aprobados por el usuario en Arte/Marcy/revision/efectos.html).
+    // dur: segundos; esc: ancho respecto al de Marcy.
+    class Efecto { public string tipo; public float x, y, t0, lado; public bool espejo, pegado; }
+    static readonly Dictionary<string, (float dur, float esc, int n)> TiposEfecto = new()
+    {
+        ["paso"] = (0.3f, 1f, 4), ["aterrizar"] = (0.35f, 1.5f, 4), ["lateral"] = (0.22f, 1.6f, 3), ["despegue"] = (0.22f, 1.4f, 3),
+    };
+    static Dictionary<string, Texture2D[]> texEfectos;
+    readonly List<Efecto> efectos = new();
+    const float CadaPaso = 0.25f; // dos pisadas por vuelta de carrera (0,5 s)
+    float proxPaso, ladoPaso = 0.18f;
+    bool enAireAntes;
+    const float PiesY = -0.7f;    // altura del suelo bajo Marcy, en unidades del mundo
 
     // Elipse oscura y difuminada para la sombra en el suelo.
     static Texture2D Sombra()
@@ -79,6 +95,11 @@ public class Juego : MonoBehaviour
             nivel.invulnerable = 0f; // sin parpadeo, para que Marcy salga en la captura
             ScreenCapture.CaptureScreenshot(ruta.Replace(".png", $"_salto{nivel.salto:0.00}.png"));
         }
+        // Justo después de aterrizar (nube de polvo).
+        while (nivel.EnElAire) yield return null;
+        yield return new WaitForSeconds(0.1f);
+        nivel.invulnerable = 0f;
+        ScreenCapture.CaptureScreenshot(ruta.Replace(".png", "_aterriza.png"));
         // Y un cambio de carril a medias (para ver la inclinación).
         yield return new WaitForSeconds(0.6f);
         nivel.CambiarCarril(nivel.carril < 2 ? 1 : -1);
@@ -99,6 +120,7 @@ public class Juego : MonoBehaviour
         nivel = new Nivel(Random.Range(0, int.MaxValue));
         xMarcy = desdeX = carrilVisto = nivel.carril;
         tCambio = -9f;
+        efectos.Clear(); enAireAntes = false; proxPaso = 0f;
         tExplosion = 0f;
         tocando = false;
         pantalla = Pantalla.Jugando;
@@ -117,7 +139,23 @@ public class Juego : MonoBehaviour
 
         LeerToques();
         nivel.Paso(Time.deltaTime);
-        if (nivel.carril != carrilVisto) { desdeX = xMarcy; tCambio = Time.time; dirCambio = Mathf.Sign(nivel.carril - carrilVisto); carrilVisto = nivel.carril; }
+        if (nivel.carril != carrilVisto)
+        {
+            desdeX = xMarcy; tCambio = Time.time; dirCambio = Mathf.Sign(nivel.carril - carrilVisto); carrilVisto = nivel.carril;
+            // Líneas de velocidad detrás de Marcy, en el lado del que viene; van pegadas a ella.
+            efectos.Add(new Efecto { tipo = "lateral", t0 = Time.time, lado = -0.55f * dirCambio, espejo = dirCambio < 0, pegado = true });
+        }
+        if (nivel.EnElAire != enAireAntes)
+        {
+            efectos.Add(new Efecto { tipo = nivel.EnElAire ? "despegue" : "aterrizar", x = xMarcy, y = PiesY, t0 = Time.time });
+            enAireAntes = nivel.EnElAire;
+        }
+        if (!nivel.EnElAire && Time.time >= proxPaso)
+        {
+            efectos.Add(new Efecto { tipo = "paso", x = xMarcy, y = PiesY, t0 = Time.time, lado = ladoPaso });
+            ladoPaso = -ladoPaso; proxPaso = Time.time + CadaPaso;
+        }
+        efectos.RemoveAll(e => Time.time - e.t0 >= TiposEfecto[e.tipo].dur);
         float c = Mathf.Clamp01((Time.time - tCambio) / DuracionCambio);
         xMarcy = Mathf.Lerp(desdeX, nivel.carril, c * c * (3f - 2f * c)); // arranca y frena suave
         if (nivel.estado == EstadoNivel.Ganado)
@@ -320,7 +358,6 @@ public class Juego : MonoBehaviour
         {
             bool visible = nivel.invulnerable <= 0f || Mathf.Repeat(Time.time * 10f, 1f) < 0.5f;
             string estado = nivel.resbalon > 0f ? "resbala" : nivel.vidas == 2 ? "chispas" : nivel.vidas == 1 ? "humo" : "";
-            if (visible)
             {
                 correr ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6 }, i => Resources.Load<Texture2D>($"Marcy/correr_{i}"));
                 saltar ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6, 7 }, i => Resources.Load<Texture2D>($"Marcy/saltar_{i}"));
@@ -339,11 +376,32 @@ public class Juego : MonoBehaviour
                 sombra ??= Sombra();
                 float ws = ancho * 0.75f * (1f - 0.35f * h);
                 GUI.DrawTexture(new Rect(r.center.x - ws / 2f, r.yMax - ws * 0.14f, ws, ws * 0.22f), sombra);
+                // Efectos: los del suelo debajo de Marcy; las líneas de velocidad, encima.
+                texEfectos ??= TiposEfecto.ToDictionary(t => t.Key, t => System.Array.ConvertAll(Enumerable.Range(1, t.Value.n).ToArray(), i => Resources.Load<Texture2D>($"Efectos/{t.Key}_{i}")));
+                void PintarEfectos(bool lineas)
+                {
+                    foreach (var e in efectos)
+                    {
+                        if ((e.tipo == "lateral") != lineas) continue;
+                        var (dur, esc, n) = TiposEfecto[e.tipo];
+                        float edad = Time.time - e.t0;
+                        var tex = texEfectos[e.tipo][Mathf.Min(n - 1, (int)(edad / dur * n))];
+                        float w = ancho * esc, hh = w * tex.height / tex.width;
+                        // El polvo se queda en el suelo, que avanza hacia Marcy; las líneas van con ella.
+                        Vector2 b = e.pegado ? new Vector2(r.center.x, r.yMax - alto * 0.55f) : A(e.x, e.y - edad * Nivel.Velocidad);
+                        float cx = b.x + e.lado * ancho, fondo = e.pegado ? b.y : b.y + hh * 0.08f;
+                        var rect = new Rect(cx - w / 2f, fondo - hh, w, hh);
+                        if (e.espejo) GUI.DrawTextureWithTexCoords(rect, tex, new Rect(1f, 0f, -1f, 1f));
+                        else GUI.DrawTexture(rect, tex);
+                    }
+                }
+                PintarEfectos(false);
                 // Inclinación al cambiar de carril, girando desde los pies.
                 var matriz = GUI.matrix;
                 float inc = Inclinacion * dirCambio * Mathf.Sin(Mathf.PI * Mathf.Clamp01((Time.time - tCambio) / DuracionInclinacion));
                 GUIUtility.RotateAroundPivot(inc, new Vector2(r.center.x, r.yMax));
-                if (nivel.EnElAire)
+                if (!visible) { } // parpadeo de invulnerable: Marcy no se dibuja este instante
+                else if (nivel.EnElAire)
                 {
                     int fot = 0;
                     while (fot < TurnosSalto.Length && p >= TurnosSalto[fot]) fot++; // 7 dibujos: despega, sube, llega, arriba, empieza a caer, cae, aterriza
@@ -363,6 +421,7 @@ public class Juego : MonoBehaviour
                     GUI.color = antes;
                 }
                 GUI.matrix = matriz;
+                PintarEfectos(true);
                 if (estado != "") GUI.Label(new Rect(r.x - ancho, r.yMax, ancho * 3f, u * 0.8f), estado); // provisional hasta tener el arte del daño
             }
         }
