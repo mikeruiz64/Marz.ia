@@ -27,10 +27,10 @@ def separar(entrada, carpeta, nombre='f', hueco=12):
     filas_con = [y for y in range(h) if any(not fondo[y][x] for x in range(w))]
     y1, y2 = min(filas_con), max(filas_con)
     alto_cabeza = (y2 - y1) // 3
-    centros, anchos = [], []
+    centros, anchos, cabezas = [], [], []
     for a, b in tramos:
         cols = [x for x in range(a, b + 1) if any(not fondo[y][x] for y in range(y1, y1 + alto_cabeza))]
-        centros.append((min(cols) + max(cols)) // 2)
+        centros.append((min(cols) + max(cols)) // 2); cabezas.append(max(cols) - min(cols) + 1)
         anchos.append(max(centros[-1] - a, b - centros[-1]))
     media = max(anchos) + 4
     borde = mapa_borde(pix, fondo, w, h)
@@ -45,7 +45,8 @@ def separar(entrada, carpeta, nombre='f', hueco=12):
                 f.append(color_final(pix[y][x], (x, y) in borde))
             filas.append(f)
         n = f'{nombre}_{i + 1}.png'; guardar_png(os.path.join(carpeta, n), filas); archivos.append(n)
-    json.dump({'origen': os.path.basename(entrada), 'ancho': 2 * media, 'alto': y2 - y1 + 1, 'fotogramas': archivos},
+    json.dump({'origen': os.path.basename(entrada), 'ancho': 2 * media, 'alto': y2 - y1 + 1, 'fotogramas': archivos,
+               'cabeza': round(sum(cabezas) / len(cabezas))},  # ancho medio de la cabeza: para igualar la escala entre tiras
               open(os.path.join(carpeta, nombre + '.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     return archivos
 

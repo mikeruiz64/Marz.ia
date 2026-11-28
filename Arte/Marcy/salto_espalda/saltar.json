@@ -1,0 +1,12 @@
+{
+ "origen": "salto_espalda_1.png",
+ "ancho": 484,
+ "alto": 579,
+ "fotogramas": [
+  "saltar_1.png",
+  "saltar_2.png",
+  "saltar_3.png",
+  "saltar_4.png"
+ ],
+ "cabeza": 299
+}

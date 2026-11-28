@@ -141,6 +141,14 @@ Esta es una animación de carrera de 6 fotogramas de un robot visto desde atrás
 Todo lo demás (brazos, piernas, mochila, colores) sin cambios. Una sola fila de 6 fotogramas, sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 6. Salto (de espaldas)
+
+Adjuntar `originales/carrera_espalda_3.png`.
+
+```
+Con este mismo robot visto desde atrás (adjunto su animación de carrera), haz una animación de SALTO de 4 fotogramas en una sola fila, con el mismo tamaño, el mismo estilo de dibujo 2D y la cabeza igual que en la carrera: 1) se agacha un poco para impulsarse, 2) sube estirado con las piernas recogidas, 3) en lo más alto, con las piernas dobladas y los brazos abiertos, 4) cae preparando las piernas para aterrizar. El cañón en el antebrazo derecho (a la derecha de la imagen), visto por detrás, sin la boca de luz. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

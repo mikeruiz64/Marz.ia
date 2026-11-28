@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-037 — 2026-11-27 — Salto de Marcy
+**Alcance:** 4 fotogramas de salto traídos por el usuario (`Arte/Marcy/originales/salto_espalda_1.png`, prompt 6). · **Hallazgos:** buenas posturas (agachado, subida, arriba con brazos abiertos, caída); Marcy sale un 10 % más grande que en la carrera (cabeza de 299 px frente a 270); el cañón enseña la boca en los 4. · **Acciones:** `fotogramas.py` guarda el ancho medio de la cabeza para igualar escalas entre tiras; salto recortado en `Arte/Marcy/salto_espalda/`; `revision/salto.html` encadena carrera → salto → carrera con los tiempos del juego (salto de 0,6 s: 2 sube, 3 arriba, 4 cae, 1 aterriza; el 1 no se usa al despegar para no retrasar la respuesta al dedo) y tiene cámara lenta. · **Riesgos:** la altura del salto dibujada es pequeña; en el juego quizá haga falta subirlo un poco más. · **Estado:** abierto, a la espera del usuario.
+
 ## AUD-036 — 2026-11-27 — Tira de carrera corregida
 **Alcance:** tira rehecha con el prompt 5c (`Arte/Marcy/originales/carrera_espalda_3.png`). · **Hallazgos:** comparada fotograma a fotograma con la tira 2: mismas posturas; la cabeza ya es igual en los 6; el cañón pasa a verse por detrás (extremo redondo con luz) en 5 de 6, pero el fotograma 2 sigue enseñando la boca; el cañón se lee menos como cañón. · **Acciones:** recortada con el script nuevo (sin filo blanco) en `Arte/Marcy/carrera_espalda_3/`; selector de tira en `revision/carrera.html`. Recomendada la tira 3 y aceptada por el usuario: puesta en `Assets/Resources/Marcy/` (mismos nombres, se conservan los ajustes de importación). Pruebas [OK]; APK compilado e instalado por USB en el móvil del usuario (CPH2695); captura de la pantalla real ampliada ×4: Marcy sin filo blanco. El usuario lo confirma jugando: sin líneas raras (tampoco al saltar), carrera fluida, tamaño correcto. · **Estado:** cerrado.
 

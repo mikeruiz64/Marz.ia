@@ -53,7 +53,8 @@
 - [x] Elegida la tira 3 y puesta en el juego — 2026-11-27
 - [ ] 🟢 Opcional: corregir solo el fotograma 2 de la tira 3 (aún enseña la boca del cañón)
 - [x] Fundido limitado al último 40 % de cada fotograma (menos tiempo con brazos y piernas transparentes), en el juego y en la página de revisión — 2026-11-27
-- [ ] 🟡 Animaciones de Marcy que faltan: saltar, cambiar de carril, daño y explosión
+- [~] 🔴 Salto: 4 fotogramas (`originales/salto_espalda_1.png` → `Arte/Marcy/salto_espalda/`), escalados ×0,90 para igualar la cabeza con la carrera; en `revision/salto.html`. Esperando a que el usuario lo apruebe
+- [ ] 🟡 Animaciones de Marcy que faltan: cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`
