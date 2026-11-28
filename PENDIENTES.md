@@ -40,7 +40,9 @@
 - [x] Mochila suelta (`originales/mochila_espalda_1.png`), recortada y puesta en el montaje — 2026-11-27
 - [x] Piezas recortadas con fondo transparente en `Arte/Marcy/piezas_espalda/` (script `Arte/Marcy/scripts/recortar.py`) — 2026-11-27
 - [x] Carrera de espaldas animada por piezas (`Arte/Marcy/revision/correr.html`): **rechazada** por el usuario («horribles») — 2026-11-27
-- [ ] 🔴 Decidir otra forma de animar la carrera
+- [x] Forma de animar: fotograma a fotograma generado con ChatGPT — 2026-11-27
+- [x] Primer ciclo de 6 fotogramas (`originales/carrera_espalda_1.png`): buen formato, pero al usuario le gusta más el movimiento de `poses_espalda_1.png`; el cañón apunta hacia atrás — 2026-11-27
+- [ ] 🔴 Ciclo de carrera con el formato del primero y el movimiento de las poses (prompt 5)
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`

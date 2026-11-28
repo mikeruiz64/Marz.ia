@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-032 — 2026-11-27 — Carrera fotograma a fotograma
+**Alcance:** se descarta animar por piezas y se pasa a fotogramas generados. · **Hallazgos:** primer ciclo de 6 fotogramas (`Arte/Marcy/originales/carrera_espalda_1.png`): formato bueno (fila, mismo tamaño, cañón siempre a la derecha), pero el movimiento es rígido y el cañón enseña la boca (apunta hacia atrás). El usuario prefiere el movimiento de `poses_espalda_1.png`. · **Acciones:** prompt 5 que pide el formato del primero con el movimiento del segundo y el cañón apuntando al frente. · **Estado:** abierto.
+
 ## AUD-031 — 2026-11-27 — Recorte de piezas y propuestas de carrera
 **Alcance:** recortar las piezas de espaldas y proponer la carrera. · **Acciones:** `Arte/Marcy/scripts/recortar.py` (Python sin librerías): quita el blanco que toca el borde, separa las manchas y las guarda con transparencia, sin tocar el dibujo; 10 piezas con nombre en `Arte/Marcy/piezas_espalda/` (el muslo y la pierna salen juntos por la rodilla y se dejan así). Montaje y 3 propuestas de carrera animadas por piezas (A trote, B carrera, C sprint con aplastado) en `Arte/Marcy/revision/correr.html`, en grande y al tamaño del juego. · **Decisión técnica:** animar moviendo y girando piezas en jerarquía, sin huesos que deformen: es más sencillo y basta para un robot. Después llegó la mochila (`originales/mochila_espalda_1.png`): recortada, escalada al torso (×0,38) y puesta entre los hombros, bajo la cabeza. · **Riesgos:** las piernas no doblan la rodilla (suben y se acortan). · **Resultado:** el usuario las rechaza: «las animaciones están horribles». Causas probables: las piernas no doblan la rodilla (solo suben y se acortan), las piezas se mueven sueltas y los brazos van rígidos. · **Estado:** cerrado; se busca otra forma de animar.
 

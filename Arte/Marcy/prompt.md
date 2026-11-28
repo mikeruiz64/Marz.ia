@@ -110,6 +110,16 @@ Las piezas deben encajar entre sí: los extremos que se unen, redondeados, como 
 Con este mismo personaje (adjunta la hoja de personaje final y la imagen de las piezas), dibuja SOLO la mochila de propulsión de la espalda, vista exactamente desde atrás, como pieza suelta para colocarla encima del torso: compacta, blanca, gris y azul, con su luz azul vertical, a la misma escala que las piezas, sobre fondo blanco liso, sin sombras, sin efectos y sin texto.
 ```
 
+## 5. Ciclo de carrera fotograma a fotograma (de espaldas)
+
+Adjuntar `originales/carrera_espalda_1.png` (formato) y `originales/poses_espalda_1.png` (movimiento que gusta al usuario).
+
+```
+Te adjunto dos imágenes del mismo robot visto desde atrás. De la PRIMERA quiero el formato: 6 fotogramas en una sola fila, todos del mismo tamaño, con la cabeza a la misma altura y la misma distancia entre ellos. De la SEGUNDA quiero el tipo de movimiento: carrera enérgica, con el cuerpo un poco inclinado hacia delante, las piernas que se levantan mucho y enseñan la suela de la bota, rebote al pisar y brazos con un balanceo amplio.
+
+Haz un ciclo de carrera de 6 fotogramas que al repetirse forme un bucle continuo, sin cambiar nada del diseño ni del estilo de dibujo 2D. En TODOS los fotogramas: el cañón va en el antebrazo derecho del robot, que visto desde atrás queda a la DERECHA de la imagen, y apunta hacia el fondo, en la misma dirección en que corre, así que se ve su parte trasera y NO la boca de luz. El brazo izquierdo, con la mano, se balancea. Sin sombras, sin polvo, sin líneas de velocidad, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».
