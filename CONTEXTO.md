@@ -49,6 +49,8 @@ Videojuego **2D** en **Unity 6**, **solo para móviles** y **en vertical**. Se l
 
 **Paso 4 · Diseño completo**: arte, Marcy, niveles, sonido e interfaz. Se cierra cuando está definido lo necesario para producir. El prototipo en gris del paso 3 es la base jugable (las pruebas con otras personas son las del paso 7).
 
+**Estado del paso 4 (2026-11-27):** Marcy diseñado (blanco y azul de policía, estrella en el pecho, cañón transformable en el antebrazo, mochila; ver `Docs/CONTEXTO_PERSONAJE.md`). En el juego ya tiene carrera, salto, cambio de carril, sombra, efectos de polvo y disparo desde el cañón. El arte se genera con ChatGPT (`Arte/Marcy/prompt.md`) y se recorta con los scripts de `Arte/Marcy/scripts/`. Referencias de movimiento en `Docs/REFERENCIAS_ANIMACION.md`. Falta: daño y explosión de Marcy, Canchino, interfaz, sonido y niveles.
+
 Pasos cerrados por el usuario: **1 · Idea**, **2 · Diseño esencial** y **3 · Prototipo** (todos el 2026-11-27; el 3, porque el usuario lo da por divertido). Lo escrito aquí y en `Docs/DISENO.md` está aprobado salvo lo marcado como propuesta o pendiente.
 
 ## Diseño

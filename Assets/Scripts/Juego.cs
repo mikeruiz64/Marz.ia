@@ -33,6 +33,13 @@ public class Juego : MonoBehaviour
     bool enAireAntes;
     const float PiesY = -0.7f;    // altura del suelo bajo Marcy, en unidades del mundo
 
+    // Punta del cañón (antebrazo derecho) en cada dibujo, en fracción del fotograma desde arriba a la izquierda.
+    // Medida con Arte/Marcy/scripts/canon.py (busca la luz azul del cañón).
+    static readonly Vector2[] CanonCorrer = { new(0.798f, 0.502f), new(0.778f, 0.484f), new(0.809f, 0.498f), new(0.793f, 0.492f), new(0.797f, 0.489f), new(0.811f, 0.505f) };
+    static readonly Vector2[] CanonSaltar = { new(0.739f, 0.655f), new(0.746f, 0.554f), new(0.741f, 0.451f), new(0.701f, 0.482f), new(0.754f, 0.471f), new(0.72f, 0.608f), new(0.746f, 0.659f) };
+    Vector2 canonMundo = new(1.3f, 0.5f);                 // dónde está ahora la punta del cañón (carril, y), se calcula al dibujar
+    readonly Dictionary<Bala, Vector2> desfaseBala = new(); // cada bala sale del cañón y sigue recta desde ahí
+
     // Elipse oscura y difuminada para la sombra en el suelo.
     static Texture2D Sombra()
     {
@@ -121,6 +128,7 @@ public class Juego : MonoBehaviour
         xMarcy = desdeX = carrilVisto = nivel.carril;
         tCambio = -9f;
         efectos.Clear(); enAireAntes = false; proxPaso = 0f;
+        desfaseBala.Clear();
         tExplosion = 0f;
         tocando = false;
         pantalla = Pantalla.Jugando;
@@ -139,6 +147,10 @@ public class Juego : MonoBehaviour
 
         LeerToques();
         nivel.Paso(Time.deltaTime);
+        // Las balas nuevas salen de la punta del cañón: se guarda la distancia hasta donde las pone el nivel (centro del carril).
+        foreach (var b in nivel.balas)
+            if (!desfaseBala.ContainsKey(b)) desfaseBala[b] = new Vector2(canonMundo.x - b.carril, canonMundo.y - b.y);
+        foreach (var b in desfaseBala.Keys.Where(b => !nivel.balas.Contains(b)).ToList()) desfaseBala.Remove(b);
         if (nivel.carril != carrilVisto)
         {
             desdeX = xMarcy; tCambio = Time.time; dirCambio = Mathf.Sign(nivel.carril - carrilVisto); carrilVisto = nivel.carril;
@@ -325,7 +337,11 @@ public class Juego : MonoBehaviour
             Caja(R(r.carril, r.y + (r.alto ? 1.2f : 0f), u * 1.6f, u * 1.1f), r.esVida ? new Color(0.9f, 0.35f, 0.5f) : new Color(0.3f, 0.6f, 0.95f), r.esVida ? "+1 vida" : "Mazo");
         }
 
-        foreach (var b in nivel.balas) Caja(R(b.carril, b.y, u * 0.25f, u * 0.5f), new Color(1f, 0.9f, 0.3f));
+        foreach (var b in nivel.balas)
+        {
+            desfaseBala.TryGetValue(b, out var d);
+            Caja(R(b.carril + d.x, b.y + d.y, u * 0.25f, u * 0.5f), new Color(1f, 0.9f, 0.3f));
+        }
         foreach (var l in nivel.lanzados) Caja(R(l.x, l.y, u * 0.8f, u * 0.8f), new Color(0.3f, 0.6f, 0.95f), "M");
 
         var at = nivel.ataque;
@@ -397,28 +413,38 @@ public class Juego : MonoBehaviour
                 }
                 PintarEfectos(false);
                 // Inclinación al cambiar de carril, girando desde los pies.
+                // Dibujo que toca y dónde va: salto (7 dibujos: despega, sube, llega, arriba, empieza a caer, cae, aterriza) o carrera.
+                float pos = Time.time * 12f;
+                int fot = 0;
+                Texture2D tex; Rect rm; Vector2 canon;
+                if (nivel.EnElAire)
+                {
+                    while (fot < TurnosSalto.Length && p >= TurnosSalto[fot]) fot++;
+                    tex = saltar[fot];
+                    float k = alto / correr[0].height * EscalaSalto, sube = h * 0.9f * alto * (1f - SubidaDibujada);
+                    rm = new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k - sube, tex.width * k, tex.height * k);
+                    canon = CanonSaltar[fot];
+                }
+                else { fot = (int)pos % correr.Length; tex = correr[fot]; rm = r; canon = CanonCorrer[fot]; }
+                // Punta del cañón en el mundo: de ahí salen las balas (se guarda para Update).
+                var pc = rm.position + Vector2.Scale(canon, rm.size);
+                canonMundo = new Vector2((pc.x - A(1f, 0f).x) / anchoCarril + 1f, A(1f, 0f).y / u - pc.y / u);
+                // Inclinación al cambiar de carril, girando desde los pies.
                 var matriz = GUI.matrix;
                 float inc = Inclinacion * dirCambio * Mathf.Sin(Mathf.PI * Mathf.Clamp01((Time.time - tCambio) / DuracionInclinacion));
                 GUIUtility.RotateAroundPivot(inc, new Vector2(r.center.x, r.yMax));
-                if (!visible) { } // parpadeo de invulnerable: Marcy no se dibuja este instante
-                else if (nivel.EnElAire)
+                if (visible) // con el parpadeo de invulnerable, Marcy no se dibuja algunos instantes
                 {
-                    int fot = 0;
-                    while (fot < TurnosSalto.Length && p >= TurnosSalto[fot]) fot++; // 7 dibujos: despega, sube, llega, arriba, empieza a caer, cae, aterriza
-                    var tex = saltar[fot];
-                    float k = alto / correr[0].height * EscalaSalto, sube = h * 0.9f * alto * (1f - SubidaDibujada);
-                    GUI.DrawTexture(new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k - sube, tex.width * k, tex.height * k), tex);
-                }
-                else
-                {
-                    // Carrera de espaldas a 12 fotogramas/s con fundido: el siguiente dibujo aparece poco a poco sobre el actual.
-                    float pos = Time.time * 12f, f = Mathf.Clamp01((pos % 1f - 0.6f) / 0.4f); // fundido solo en el último 40 % de cada fotograma: menos tiempo con brazos y piernas transparentes
-                    int k = (int)pos % correr.Length;
-                    GUI.DrawTexture(r, correr[k]);
-                    var antes = GUI.color;
-                    GUI.color = new Color(1f, 1f, 1f, f * f * (3f - 2f * f));
-                    GUI.DrawTexture(r, correr[(k + 1) % correr.Length]);
-                    GUI.color = antes;
+                    GUI.DrawTexture(rm, tex);
+                    if (!nivel.EnElAire)
+                    {
+                        // Carrera de espaldas a 12 fotogramas/s con fundido solo en el último 40 % de cada fotograma.
+                        float f = Mathf.Clamp01((pos % 1f - 0.6f) / 0.4f);
+                        var antes = GUI.color;
+                        GUI.color = new Color(1f, 1f, 1f, f * f * (3f - 2f * f));
+                        GUI.DrawTexture(r, correr[(fot + 1) % correr.Length]);
+                        GUI.color = antes;
+                    }
                 }
                 GUI.matrix = matriz;
                 PintarEfectos(true);
