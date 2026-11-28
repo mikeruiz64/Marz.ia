@@ -27,6 +27,8 @@
 
 ## Paso 4 · Diseño completo (actual)
 
+- [ ] 🔴 **Decisión pendiente (planteada por el usuario, 2026-11-28):** niveles verticales en **3D** (como Bendy in Nightmare Run) y horizontales en **2.5D** (como Super Mario Run), en lugar de 2D. Propuesta: antes de cambiar los documentos, prueba pequeña: modelo 3D de Marcy desde su hoja de personaje (IA de imagen a 3D, p. ej. Meshy o Tripo), esqueleto y carrera con Mixamo, en Unity con sombreado tipo dibujo animado sobre un carril 3D, e instalado en el móvil para ver aspecto y fluidez. Se aprovechan `Nivel.cs`, las pruebas, el diseño de Marcy y las medidas de movimiento
+
 - [x] Estilo: 2D con dibujo cartoon (ni pixel art ni 3D); robot adorable. Dos tandas en pixel art descartadas — 2026-11-27
 - [x] Aspecto inicial de Marcy: blanco con partes azules de policía y estrella de policía en el pecho, sin ropa — 2026-11-27
 - [x] Primeras propuestas traídas; elegida la 2.ª con cambios (sin orejas, ojos blancos o azules, cara más seria, estrella en el lado del corazón) — 2026-11-27

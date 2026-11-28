@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-046 — 2026-11-28 — ¿3D y 2.5D en lugar de 2D?
+**Alcance:** el usuario pregunta si los juegos de referencia son 2D. Respuesta: Bendy in Nightmare Run es 3D (perspectiva y giros de cámara en el vídeo) y Super Mario Run es 2.5D (modelos 3D en un plano de perfil). El usuario aclara que quería precisamente eso: verticales en 3D y horizontales en 2.5D. · **Hallazgos:** cambia una decisión de base (el proyecto es 2D). Ventaja: un solo modelo 3D sirve para todos los ángulos y para los dos tipos de nivel. Se aprovechan las reglas (`Nivel.cs`), las pruebas, el diseño de Marcy y las medidas de movimiento; los dibujos 2D de animación dejarían de usarse en el juego. Retos: modelos y animaciones 3D sin saber modelar (IA de imagen a 3D, Mixamo), rendimiento en móviles de gama baja y el PC de 8 GB. · **Acciones:** decisión apuntada como pendiente en PENDIENTES con una prueba pequeña propuesta; no se cambia CONTEXTO hasta que el usuario decida. · **Estado:** abierto.
+
 ## AUD-045 — 2026-11-27 — Marcy apunta con el brazo del último deslizamiento
 **Alcance:** el usuario elige la tira del brazo hacia arriba y pide que el brazo cambie con cada deslizamiento a izquierda o derecha, y que tras lanzar un objeto siga apuntando y disparando con la última dirección. · **Acciones:** `Assets/Resources/Marcy/apuntar_1..6` (de `Arte/Marcy/apuntar_der_3/`); `Juego.cs`: `ladoArma` se fija en cada deslizamiento horizontal (aunque no haya cambio de carril); con la izquierda, carrera, apuntado y salto se dibujan volteados y la punta del cañón se refleja; al correr sin objeto usa la tira de apuntar (escala 270/251, punta medida con `canon.py --punta`); con objeto en la mano, la carrera normal; el objeto lanzado sale de la mano como las balas. El modo `-captura` también apunta con la izquierda. · **Pruebas:** [OK]; capturas de Windows (derecha, salto, cambio de carril, izquierda) bien; APK instalado. · **Estado:** cerrado.
 
