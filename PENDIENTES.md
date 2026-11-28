@@ -32,7 +32,8 @@
 - [x] Primeras propuestas traídas; elegida la 2.ª con cambios (sin orejas, ojos blancos o azules, cara más seria, estrella en el lado del corazón) — 2026-11-27
 - [x] Diseño de Marcy: `Arte/Marcy/originales/marcy_v3.png` (cejas más tranquilas que la v2) — 2026-11-27
 - [x] Hoja de personaje: `Arte/Marcy/originales/hoja_personaje_1.png` — 2026-11-27
-- [ ] 🔴 Añadir a la v3 gris en articulaciones y líneas de piezas de armadura (prompt 1c); después rehacer la hoja de personaje
+- [x] v4: gris en articulaciones y piezas de armadura (`marcy_v4.png`) — 2026-11-27
+- [ ] 🔴 Cañón en el antebrazo y mochila en la espalda (prompt 1d); después rehacer la hoja de personaje
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`
 - [ ] 🟡 Trajes para vestir a Marcy (p. ej. de detective): cuáles, cómo se consiguen y dónde se eligen (¿en el Arsenal?)
 - [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)

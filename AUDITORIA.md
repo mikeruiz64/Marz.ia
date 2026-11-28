@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-026 — 2026-11-27 — Armadura, cañón y mochila de Marcy
+**Alcance:** el usuario añade gris y piezas de armadura (v4, `Arte/Marcy/originales/marcy_v4.png`) y pide recomendaciones. · **Propuestas:** mochila en la espalda (en vertical se le ve de espaldas), cañón en el antebrazo (de dónde sale el disparo) y luz de sirena. · **Decisión del usuario:** cañón y mochila sí; sirena no. · **Acciones:** prompt 1d; hoja de personaje pendiente de rehacer con la versión final. · **Estado:** abierto.
+
 ## AUD-025 — 2026-11-27 — Diseño y hoja de personaje de Marcy
 **Alcance:** el usuario trae la versión rehecha (v2), una con cejas más tranquilas (v3) y la hoja de personaje hecha a partir de la v3. · **Hallazgos:** la v3 cumple lo pedido (sin orejas, ojos blancos, cara seria sin parecer enfadada, estrella en el lado del corazón); la hoja es coherente (sin estrella en la espalda y la estrella visible en el perfil derecho, que es su lado izquierdo). · **Acciones:** originales guardados sin tocar en `Arte/Marcy/originales/` (`marcy_v2.png`, `marcy_v3.png`, `hoja_personaje_1.png`); página de revisión actualizada; diseño apuntado en CONTEXTO_PERSONAJE. · **Riesgos:** las imágenes tienen fondo blanco: para el juego habrá que quitarlo; el perfil se ve algo de tres cuartos. · **Estado:** abierto (siguiente: poses).
 

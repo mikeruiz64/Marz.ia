@@ -47,6 +47,21 @@ Con este mismo personaje, sin cambiar su forma, su cara, su expresión, sus prop
 Un solo personaje, cuerpo entero, de frente, de pie, sobre fondo blanco liso, sin texto ni logotipos.
 ```
 
+## 1d. Cañón y mochila (sobre `originales/marcy_v4.png`)
+
+Sin luz de sirena (descartada por el usuario). Adjuntar `originales/marcy_v4.png`.
+
+```
+Con este mismo personaje, sin cambiar su forma, su cara, sus colores, sus piezas de armadura ni su estilo de dibujo 2D cartoon, añade:
+
+1. Un pequeño cañón de energía integrado en el antebrazo derecho, del mismo estilo de armadura blanca, azul y gris, con una boca de luz.
+2. En la espalda, una mochila compacta de propulsión con una luz, del mismo estilo.
+
+No añadas nada en el casco.
+
+Haz una sola imagen con el personaje dos veces, de frente y de espaldas, de cuerpo entero, a la misma escala, sobre fondo blanco liso, sin texto ni logotipos.
+```
+
 ## 2. Hoja de personaje (con la versión elegida)
 
 ```
