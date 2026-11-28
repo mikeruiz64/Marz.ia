@@ -1,0 +1,43 @@
+{
+ "origen": "efectos_1.png",
+ "efectos": {
+  "paso": {
+   "ancho": 394,
+   "alto": 109,
+   "fotogramas": [
+    "paso_1.png",
+    "paso_2.png",
+    "paso_3.png",
+    "paso_4.png"
+   ]
+  },
+  "aterrizar": {
+   "ancho": 393,
+   "alto": 169,
+   "fotogramas": [
+    "aterrizar_1.png",
+    "aterrizar_2.png",
+    "aterrizar_3.png",
+    "aterrizar_4.png"
+   ]
+  },
+  "lateral": {
+   "ancho": 639,
+   "alto": 117,
+   "fotogramas": [
+    "lateral_1.png",
+    "lateral_2.png",
+    "lateral_3.png"
+   ]
+  },
+  "despegue": {
+   "ancho": 563,
+   "alto": 226,
+   "fotogramas": [
+    "despegue_1.png",
+    "despegue_2.png",
+    "despegue_3.png"
+   ]
+  }
+ }
+}

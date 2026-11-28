@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcy · efectos</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1c1c22; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.nota { margin: 0 0 14px; color: #a8a8b4; max-width: 85ch; }
+  .fila { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  canvas { background: #2a2a2e; border-radius: 8px; }
+  .botones { margin: 10px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button { background: #34343e; color: #e8e8ee; border: 1px solid #4a4a56; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.activo { background: #3ee0ff; color: #12121a; border-color: #3ee0ff; }
+  ul { color: #b8b8c4; font-size: 14px; max-width: 85ch; }
+</style>
+</head>
+<body>
+<h1>Marcy · efectos de polvo y movimiento</h1>
+<p class="nota">Efectos de <code>originales/efectos_1.png</code>, recortados sin retocar (en <code>Arte/Efectos/</code>), puestos como en el juego. Marcy corre, cambia de carril a la derecha, salta y vuelve a la izquierda, en bucle de 4 s. El polvo se queda en el suelo, que avanza hacia abajo.</p>
+<ul>
+  <li><b>Al pisar:</b> nubecita de polvo cada paso, alternando pie izquierdo y derecho.</li>
+  <li><b>Al despegar:</b> rayitas de impulso hacia arriba.</li>
+  <li><b>Al aterrizar:</b> nube grande a ras de suelo.</li>
+  <li><b>Al cambiar de carril:</b> líneas de velocidad detrás de Marcy, en el lado del que viene.</li>
+</ul>
+<div class="botones" id="botones"></div>
+<div class="fila">
+  <canvas id="grande" width="520" height="620"></canvas>
+  <div><canvas id="peque" width="230" height="300"></canvas><p class="nota" style="margin-top:6px">tamaño en el juego (aprox.)</p></div>
+</div>
+<script>
+const carga = (n, k) => [...Array(k)].map((_, i) => { const im = new Image(); im.src = `${n}_${i + 1}.png`; return im; });
+const CORRER = carga('../carrera_espalda_3/correr', 6), SALTAR = carga('../salto_espalda_2/saltar', 7);
+const EF = { paso: carga('../../Efectos/paso', 4), aterrizar: carga('../../Efectos/aterrizar', 4), lateral: carga('../../Efectos/lateral', 3), despegue: carga('../../Efectos/despegue', 3) };
+// duración (s) y ancho respecto al ancho de Marcy de cada efecto
+const DEF = { paso: [0.3, 1.0], aterrizar: [0.35, 1.5], lateral: [0.22, 1.6], despegue: [0.22, 1.4] };
+const ESC_SALTO = 270 / 229, TURNOS = [0.06, 0.15, 0.27, 0.52, 0.68, 0.86];
+let lento = 1, conEfectos = true;
+for (const [n, f] of [['Velocidad real', () => lento = 1], ['A cámara lenta (×4)', () => lento = 4], ['Sin efectos (comparar)', () => conEfectos = !conEfectos]]) {
+  const b = document.createElement('button'); b.textContent = n;
+  b.onclick = () => { f(); if (n.startsWith('Sin')) b.classList.toggle('activo', !conEfectos); else document.querySelectorAll('#botones button').forEach(x => { if (!x.textContent.startsWith('Sin')) x.classList.toggle('activo', x === b); }); };
+  if (n === 'Velocidad real') b.classList.add('activo');
+  document.getElementById('botones').appendChild(b);
+}
+const suave = x => x * x * (3 - 2 * x);
+// Línea de tiempo (s dentro del bucle de 4 s): cambio a la derecha, salto, cambio a la izquierda.
+const CICLO = 4, T_DER = 0.5, T_SALTO = 1.5, T_IZQ = 3.0, DUR_SALTO = 0.8, DUR_CAMBIO = 0.12, DUR_INCL = 0.24;
+function estado(t) {
+  // carril visual, inclinación, salto (fase o -1)
+  let x = 1, dir = 0, tc = -9;
+  if (t >= T_DER) { x = 1 + suave(Math.min(1, (t - T_DER) / DUR_CAMBIO)); dir = 1; tc = T_DER; }
+  if (t >= T_IZQ) { x = 2 - suave(Math.min(1, (t - T_IZQ) / DUR_CAMBIO)); dir = -1; tc = T_IZQ; }
+  const incl = 10 * dir * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - tc) / DUR_INCL)));
+  const p = t >= T_SALTO && t < T_SALTO + DUR_SALTO ? (t - T_SALTO) / DUR_SALTO : -1;
+  return { x, incl, p, dir, tc };
+}
+function altura(p) {
+  if (p < .25) { const x = p / .25; return 1 - (1 - x) * (1 - x); }
+  if (p < .55) return 1 - .04 * Math.sin((p - .25) / .3 * Math.PI);
+  const x = (p - .55) / .45; return 1 - x * x;
+}
+// Efectos que han salido: { tipo, x (carril), t0, lado, espejo }
+function efectos(t) {
+  const lista = [];
+  for (let k = Math.floor(t / 0.25) - 2; k <= Math.floor(t / 0.25); k++) {   // pasos cada 0,25 s (dos por vuelta de carrera)
+    const tk = k * 0.25; if (tk < 0) continue;
+    if (tk >= T_SALTO - 0.05 && tk < T_SALTO + DUR_SALTO) continue;          // en el aire no pisa
+    lista.push({ tipo: 'paso', x: estado(tk).x, t0: tk, lado: k % 2 ? 0.18 : -0.18 });
+  }
+  lista.push({ tipo: 'despegue', x: estado(T_SALTO).x, t0: T_SALTO, lado: 0 });
+  lista.push({ tipo: 'aterrizar', x: estado(T_SALTO + DUR_SALTO).x, t0: T_SALTO + DUR_SALTO, lado: 0 });
+  lista.push({ tipo: 'lateral', x: 1, t0: T_DER, lado: -0.55, espejo: false, pegado: true });
+  lista.push({ tipo: 'lateral', x: 2, t0: T_IZQ, lado: 0.55, espejo: true, pegado: true });
+  return lista.filter(e => t >= e.t0 && t < e.t0 + DEF[e.tipo][0]);
+}
+function dibujar(cv, t) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  const carril = (W - 8) / 3; for (let c = 0; c < 3; c++) { g.fillStyle = '#87878d'; g.fillRect(4 + c * carril + 2, 0, carril - 4, H); }
+  const alto = H * 0.42, ancho = alto * 310 / 423, suelo = H * 0.9, velSuelo = 2.5 * alto; // 6 u/s con Marcy de 2,4 u
+  const cx = x => 4 + carril * (x + .5);
+  const e = estado(t);
+  // sombra
+  const h = e.p >= 0 ? altura(e.p) : 0, ws = ancho * .75 * (1 - .35 * h);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(cx(e.x), suelo, ws / 2, ws * .11, 0, 0, 7); g.fill();
+  const ef = conEfectos ? efectos(t) : [];
+  const pintaEf = (f) => {
+    const [dur, esc] = DEF[f.tipo], fr = EF[f.tipo], i = Math.min(fr.length - 1, Math.floor((t - f.t0) / dur * fr.length)), im = fr[i];
+    if (!im.naturalWidth) return;
+    const w = ancho * esc, hh = w * im.naturalHeight / im.naturalWidth;
+    const baja = f.pegado ? 0 : (t - f.t0) * velSuelo;               // el polvo se queda en el suelo, que avanza
+    const x = cx(f.pegado ? e.x : f.x) + f.lado * ancho, y = f.tipo === 'lateral' ? suelo - alto * .55 : suelo + baja + hh * .08;
+    g.save(); g.translate(x, y); if (f.espejo) g.scale(-1, 1); g.drawImage(im, -w / 2, -hh, w, hh); g.restore();
+  };
+  ef.filter(f => f.tipo !== 'lateral').forEach(pintaEf);
+  // Marcy
+  g.save(); g.translate(cx(e.x), suelo); g.rotate(e.incl * Math.PI / 180);
+  if (e.p >= 0) {
+    let f = 0; while (f < TURNOS.length && e.p >= TURNOS[f]) f++;
+    const im = SALTAR[f], k = alto / 423 * ESC_SALTO, sube = h * .9 * alto * .55;
+    if (im.naturalWidth) g.drawImage(im, -im.naturalWidth * k / 2, -im.naturalHeight * k - sube, im.naturalWidth * k, im.naturalHeight * k);
+  } else {
+    const pos = t * 12, k = Math.floor(pos) % 6, fu = Math.min(1, Math.max(0, (pos % 1 - .6) / .4));
+    g.drawImage(CORRER[k], -ancho / 2, -alto, ancho, alto);
+    g.globalAlpha = fu * fu * (3 - 2 * fu); g.drawImage(CORRER[(k + 1) % 6], -ancho / 2, -alto, ancho, alto); g.globalAlpha = 1;
+  }
+  g.restore();
+  ef.filter(f => f.tipo === 'lateral').forEach(pintaEf);
+}
+let t0 = null;
+function bucle(ms) {
+  if (t0 === null) t0 = ms;
+  const fijo = new URLSearchParams(location.search).get('t');
+  const t = fijo !== null ? +fijo : ((ms - t0) / 1000 / lento) % CICLO;
+  dibujar(document.getElementById('grande'), t); dibujar(document.getElementById('peque'), t);
+  requestAnimationFrame(bucle);
+}
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>

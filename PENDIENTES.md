@@ -62,7 +62,8 @@
 - [ ] 🟡 Niveles de persecución: Marcy de frente, corriendo hacia la cámara (como en la referencia de Bendy); hará falta su carrera de frente
 - [ ] 🟡 Tramos horizontales: Marcy de perfil (referencia: Super Mario Run)
 - [x] Cambio de carril D en el juego: 0,12 s con arranque y frenado suaves e inclinación de 10° que se endereza en 0,24 s; sombra también al correr; comprobado con captura e instalado — 2026-11-27
-- [ ] 🔴 Efectos de la imagen de poses que gustaron al usuario (polvo al pisar y al aterrizar, líneas de velocidad, impulso al despegar): prompt 7, como piezas sueltas
+- [x] Hoja de efectos traída (`originales/efectos_1.png`), recortada en `Arte/Efectos/` con `scripts/efectos.py` (cierra los huecos del borde para no vaciar el blanco de dentro; corta los fotogramas por los huecos más anchos) — 2026-11-27
+- [~] 🔴 Efectos puestos como en el juego en `revision/efectos.html` (paso cada 0,25 s, despegue, aterrizaje, líneas al cambiar de carril); esperando a que el usuario los apruebe
 - [ ] 🟡 Animaciones de Marcy que faltan: daño y explosión
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
