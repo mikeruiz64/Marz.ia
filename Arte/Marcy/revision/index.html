@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcy · propuestas</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1c1c22; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.nota { margin: 0 0 20px; color: #a8a8b4; max-width: 75ch; }
+  .lamina { position: relative; max-width: 1100px; background: #fff; border-radius: 10px; overflow: hidden; }
+  .lamina img { width: 100%; display: block; }
+  .num { position: absolute; top: 10px; width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; background: #1c1c22; color: #fff; font-weight: 700; }
+  .notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; max-width: 1100px; margin-top: 18px; }
+  .notas div { background: #26262e; border: 1px solid #34343e; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #c4c4ce; }
+  .notas b { color: #fff; }
+  .alerta { border-color: #8a5a1a !important; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  .juego { display: flex; gap: 6px; background: #2a2a2e; padding: 10px; border-radius: 8px; width: max-content; }
+  .carril { width: 90px; height: 150px; background: #87878d; position: relative; overflow: hidden; }
+  .recorte { position: absolute; bottom: 8px; left: 50%; width: 62px; height: 92px; transform: translateX(-50%); background-image: url(../originales/propuestas_1.png); background-size: 250px auto; }
+</style>
+</head>
+<body>
+<h1>Marcy · primeras propuestas</h1>
+<p class="nota">Imagen generada por el usuario (original sin tocar en <code>Arte/Marcy/originales/propuestas_1.png</code>). Elige una, o mezcla partes de varias.</p>
+<div class="lamina">
+  <img src="../originales/propuestas_1.png" alt="Cuatro propuestas de Marcy">
+  <span class="num" style="left:11%">1</span><span class="num" style="left:35%">2</span><span class="num" style="left:59%">3</span><span class="num" style="left:83%">4</span>
+</div>
+<div class="notas">
+  <div class="alerta"><b>1 · Casco redondo, ojos cian.</b> Es la que más se parece a Astro Bot (cabeza redonda, discos azules a los lados, ojos azul claro). Arriesgada para publicar.</div>
+  <div><b>2 · Orejas de gato, ojos amarillos.</b> La silueta más distinta y la cara más expresiva (ojos sonrientes). Recomendada.</div>
+  <div><b>3 · Antena, ojos lila.</b> Distinta por la antena y la cabeza ancha, pero el resto se parece bastante a la 1.</div>
+  <div><b>4 · Cabeza de pantalla cuadrada con cresta, ojos verdes.</b> Muy distinta y fácil de reconocer. Recomendada.</div>
+</div>
+<h2>Al tamaño del juego (aprox.)</h2>
+<div class="juego">
+  <div class="carril"><div class="recorte" style="background-position:0px -14px"></div></div>
+  <div class="carril"><div class="recorte" style="background-position:-62px -14px"></div></div>
+  <div class="carril"><div class="recorte" style="background-position:-125px -14px"></div></div>
+  <div class="carril"><div class="recorte" style="background-position:-187px -14px"></div></div>
+</div>
+</body>
+</html>

@@ -12,7 +12,7 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 - **Estilo y tamaño:** no es pixel art (decidido por el usuario, 2026-11-27). **2D con dibujo cartoon** (contorno limpio, colores planos y sombreado suave; no 3D). Robot adorable: cabeza grande con cara-pantalla y ojos de luz, cuerpo y extremidades cortos, sin copiar a ningún personaje. Lo genera el usuario con ChatGPT o Gemini (`Arte/Marcy/prompt.md`). Debe leerse bien en una pantalla de móvil pequeña.
 - **Aspecto inicial (decidido por el usuario, 2026-11-27):** robot sin ropa, **blanco** con **partes en azul de policía** y una **estrella de policía** en el pecho. No hace falta que vista de detective.
 - **Trajes:** se le podrá vestir en el juego (por ejemplo, de detective). Cómo se consiguen y dónde se eligen: por decidir.
-- **Forma exacta y color de los ojos:** por definir con las imágenes que traiga el usuario.
+- **Versión elegida (2026-11-27):** la 2.ª de `Arte/Marcy/originales/propuestas_1.png`, con cambios: sin orejas de gato, ojos de luz blancos o azules, expresión más seria de agente detective y la estrella en el lado izquierdo del pecho (el del corazón). Pendiente de que el usuario la rehaga.
 
 ## 3. Animaciones
 

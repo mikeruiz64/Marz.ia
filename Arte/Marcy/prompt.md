@@ -18,6 +18,21 @@ Requisitos: cuerpo entero, de frente, de pie, sobre fondo blanco liso, sin texto
 Haz 4 versiones distintas en una misma imagen, una al lado de otra: cambia la forma de la cabeza y del cuerpo, dónde van las partes azules y el color de los ojos de luz.
 ```
 
+## 1b. Rehacer la versión elegida (2.ª de `originales/propuestas_1.png`)
+
+Adjuntar `originales/propuestas_1.png`.
+
+```
+En la imagen adjunta hay 4 robots. Rehaz SOLO el segundo empezando por la izquierda, manteniendo su estilo de dibujo 2D cartoon, sus colores (blanco y azul de policía), sus proporciones y su cuerpo, con estos cambios:
+
+1. Quítale las orejas de gato: la parte de arriba de la cabeza debe ser lisa y redondeada, sin puntas.
+2. Ojos de luz blancos (no amarillos), sin la forma de ojos sonrientes.
+3. Expresión más seria y decidida, de agente de policía detective: mirada atenta y firme, cejas de luz ligeramente inclinadas hacia abajo por dentro y una boca recta y corta en lugar de la sonrisa. Que siga siendo simpático, no enfadado ni amenazador.
+4. La estrella de policía dorada, más pequeña, colocada en el lado izquierdo del pecho del robot (donde iría el corazón), que en una vista de frente queda a la DERECHA de la imagen. No en el centro.
+
+Un solo personaje, cuerpo entero, de frente, de pie, sobre fondo blanco liso, sin texto ni logotipos.
+```
+
 ## 2. Hoja de personaje (con la versión elegida)
 
 ```

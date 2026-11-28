@@ -29,7 +29,8 @@
 
 - [x] Estilo: 2D con dibujo cartoon (ni pixel art ni 3D); robot adorable. Dos tandas en pixel art descartadas — 2026-11-27
 - [x] Aspecto inicial de Marcy: blanco con partes azules de policía y estrella de policía en el pecho, sin ropa — 2026-11-27
-- [ ] 🔴 Forma exacta de Marcy: el usuario la genera con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`) y la trae para elegir
+- [x] Primeras propuestas traídas; elegida la 2.ª con cambios (sin orejas, ojos blancos o azules, cara más seria, estrella en el lado del corazón) — 2026-11-27
+- [ ] 🔴 El usuario la rehace con el prompt 1b de `Arte/Marcy/prompt.md` y la trae
 - [ ] 🟡 Trajes para vestir a Marcy (p. ej. de detective): cuáles, cómo se consiguen y dónde se eligen (¿en el Arsenal?)
 - [ ] 🟡 Buena animación de Marcy al cambiar de carril (el usuario lo nota raro con el cubo)
 - [ ] 🟡 Diseño exacto de Canchino (raza sin caricatura) y sus ataques definitivos; luego su tutorial

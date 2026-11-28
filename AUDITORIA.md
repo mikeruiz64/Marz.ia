@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-024 — 2026-11-27 — Primeras propuestas de Marcy
+**Alcance:** el usuario trae 4 propuestas generadas (original sin tocar en `Arte/Marcy/originales/propuestas_1.png`); revisión en `Arte/Marcy/revision`. · **Hallazgos:** la 1 se parece mucho a Astro Bot; la 2 y la 4, las más distintas. · **Decisión del usuario:** la 2, sin orejas de gato, ojos blancos o azules, cara más seria y estrella en el lado del corazón. · **Acciones:** prompt 1b para rehacerla (ojos blancos, que la distinguen más). · **Riesgos:** sin las orejas y con ojos azules se acerca a Astro Bot; los ojos blancos y la cara seria ayudan a diferenciarlo. · **Estado:** abierto.
+
 ## AUD-023 — 2026-11-27 — Aspecto inicial de Marcy y trajes
 **Alcance:** el usuario define el aspecto base. · **Decisiones:** Marcy empieza sin ropa, blanco con partes azules de policía y una estrella de policía en el pecho; no hace falta que vista de detective; se le podrá vestir en el juego (p. ej. de detective). · **Acciones:** prompt cambiado (aspecto base, 4 variantes de forma, partes azules y color de ojos; prompt aparte para el traje de detective); CONTEXTO_PERSONAJE y PENDIENTES actualizados. · **Riesgos:** blanco con azul recuerda a un personaje conocido; para poder publicarlo, la cara, los ojos o la silueta deben distinguirlo bien. · **Estado:** abierto, a la espera de las imágenes.
 
