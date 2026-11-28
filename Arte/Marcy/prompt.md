@@ -177,6 +177,20 @@ fila 3: líneas de velocidad curvas como las del robot que se mueve de lado, en 
 fila 4: pequeñas líneas verticales de impulso al despegar del suelo, en 3 fotogramas.
 ```
 
+## 8. Carrera apuntando (derecha; la izquierda se saca dándole la vuelta)
+
+Adjuntar `originales/carrera_espalda_3.png` y `originales/hoja_personaje_final.png`.
+
+```
+Con este mismo robot visto desde atrás (adjunto su carrera y su hoja de personaje), haz un ciclo de carrera de 6 fotogramas en una sola fila, igual que la carrera adjunta (mismas piernas, mismo tamaño, cabeza a la misma altura, mismo estilo de dibujo 2D), pero APUNTANDO: el brazo derecho (a la derecha de la imagen) va estirado hacia delante y un poco hacia arriba, con el antebrazo transformado en cañón apuntando al fondo, hacia donde corre; se ve la parte trasera del cañón, no la boca. Ese brazo se queda firme y quieto en todos los fotogramas, como si siguiera a un objetivo. El brazo izquierdo, con la mano, se balancea al correr. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
+## 8b. Carrera apuntando con los dos brazos
+
+```
+Con este mismo robot visto desde atrás (adjunto su carrera y su hoja de personaje), haz un ciclo de carrera de 6 fotogramas en una sola fila, igual que la carrera adjunta (mismas piernas, mismo tamaño, cabeza a la misma altura, mismo estilo de dibujo 2D), pero APUNTANDO CON LOS DOS BRAZOS: los dos antebrazos transformados en cañón y los dos brazos estirados hacia delante y un poco hacia arriba, apuntando al fondo, hacia donde corre; se ve la parte trasera de los cañones, no la boca. Los brazos se quedan firmes en todos los fotogramas. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».
