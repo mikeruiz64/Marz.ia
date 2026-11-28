@@ -18,7 +18,7 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 
 | Animación | Fotogramas | Duración |
 |---|---|---|
-| Correr de espaldas (la principal, en bucle) | 6 fotogramas (`Arte/Marcy/carrera_espalda/`, de `originales/carrera_espalda_2.png`), con fundido de uno a otro (aprobado por el usuario, 2026-11-27). Animar por piezas se descartó | 12 fotogramas/s (vuelta de 0,5 s) |
+| Correr de espaldas (la principal, en bucle) | 6 fotogramas (`Arte/Marcy/carrera_espalda_3/`, de `originales/carrera_espalda_3.png`, la tira corregida), con fundido de uno a otro en el último 40 % de cada fotograma (aprobado por el usuario, 2026-11-27). Animar por piezas se descartó | 12 fotogramas/s (vuelta de 0,5 s) |
 | Saltar, cambiar de carril, disparar, lanzar objeto, recibir daño, explotar | por definir | |
 
 ## 4. Pendiente

@@ -10,7 +10,7 @@ public class Juego : MonoBehaviour
     Pantalla pantalla = Pantalla.Preparacion;
     Nivel nivel;
     float xMarcy = 1f, tExplosion;
-    static Texture2D[] correr; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda)
+    static Texture2D[] correr; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3)
 
     Vector2 inicioToque;
     bool tocando, gestoHecho;

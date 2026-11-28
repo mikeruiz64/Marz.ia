@@ -49,7 +49,8 @@
 - [x] Quitado el filo blanco del borde de Marcy (los scripts de recorte limpian la mezcla con el fondo) y ajustada la importación en Unity (mipmaps sí, sin compresión) — 2026-11-27
 - [ ] 🔴 Instalar el APK nuevo en el móvil (no estaba conectado) y que el usuario lo vea
 - [x] Tira corregida con el prompt 5c (`originales/carrera_espalda_3.png`, fotogramas en `Arte/Marcy/carrera_espalda_3/`): mismas posturas, cabeza igual en todos; el cañón ya no enseña la boca salvo en el fotograma 2 — 2026-11-27
-- [ ] 🔴 El usuario elige entre la tira 2 y la 3 en `revision/carrera.html`
+- [x] Elegida la tira 3 y puesta en el juego — 2026-11-27
+- [ ] 🟢 Opcional: corregir solo el fotograma 2 de la tira 3 (aún enseña la boca del cañón)
 - [x] Fundido limitado al último 40 % de cada fotograma (menos tiempo con brazos y piernas transparentes), en el juego y en la página de revisión — 2026-11-27
 - [ ] 🟡 Animaciones de Marcy que faltan: saltar, cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
