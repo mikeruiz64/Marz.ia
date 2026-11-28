@@ -37,7 +37,7 @@
 - [x] Hoja de personaje final con manos y con cañón (`hoja_personaje_final.png`) — 2026-11-27
 - [x] Poses de espaldas como referencia (`poses_espalda_1.png`): el cañón cambia de brazo y apunta hacia atrás; los efectos van dibujados — 2026-11-27
 - [x] Piezas sueltas de Marcy de espaldas (`piezas_espalda_1.png`): bien separadas, falta la mochila — 2026-11-27
-- [ ] 🔴 Mochila suelta (prompt 4b)
+- [x] Mochila suelta (`originales/mochila_espalda_1.png`), recortada y puesta en el montaje — 2026-11-27
 - [x] Piezas recortadas con fondo transparente en `Arte/Marcy/piezas_espalda/` (script `Arte/Marcy/scripts/recortar.py`) — 2026-11-27
 - [~] 🔴 Carrera de espaldas: 3 propuestas animadas por piezas en `Arte/Marcy/revision/correr.html`; esperando a que el usuario elija
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo

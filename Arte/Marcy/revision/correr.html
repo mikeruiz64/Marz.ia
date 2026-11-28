@@ -23,7 +23,7 @@
 </head>
 <body>
 <h1>Marcy · propuestas de carrera (de espaldas)</h1>
-<p class="nota">Montado con las piezas recortadas de <code>originales/piezas_espalda_1.png</code> y animado por piezas, sin redibujar nada. Falta la mochila, que se pondrá encima del torso. Abajo de cada propuesta, al tamaño aproximado del juego. Elige una o di qué cambiarías (más rápido, más rebote, menos balanceo…).</p>
+<p class="nota">Montado con las piezas recortadas de <code>originales/piezas_espalda_1.png</code> y animado por piezas, sin redibujar nada. Abajo de cada propuesta, al tamaño aproximado del juego. Elige una o di qué cambiarías (más rápido, más rebote, menos balanceo…).</p>
 <div class="rejilla" id="rejilla"></div>
 <script>
 // Piezas: posición montada (esquina sup. izq., en px de la imagen original), pivote (px dentro de la pieza) y orden de dibujo.
@@ -37,9 +37,10 @@ const P = {
   torso:         { x: 608, y: 330, px: 161, py: 100 },
   hombro_izq:    { x: 501, y: 340, px: 110, py: 40 },
   hombro_der:    { x: 900, y: 340, px: 30,  py: 40 },
+  mochila:       { x: 628, y: 335, px: 140, py: 0, w: 281 }, // viene de otra imagen: se escala a la del torso
   cabeza:        { x: 515, y: 13,  px: 252, py: 330 },
 };
-const ORDEN = ['pierna_izq', 'pierna_der', 'cintura', 'antebrazo_izq', 'antebrazo_der', 'canon_der', 'torso', 'hombro_izq', 'hombro_der', 'cabeza'];
+const ORDEN = ['pierna_izq', 'pierna_der', 'cintura', 'antebrazo_izq', 'antebrazo_der', 'canon_der', 'torso', 'hombro_izq', 'hombro_der', 'mochila', 'cabeza'];
 const CENTRO_X = 767, SUELO_Y = 1000; // punto de apoyo del robot montado
 
 // Propuestas: f = ciclos por segundo; el resto, amplitudes.
@@ -58,6 +59,7 @@ function crearRobot(cont, escala) {
   const partes = {};
   for (const n of ORDEN) {
     const im = document.createElement('img'); im.src = `../piezas_espalda/${n}.png`;
+    if (P[n].w) im.style.width = P[n].w + 'px';
     im.style.left = P[n].x + 'px'; im.style.top = P[n].y + 'px';
     im.style.transformOrigin = `${P[n].px}px ${P[n].py}px`;
     r.appendChild(im); partes[n] = im;
@@ -76,6 +78,7 @@ function pose(rb, a, t) {
   const cuerpo = `translate(0, ${-sube}px)`;
   const aplasta = a.aplasta * (pisada * 2 - 1);
   for (const n of ['cintura', 'torso', 'hombro_izq', 'hombro_der']) p[n].style.transform = cuerpo;
+  p.mochila.style.transform = `translate(0, ${-sube * .95}px)`; // un poco de retraso: pesa
   p.torso.style.transform = `${cuerpo} rotate(${Math.sin(fase) * 2}deg) scale(${1 + aplasta}, ${1 - aplasta})`;
   p.cabeza.style.transform = `translate(0, ${-sube * .9}px) rotate(${Math.sin(fase) * a.cabeza}deg) scale(${1 + aplasta * .5}, ${1 - aplasta * .5})`;
   // Piernas: la que sube se acorta (la rodilla va hacia delante) y enseña la suela.
