@@ -104,6 +104,12 @@ cabeza (con los auriculares), mochila, torso, cintura, brazo izquierdo (parte de
 Las piezas deben encajar entre sí: los extremos que se unen, redondeados, como articulaciones.
 ```
 
+## 4b. Mochila suelta (falta en `originales/piezas_espalda_1.png`)
+
+```
+Con este mismo personaje (adjunta la hoja de personaje final y la imagen de las piezas), dibuja SOLO la mochila de propulsión de la espalda, vista exactamente desde atrás, como pieza suelta para colocarla encima del torso: compacta, blanca, gris y azul, con su luz azul vertical, a la misma escala que las piezas, sobre fondo blanco liso, sin sombras, sin efectos y sin texto.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

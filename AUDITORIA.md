@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-030 — 2026-11-27 — Piezas de Marcy de espaldas
+**Alcance:** despiece traído por el usuario (`Arte/Marcy/originales/piezas_espalda_1.png`). · **Hallazgos:** piezas bien separadas y coherentes: cabeza, hombros con brazo, antebrazos con mano, cañón visto por detrás, torso, cintura, muslos y piernas con bota. Falta la mochila (el torso trae un panel azul). · **Acciones:** guardado sin tocar; prompt 4b para la mochila sola. · **Estado:** abierto.
+
 ## AUD-029 — 2026-11-27 — Poses de espaldas de Marcy
 **Alcance:** primeras poses generadas por el usuario (`Arte/Marcy/originales/poses_espalda_1.png`): 4 de carrera, salto y cambio de carril. · **Hallazgos:** buen movimiento y estilo; el cañón aparece en el brazo izquierdo en la 1.ª pose y en el cambio de carril; en todas apunta hacia la cámara (hacia atrás, no hacia el enemigo); polvo, líneas de velocidad y sombras dibujados dentro; las 4 poses no forman un ciclo que encaje. · **Propuesta:** usarlas de referencia y animar por piezas con huesos (paquete 2D Animation, ya instalado): pedir a Marcy despiezado de espaldas (prompt 4). Así todos los fotogramas son coherentes y el cañón se puede cambiar de brazo en el juego. · **Estado:** abierto.
 
