@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-029 — 2026-11-27 — Poses de espaldas de Marcy
+**Alcance:** primeras poses generadas por el usuario (`Arte/Marcy/originales/poses_espalda_1.png`): 4 de carrera, salto y cambio de carril. · **Hallazgos:** buen movimiento y estilo; el cañón aparece en el brazo izquierdo en la 1.ª pose y en el cambio de carril; en todas apunta hacia la cámara (hacia atrás, no hacia el enemigo); polvo, líneas de velocidad y sombras dibujados dentro; las 4 poses no forman un ciclo que encaje. · **Propuesta:** usarlas de referencia y animar por piezas con huesos (paquete 2D Animation, ya instalado): pedir a Marcy despiezado de espaldas (prompt 4). Así todos los fotogramas son coherentes y el cañón se puede cambiar de brazo en el juego. · **Estado:** abierto.
+
 ## AUD-028 — 2026-11-27 — Hoja de personaje final de Marcy
 **Alcance:** hoja final traída por el usuario (`Arte/Marcy/originales/hoja_personaje_final.png`). · **Hallazgos:** coherente: frente, espalda con mochila, perfil y tres cuartos con mochila visible; cañón en el brazo derecho, en el izquierdo y en los dos, en el lado correcto. Las figuras de abajo tienen la cabeza un poco más grande que las de arriba. · **Acciones:** guardada sin tocar, página de revisión actualizada; prompt 3 de poses ajustado (de espaldas, con el cañón derecho, 4 poses de carrera, salto y cambio de carril). · **Estado:** abierto (siguiente: poses).
 

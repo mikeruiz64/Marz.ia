@@ -18,7 +18,7 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 
 | Animación | Fotogramas | Duración |
 |---|---|---|
-| Correr (la principal, en bucle) | por definir | |
+| Correr (la principal, en bucle) | por definir: animación por piezas (huesos) con el paquete 2D Animation de Unity, a partir de las piezas sueltas de espaldas (prompt 4); las poses de `Arte/Marcy/originales/poses_espalda_1.png` sirven de referencia | |
 | Saltar, cambiar de carril, disparar, lanzar objeto, recibir daño, explotar | por definir | |
 
 ## 4. Pendiente

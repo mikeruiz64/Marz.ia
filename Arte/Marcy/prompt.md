@@ -94,6 +94,16 @@ Con este mismo personaje, sin cambiar nada del cuerpo ni del estilo de dibujo 2D
 Con este mismo personaje (adjunta la hoja de personaje final), sin cambiar nada del diseño: dibújalo visto desde atrás, corriendo hacia el fondo como en un juego de correr por carriles, con el antebrazo derecho transformado en cañón apuntando hacia delante. Haz 4 poses seguidas del ciclo de carrera, una pose saltando y una inclinándose al cambiar de carril hacia un lado. Todas a la misma escala y con el mismo estilo de dibujo 2D, en una sola imagen sobre fondo blanco liso, sin texto.
 ```
 
+## 4. Piezas sueltas para animar en Unity (de espaldas)
+
+```
+Con este mismo personaje (adjunta la hoja de personaje final), sin cambiar nada del diseño ni del estilo de dibujo 2D: dibújalo visto exactamente desde atrás y despiezado para animarlo en un videojuego, con cada pieza separada de las demás y sin solaparse, todas a la misma escala, en una sola imagen sobre fondo blanco liso, sin sombras en el suelo, sin efectos y sin texto:
+
+cabeza (con los auriculares), mochila, torso, cintura, brazo izquierdo (parte de arriba), antebrazo izquierdo con la mano, brazo derecho (parte de arriba), antebrazo derecho con la mano, antebrazo derecho transformado en cañón apuntando hacia el fondo (se ve su parte trasera, no la boca de luz), muslo izquierdo, pierna izquierda con la bota, muslo derecho, pierna derecha con la bota.
+
+Las piezas deben encajar entre sí: los extremos que se unen, redondeados, como articulaciones.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».
