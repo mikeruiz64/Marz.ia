@@ -65,7 +65,8 @@
 - [x] Hoja de efectos traída (`originales/efectos_1.png`), recortada en `Arte/Efectos/` con `scripts/efectos.py` (cierra los huecos del borde para no vaciar el blanco de dentro; corta los fotogramas por los huecos más anchos) — 2026-11-27
 - [x] Efectos aprobados y puestos en el juego (`Assets/Resources/Efectos/`): polvo en cada paso que se queda en el suelo, impulso al despegar, nube al aterrizar y líneas de velocidad al cambiar de carril; comprobado con capturas e instalado — 2026-11-27
 - [x] Las balas salen de la punta del cañón (posición medida en cada dibujo de carrera y salto con `scripts/canon.py`) y siguen rectas por su carril — 2026-11-27
-- [~] 🔴 Marcy apuntando: tiras traídas (`originales/apuntar_der_1.png`, `apuntar_ambas_1.png`), recortadas; la izquierda sale volteando la derecha (`scripts/voltear.py`); cañones medidos (`canon.py` con lado der/izq); en `revision/apuntar.html` con balas. Esperando a que el usuario lo apruebe
+- [x] Primeras tiras apuntando (`originales/apuntar_der_1.png`, `apuntar_ambas_1.png`): **apuntan hacia atrás** (se ve la boca del cañón); se guardan por si sirven para el arma que dispara hacia atrás (niveles de persecución) — 2026-11-27
+- [ ] 🔴 Marcy apuntando AL FRENTE (derecha y las dos; la izquierda se saca volteando): prompt 8c
 - [ ] 🔴 Después: animaciones de daño y explosión de Marcy, o empezar con Canchino (lo elige el usuario)
 - [ ] 🟡 Disparo y lanzamiento del mazo con dibujo (ahora son rectángulos); cañón en el otro brazo o en los dos (más adelante)
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)

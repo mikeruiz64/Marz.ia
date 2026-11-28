@@ -191,6 +191,20 @@ Con este mismo robot visto desde atrás (adjunto su carrera y su hoja de persona
 Con este mismo robot visto desde atrás (adjunto su carrera y su hoja de personaje), haz un ciclo de carrera de 6 fotogramas en una sola fila, igual que la carrera adjunta (mismas piernas, mismo tamaño, cabeza a la misma altura, mismo estilo de dibujo 2D), pero APUNTANDO CON LOS DOS BRAZOS: los dos antebrazos transformados en cañón y los dos brazos estirados hacia delante y un poco hacia arriba, apuntando al fondo, hacia donde corre; se ve la parte trasera de los cañones, no la boca. Los brazos se quedan firmes en todos los fotogramas. Sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 8c. Carrera apuntando AL FRENTE (corrige el 8: allí el cañón apuntaba hacia atrás)
+
+Adjuntar `originales/carrera_espalda_3.png` y `originales/hoja_personaje_final.png`. Para las dos manos: «apunta con los dos brazos» y quitar la frase del brazo izquierdo.
+
+```
+Con este mismo robot visto EXACTAMENTE DESDE ATRÁS (adjunto su carrera y su hoja de personaje), haz un ciclo de carrera de 6 fotogramas en una sola fila, igual que la carrera adjunta (mismas piernas, mismo tamaño, cabeza a la misma altura, mismo estilo de dibujo 2D).
+
+El robot apunta con el brazo derecho (a la derecha de la imagen) a un objetivo que está LEJOS, DELANTE DE ÉL, en el fondo de la imagen, en la misma dirección hacia la que corre. Como lo vemos por la espalda, ese brazo se aleja de nosotros: se ve en escorzo (más corto), sobre todo el hombro, el codo y la parte trasera del cañón, que es redonda, lisa y SIN LUZ. La boca del cañón y su luz quedan al otro lado, donde no las vemos. Es como ver por la espalda a alguien que señala algo que está muy lejos delante.
+
+El brazo que apunta se queda firme en todos los fotogramas. El brazo izquierdo, con la mano, se balancea al correr. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
+Si vuelve a salir la luz: «la luz del cañón no debe verse: está en la punta que mira al fondo».
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».
