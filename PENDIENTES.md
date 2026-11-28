@@ -66,7 +66,8 @@
 - [x] Efectos aprobados y puestos en el juego (`Assets/Resources/Efectos/`): polvo en cada paso que se queda en el suelo, impulso al despegar, nube al aterrizar y líneas de velocidad al cambiar de carril; comprobado con capturas e instalado — 2026-11-27
 - [x] Las balas salen de la punta del cañón (posición medida en cada dibujo de carrera y salto con `scripts/canon.py`) y siguen rectas por su carril — 2026-11-27
 - [x] Primeras tiras apuntando (`originales/apuntar_der_1.png`, `apuntar_ambas_1.png`): **apuntan hacia atrás** (se ve la boca del cañón); se guardan por si sirven para el arma que dispara hacia atrás (niveles de persecución) — 2026-11-27
-- [ ] 🔴 Marcy apuntando AL FRENTE (derecha y las dos; la izquierda se saca volteando): prompt 8c
+- [x] Tira con el prompt 8c (`originales/apuntar_der_2.png`): sin luz, pero el brazo va hacia el lado y se ve el agujero de la boca de frente: sigue apuntando hacia nosotros — 2026-11-27
+- [ ] 🔴 Marcy apuntando al frente con la cámara del juego (brazo hacia arriba en la imagen): prompt 8d
 - [ ] 🔴 Después: animaciones de daño y explosión de Marcy, o empezar con Canchino (lo elige el usuario)
 - [ ] 🟡 Disparo y lanzamiento del mazo con dibujo (ahora son rectángulos); cañón en el otro brazo o en los dos (más adelante)
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)

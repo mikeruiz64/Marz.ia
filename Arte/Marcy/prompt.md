@@ -205,6 +205,18 @@ El brazo que apunta se queda firme en todos los fotogramas. El brazo izquierdo, 
 
 Si vuelve a salir la luz: «la luz del cañón no debe verse: está en la punta que mira al fondo».
 
+## 8d. Apuntando con la cámara del juego (desde atrás y un poco desde arriba)
+
+Desde atrás a su altura, un brazo que apunta al frente quedaría escondido tras la cabeza (enorme), y la IA lo saca hacia un lado. Con la cámara del juego, el brazo que apunta al frente se ve estirado hacia arriba en la imagen. Adjuntar `originales/carrera_espalda_3.png` y `originales/hoja_personaje_final.png`.
+
+```
+Con este mismo robot (adjunto su carrera y su hoja de personaje), visto DESDE ATRÁS Y UN POCO DESDE ARRIBA, como la cámara de un juego de correr por carriles en vertical: haz un ciclo de carrera de 6 fotogramas en una sola fila, igual que la carrera adjunta (mismas piernas, mismo tamaño, cabeza a la misma altura, mismo estilo de dibujo 2D).
+
+El robot apunta con el brazo derecho (a la derecha de la imagen) a un objetivo que está delante de él. Con esta cámara, ese brazo se ve estirado HACIA ARRIBA en la imagen, junto al lado derecho de la cabeza, con el antebrazo transformado en cañón apuntando hacia la PARTE DE ARRIBA de la imagen. Del cañón se ve su lateral; su boca mira hacia arriba, NO hacia nosotros, así que no se ve ni el agujero ni la luz.
+
+El brazo que apunta se queda firme en todos los fotogramas. El brazo izquierdo, con la mano, se balancea al correr. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».
