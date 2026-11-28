@@ -120,6 +120,14 @@ Te adjunto dos imágenes del mismo robot visto desde atrás. De la PRIMERA quier
 Haz un ciclo de carrera de 6 fotogramas que al repetirse forme un bucle continuo, sin cambiar nada del diseño ni del estilo de dibujo 2D. En TODOS los fotogramas: el cañón va en el antebrazo derecho del robot, que visto desde atrás queda a la DERECHA de la imagen, y apunta hacia el fondo, en la misma dirección en que corre, así que se ve su parte trasera y NO la boca de luz. El brazo izquierdo, con la mano, se balancea. Sin sombras, sin polvo, sin líneas de velocidad, sin texto, fondo blanco liso.
 ```
 
+## 5b. Fotogramas intermedios (carrera más fluida)
+
+Adjuntar `originales/carrera_espalda_2.png`.
+
+```
+Esta es una animación de carrera de 6 fotogramas de un robot visto desde atrás. Hazla más fluida: dibuja un fotograma intermedio entre cada par de fotogramas seguidos (también entre el último y el primero), con la postura justo a medio camino entre los dos. Devuélveme los 12 fotogramas en orden (original, intermedio, original, intermedio…) en una sola fila, todos del mismo tamaño, con la cabeza a la misma altura y la misma distancia entre ellos, sin cambiar nada del diseño ni del estilo de dibujo 2D. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

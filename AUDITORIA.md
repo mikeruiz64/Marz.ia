@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-033 — 2026-11-27 — Carrera aprobada y suavizado
+**Alcance:** respuesta del usuario a la carrera en bucle. · **Decisiones:** le gusta cómo corre; 12 fotogramas/s; con el fotograma 1. Pide que el paso de un fotograma a otro no tenga pequeñas pausas. · **Acciones:** en `revision/carrera.html`, 4 modos para comparar sin tocar los dibujos: normal, fundido entre fotogramas, rebote continuo del cuerpo y los dos juntos. Prompt 5b para pedir 6 fotogramas intermedios (12 en total), que es la solución de fondo. · **Riesgos:** el fundido puede verse como dos dibujos superpuestos en las piernas. · **Estado:** abierto.
+
 ## AUD-032 — 2026-11-27 — Carrera fotograma a fotograma
 **Alcance:** se descarta animar por piezas y se pasa a fotogramas generados. · **Hallazgos:** primer ciclo de 6 fotogramas (`Arte/Marcy/originales/carrera_espalda_1.png`): formato bueno (fila, mismo tamaño, cañón siempre a la derecha), pero el movimiento es rígido y el cañón enseña la boca (apunta hacia atrás). El usuario prefiere el movimiento de `poses_espalda_1.png`. · **Acciones:** prompt 5 que pide el formato del primero con el movimiento del segundo y el cañón apuntando al frente. Resultado (`carrera_espalda_2.png`): más movimiento y suelas a la vista, pero el cañón sigue enseñando la boca y el fotograma 1 es casi de pie. `Arte/Marcy/scripts/fotogramas.py` separa la tira en 6 PNG transparentes del mismo tamaño, centrados por la cabeza; bucle con velocidad elegible en `revision/carrera.html`. · **Estado:** abierto.
 
