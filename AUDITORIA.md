@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-041 — 2026-11-27 — Propuestas de cambio de carril
+**Alcance:** el usuario da por bueno el salto de 7 dibujos y pide continuar (volverá más adelante a las pruebas). · **Hallazgos:** ahora Marcy se desliza en línea recta en ≈ 0,08 s (12 carriles/s) sin mover el cuerpo. · **Acciones:** `revision/carril.html` con 4 propuestas que solo mueven e inclinan los dibujos de la carrera (girando desde los pies): A actual, B suave (0,15 s, 8°), C marcado (0,2 s, 15° y ensanche), D rápido con inclinación (0,12 s, 10° que tarda un poco más en volver). El choque en el juego sigue contando en el carril nuevo al instante. · **Estado:** abierto, a la espera del usuario.
+
 ## AUD-040 — 2026-11-27 — Salto de 7 fotogramas
 **Alcance:** tira de 7 fotogramas traída por el usuario (`Arte/Marcy/originales/salto_espalda_2.png`, prompt 6c). · **Hallazgos:** posturas encadenadas (despega, sube, arriba con brazos abiertos, cae, aterriza agachado); Marcy un 18 % más pequeño que en la carrera (cabeza 229 px frente a 270); la tira ya dibuja la subida (≈ 0,4 alturas en los del medio); el cañón enseña la boca en los del medio. `fotogramas.py` medía la cabeza a la misma altura en todos los fotogramas y fallaba cuando Marcy sube dentro de la tira: ahora la mide en lo alto de cada uno (en la carrera da lo mismo: 270). · **Acciones:** recortada en `Arte/Marcy/salto_espalda_2/`; `revision/salto.html` compara el salto C con 4 dibujos, con 7 y con 7 con fundido (escala ×1,18 y solo la altura que falta). Con fundido se ve la cabeza doble al cambiar de dibujo. Elegido por el usuario: 7 dibujos sin fundido. Puesto en el juego (`Juego.cs`: 7 texturas, cambio de dibujo según la fase del salto, escala 270/229, el juego añade el 55 % de la subida); capturas de Windows bien; pruebas [OK]; APK instalado. · **Estado:** cerrado.
 

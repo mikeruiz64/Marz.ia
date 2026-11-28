@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcy · cambio de carril</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1c1c22; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.nota { margin: 0 0 14px; color: #a8a8b4; max-width: 85ch; }
+  .rejilla { display: flex; gap: 16px; flex-wrap: wrap; }
+  .tarjeta { background: #26262e; border: 1px solid #34343e; border-radius: 10px; padding: 12px; width: 330px; }
+  .tarjeta h2 { margin: 0 0 2px; font-size: 18px; }
+  .tarjeta h2 span { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px; background: #3ee0ff; color: #12121a; margin-right: 8px; }
+  .tarjeta p { margin: 0 0 8px; color: #b8b8c4; font-size: 14px; min-height: 63px; }
+  .escena { position: relative; height: 300px; background: #2a2a2e; border-radius: 6px; overflow: hidden; display: flex; gap: 4px; padding: 0 4px; }
+  .escena .c { flex: 1; background: #87878d; }
+  .peque { position: relative; height: 150px; width: 220px; margin: 8px auto 0; background: #2a2a2e; display: flex; gap: 3px; padding: 0 3px; border-radius: 6px; }
+  .peque .c { flex: 1; background: #87878d; }
+  img.m { position: absolute; transform-origin: 50% 100%; }
+  .botones { margin: 10px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button { background: #34343e; color: #e8e8ee; border: 1px solid #4a4a56; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.activo { background: #3ee0ff; color: #12121a; border-color: #3ee0ff; }
+</style>
+</head>
+<body>
+<h1>Marcy · propuestas de cambio de carril</h1>
+<p class="nota">Con los mismos dibujos de la carrera, sin dibujos nuevos: cambia cómo se desplaza y cuánto se inclina hacia donde va (girando desde los pies). Marcy cambia de carril sola cada segundo. Referencia: en Bendy in Nightmare Run el desplazamiento es suave y el cuerpo se gira hacia donde va. En el juego el choque cuenta en el carril nuevo al instante; solo cambia el dibujo.</p>
+<div class="botones" id="botones"></div>
+<div class="rejilla" id="rejilla"></div>
+<script>
+const F = [1, 2, 3, 4, 5, 6].map(i => `../carrera_espalda_3/correr_${i}.png`), RATIO = 310 / 423;
+// dur: segundos del desplazamiento · incl: grados de inclinación máxima · estira: ensanche al moverse
+const PROPUESTAS = [
+  { id: 'A', nombre: 'Actual', texto: 'Como está ahora: se desliza en línea recta en 0,08 s, sin mover el cuerpo.', dur: 0.08, incl: 0, estira: 0, lineal: true },
+  { id: 'B', nombre: 'Suave', texto: '0,15 s, arranca y frena suave; se inclina 8° hacia donde va y se endereza al llegar.', dur: 0.15, incl: 8, estira: 0 },
+  { id: 'C', nombre: 'Marcado', texto: '0,2 s; se inclina 15° y se ensancha un poco por la velocidad. Más dibujo animado.', dur: 0.2, incl: 15, estira: 0.06 },
+  { id: 'D', nombre: 'Rápido con inclinación', texto: '0,12 s, casi tan rápido como ahora, pero con 10° de inclinación que dura un poco más que el movimiento.', dur: 0.12, incl: 10, estira: 0, cola: 0.12 },
+];
+let lento = 1;
+for (const [n, v] of [['Velocidad real', 1], ['A cámara lenta (×4)', 4]]) {
+  const b = document.createElement('button'); b.textContent = n;
+  b.onclick = () => { lento = v; document.querySelectorAll('#botones button').forEach(x => x.classList.toggle('activo', x === b)); };
+  if (v === 1) b.classList.add('activo');
+  document.getElementById('botones').appendChild(b);
+}
+const suave = x => x * x * (3 - 2 * x);
+const vistas = [];
+for (const a of PROPUESTAS) {
+  const t = document.createElement('div'); t.className = 'tarjeta';
+  t.innerHTML = `<h2><span>${a.id}</span>${a.nombre}</h2><p>${a.texto}</p><div class="escena"><div class="c"></div><div class="c"></div><div class="c"></div><img class="m"><img class="m"></div><div class="peque"><div class="c"></div><div class="c"></div><div class="c"></div><img class="m"><img class="m"></div>`;
+  document.getElementById('rejilla').appendChild(t);
+  vistas.push([a, t.querySelector('.escena'), 170], [a, t.querySelector('.peque'), 70]);
+}
+// Secuencia de carriles: centro → derecha → centro → izquierda → …
+const SEC = [1, 2, 1, 0];
+let t0 = null;
+function bucle(ms) {
+  if (t0 === null) t0 = ms;
+  const fijo = new URLSearchParams(location.search).get('t');
+  const t = fijo !== null ? +fijo : (ms - t0) / 1000 / lento;
+  const paso = Math.floor(t), dentro = t - paso;
+  const de = SEC[paso % 4], a_ = SEC[(paso + 1) % 4];
+  for (const [a, cont, alto] of vistas) {
+    const [im0, im1] = cont.querySelectorAll('img');
+    const W = cont.clientWidth, carril = (W - 8) / 3, ancho = alto * RATIO;
+    const x = Math.min(1, dentro / a.dur), mov = a.lineal ? x : suave(x);
+    const pos = de + (a_ - de) * mov;
+    // Inclinación: sube mientras se mueve y vuelve a 0 al llegar (con "cola", tarda un poco más en enderezarse).
+    const fin = a.dur + (a.cola || 0), y = Math.min(1, dentro / fin);
+    const incl = a.incl * Math.sin(y * Math.PI) * Math.sign(a_ - de);
+    const est = a.estira * Math.sin(x * Math.PI);
+    const pos12 = t * 12, k = Math.floor(pos12) % 6, f = Math.min(1, Math.max(0, (pos12 % 1 - .6) / .4));
+    for (const [im, src, op] of [[im0, F[k], 1], [im1, F[(k + 1) % 6], f * f * (3 - 2 * f)]]) {
+      if (!im.src.endsWith(src.slice(2))) im.src = src;
+      Object.assign(im.style, { width: ancho + 'px', height: alto + 'px', bottom: alto * .08 + 'px', opacity: op,
+        left: 4 + carril * (pos + .5) - ancho / 2 + 'px', transform: `rotate(${incl}deg) scale(${1 + est}, ${1 - est / 2})` });
+    }
+  }
+  if (fijo === null) requestAnimationFrame(bucle);
+}
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
