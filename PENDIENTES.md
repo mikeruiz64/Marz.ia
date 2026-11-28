@@ -55,6 +55,10 @@
 - [x] Fundido limitado al último 40 % de cada fotograma (menos tiempo con brazos y piernas transparentes), en el juego y en la página de revisión — 2026-11-27
 - [x] Salto en el juego: 4 fotogramas (`Arte/Marcy/salto_espalda/`) escalados ×0,90, más una subida extra de 1,2 unidades en arco; comprobado con capturas en Windows (sube, arriba, cae) e instalado en el móvil — 2026-11-27
 - [ ] 🟡 Cañón del salto: enseña la boca en los 4 fotogramas (prompt 6b)
+- [x] Vídeos de referencia (Bendy in Nightmare Run y Super Mario Run) estudiados fotograma a fotograma; medidas en `Docs/REFERENCIAS_ANIMACION.md`. Vídeos en `Arte/Referencias/`, fuera de git — 2026-11-27
+- [ ] 🔴 El usuario elige el salto (A actual, B tipo Bendy, C intermedio, D flotando) en `revision/salto.html`; luego se cambia `DuracionSalto` y la curva en el juego
+- [ ] 🟡 Niveles de persecución: Marcy de frente, corriendo hacia la cámara (como en la referencia de Bendy); hará falta su carrera de frente
+- [ ] 🟡 Tramos horizontales: Marcy de perfil (referencia: Super Mario Run)
 - [ ] 🟡 Animaciones de Marcy que faltan: cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos

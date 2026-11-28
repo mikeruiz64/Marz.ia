@@ -16,3 +16,6 @@
 .vscode/
 /.utmp/
 /build/
+
+# Vídeos y capturas de otros juegos: solo para estudiar, no se suben
+/Arte/Referencias/
