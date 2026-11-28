@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcy · apuntando</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1c1c22; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.nota { margin: 0 0 14px; color: #a8a8b4; max-width: 85ch; }
+  .rejilla { display: flex; gap: 16px; flex-wrap: wrap; }
+  .tarjeta { background: #26262e; border: 1px solid #34343e; border-radius: 10px; padding: 12px; }
+  .tarjeta h2 { margin: 0 0 8px; font-size: 18px; }
+  canvas { background: #2a2a2e; border-radius: 6px; display: block; }
+  .botones { margin: 10px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button { background: #34343e; color: #e8e8ee; border: 1px solid #4a4a56; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.activo { background: #3ee0ff; color: #12121a; border-color: #3ee0ff; }
+</style>
+</head>
+<body>
+<h1>Marcy · corriendo y apuntando</h1>
+<p class="nota">Tiras de <code>originales/apuntar_der_1.png</code> (derecha) y <code>apuntar_ambas_1.png</code> (las dos); la izquierda es la derecha volteada (de espaldas Marcy es simétrico). Corre a 12 fotogramas/s con fundido, como en el juego, y dispara cada 0,25 s desde la punta del cañón (medida en cada dibujo). Con las dos manos dispara alternando.</p>
+<div class="botones" id="botones"></div>
+<div class="rejilla" id="rejilla"></div>
+<script>
+const carga = (c) => [1, 2, 3, 4, 5, 6].map(i => { const im = new Image(); im.src = `../${c}/correr_${i}.png`; return im; });
+const OP = [
+  { nombre: 'Derecha', fr: carga('apuntar_der'), ancho: 336, alto: 429, cabeza: 274,
+    canones: [[[.769,.497],[.775,.482],[.779,.486],[.771,.484],[.778,.486],[.773,.483]]] },
+  { nombre: 'Izquierda', fr: carga('apuntar_izq'), ancho: 336, alto: 429, cabeza: 274,
+    canones: [[[.228,.497],[.222,.482],[.218,.486],[.225,.485],[.219,.486],[.224,.483]]] },
+  { nombre: 'Las dos', fr: carga('apuntar_ambas'), ancho: 288, alto: 436, cabeza: 270,
+    canones: [[[.789,.496],[.81,.443],[.819,.446],[.811,.445],[.823,.444],[.82,.444]], [[.186,.509],[.19,.5],[.208,.528],[.194,.542],[.204,.52],[.211,.557]]] },
+  { nombre: 'Como ahora (para comparar)', fr: carga('carrera_espalda_3'), ancho: 310, alto: 423, cabeza: 270,
+    canones: [[[.798,.502],[.778,.484],[.809,.498],[.793,.492],[.797,.489],[.811,.505]]] },
+];
+let lento = 1;
+for (const [n, v] of [['Velocidad real', 1], ['A cámara lenta (×4)', 4]]) {
+  const b = document.createElement('button'); b.textContent = n;
+  b.onclick = () => { lento = v; document.querySelectorAll('#botones button').forEach(x => x.classList.toggle('activo', x === b)); };
+  if (v === 1) b.classList.add('activo');
+  document.getElementById('botones').appendChild(b);
+}
+const vistas = [];
+for (const o of OP) {
+  const t = document.createElement('div'); t.className = 'tarjeta';
+  t.innerHTML = `<h2>${o.nombre}</h2><canvas width="300" height="520"></canvas><canvas width="120" height="200" style="margin:8px auto 0"></canvas>`;
+  document.getElementById('rejilla').appendChild(t);
+  const [g, p] = t.querySelectorAll('canvas');
+  vistas.push([o, g], [o, p]);
+}
+function dibujar(o, cv, t) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H); g.fillStyle = '#87878d'; g.fillRect(W * .12, 0, W * .76, H);
+  const altoM = H * .42 * (o.alto / 423) * (270 / o.cabeza), k = altoM / o.alto, ancho = o.ancho * k, suelo = H * .92, cx = W / 2;
+  const u = (H * .42) / 2.4, velBala = 18 * u;
+  // balas: una cada 0,25 s; cada una sale del cañón del dibujo de ese momento y sube recta
+  for (let n = Math.floor(t / .25); n >= 0 && n > Math.floor(t / .25) - 8; n--) {
+    const tb = n * .25, f = Math.floor(tb * 12) % 6, can = o.canones[n % o.canones.length][f];
+    const x0 = cx - ancho / 2 + can[0] * ancho, y0 = suelo - altoM + can[1] * altoM, y = y0 - (t - tb) * velBala;
+    if (y < -20) continue;
+    g.fillStyle = '#ffe14d'; g.fillRect(x0 - u * .12, y - u * .25, u * .25, u * .5);
+  }
+  const pos = t * 12, k6 = Math.floor(pos) % 6, fu = Math.min(1, Math.max(0, (pos % 1 - .6) / .4));
+  const im = o.fr[k6], im2 = o.fr[(k6 + 1) % 6];
+  if (!im.naturalWidth) return;
+  g.drawImage(im, cx - ancho / 2, suelo - altoM, ancho, altoM);
+  g.globalAlpha = fu * fu * (3 - 2 * fu); g.drawImage(im2, cx - ancho / 2, suelo - altoM, ancho, altoM); g.globalAlpha = 1;
+}
+let t0 = null;
+function bucle(ms) {
+  if (t0 === null) t0 = ms;
+  const fijo = new URLSearchParams(location.search).get('t');
+  const t = fijo !== null ? +fijo : (ms - t0) / 1000 / lento;
+  for (const [o, cv] of vistas) dibujar(o, cv, t);
+  requestAnimationFrame(bucle);
+}
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
