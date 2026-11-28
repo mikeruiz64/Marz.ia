@@ -37,8 +37,17 @@ public class Juego : MonoBehaviour
     // Medida con Arte/Marcy/scripts/canon.py (busca la luz azul del cañón).
     static readonly Vector2[] CanonCorrer = { new(0.798f, 0.502f), new(0.778f, 0.484f), new(0.809f, 0.498f), new(0.793f, 0.492f), new(0.797f, 0.489f), new(0.811f, 0.505f) };
     static readonly Vector2[] CanonSaltar = { new(0.739f, 0.655f), new(0.746f, 0.554f), new(0.741f, 0.451f), new(0.701f, 0.482f), new(0.754f, 0.471f), new(0.72f, 0.608f), new(0.746f, 0.659f) };
+    // Carrera apuntando con el brazo del cañón hacia arriba en la imagen (Arte/Marcy/apuntar_der_3, elegida por el usuario).
+    // En esa tira Marcy sale más pequeño: la cabeza (medida por su fila más ancha) mide 251 px frente a 270.
+    const float EscalaApuntar = 270f / 251f;
+    static readonly Vector2[] CanonApuntar = { new(0.845f, 0.002f), new(0.836f, 0.002f), new(0.834f, 0.002f), new(0.841f, 0.002f), new(0.839f, 0.002f), new(0.839f, 0.002f) };
+    static Texture2D[] apuntar;
+    // Brazo con el que apunta, dispara y lanza: el del último deslizamiento a izquierda (-1) o derecha (+1).
+    // Para la izquierda se voltean los dibujos (de espaldas Marcy es simétrico).
+    int ladoArma = 1;
     Vector2 canonMundo = new(1.3f, 0.5f);                 // dónde está ahora la punta del cañón (carril, y), se calcula al dibujar
     readonly Dictionary<Bala, Vector2> desfaseBala = new(); // cada bala sale del cañón y sigue recta desde ahí
+    readonly Dictionary<Lanzado, Vector2> desfaseLanzado = new(); // y el objeto lanzado, de la misma mano
 
     // Elipse oscura y difuminada para la sombra en el suelo.
     static Texture2D Sombra()
@@ -113,6 +122,12 @@ public class Juego : MonoBehaviour
         yield return new WaitForSeconds(0.07f);
         nivel.invulnerable = 0f;
         ScreenCapture.CaptureScreenshot(ruta.Replace(".png", "_carril.png"));
+        // Y apuntando con la izquierda tras deslizar a la izquierda.
+        yield return new WaitForSeconds(0.5f);
+        ladoArma = -1; nivel.CambiarCarril(-1);
+        yield return new WaitForSeconds(0.4f);
+        nivel.invulnerable = 0f;
+        ScreenCapture.CaptureScreenshot(ruta.Replace(".png", "_izquierda.png"));
         yield return new WaitForSeconds(1f);
         Application.Quit();
     }
@@ -128,7 +143,7 @@ public class Juego : MonoBehaviour
         xMarcy = desdeX = carrilVisto = nivel.carril;
         tCambio = -9f;
         efectos.Clear(); enAireAntes = false; proxPaso = 0f;
-        desfaseBala.Clear();
+        desfaseBala.Clear(); desfaseLanzado.Clear(); ladoArma = 1;
         tExplosion = 0f;
         tocando = false;
         pantalla = Pantalla.Jugando;
@@ -151,6 +166,9 @@ public class Juego : MonoBehaviour
         foreach (var b in nivel.balas)
             if (!desfaseBala.ContainsKey(b)) desfaseBala[b] = new Vector2(canonMundo.x - b.carril, canonMundo.y - b.y);
         foreach (var b in desfaseBala.Keys.Where(b => !nivel.balas.Contains(b)).ToList()) desfaseBala.Remove(b);
+        foreach (var l in nivel.lanzados)
+            if (!desfaseLanzado.ContainsKey(l)) desfaseLanzado[l] = new Vector2(canonMundo.x - l.x, canonMundo.y - l.y);
+        foreach (var l in desfaseLanzado.Keys.Where(l => !nivel.lanzados.Contains(l)).ToList()) desfaseLanzado.Remove(l);
         if (nivel.carril != carrilVisto)
         {
             desdeX = xMarcy; tCambio = Time.time; dirCambio = Mathf.Sign(nivel.carril - carrilVisto); carrilVisto = nivel.carril;
@@ -196,7 +214,7 @@ public class Juego : MonoBehaviour
             if (d.magnitude > Mathf.Min(Screen.width, Screen.height) * 0.06f)
             {
                 gestoHecho = true;
-                if (Mathf.Abs(d.x) > Mathf.Abs(d.y)) nivel.CambiarCarril(d.x > 0 ? 1 : -1);
+                if (Mathf.Abs(d.x) > Mathf.Abs(d.y)) { ladoArma = d.x > 0 ? 1 : -1; nivel.CambiarCarril(ladoArma); } // cuenta aunque no pueda moverse
                 else if (d.y > 0) nivel.Saltar();
                 else nivel.Bajar();
             }
@@ -342,7 +360,11 @@ public class Juego : MonoBehaviour
             desfaseBala.TryGetValue(b, out var d);
             Caja(R(b.carril + d.x, b.y + d.y, u * 0.25f, u * 0.5f), new Color(1f, 0.9f, 0.3f));
         }
-        foreach (var l in nivel.lanzados) Caja(R(l.x, l.y, u * 0.8f, u * 0.8f), new Color(0.3f, 0.6f, 0.95f), "M");
+        foreach (var l in nivel.lanzados)
+        {
+            desfaseLanzado.TryGetValue(l, out var d);
+            Caja(R(l.x + d.x, l.y + d.y, u * 0.8f, u * 0.8f), new Color(0.3f, 0.6f, 0.95f), "M");
+        }
 
         var at = nivel.ataque;
         if (at != null)
@@ -425,7 +447,22 @@ public class Juego : MonoBehaviour
                     rm = new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k - sube, tex.width * k, tex.height * k);
                     canon = CanonSaltar[fot];
                 }
-                else { fot = (int)pos % correr.Length; tex = correr[fot]; rm = r; canon = CanonCorrer[fot]; }
+                else if (nivel.enMano < 0)
+                {
+                    // Corre apuntando (dispara todo el rato).
+                    apuntar ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6 }, i => Resources.Load<Texture2D>($"Marcy/apuntar_{i}"));
+                    fot = (int)pos % apuntar.Length; tex = apuntar[fot];
+                    float k = alto / correr[0].height * EscalaApuntar;
+                    rm = new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k, tex.width * k, tex.height * k);
+                    canon = CanonApuntar[fot];
+                }
+                else { fot = (int)pos % correr.Length; tex = correr[fot]; rm = r; canon = CanonCorrer[fot]; } // con un objeto en la mano no dispara: brazo bajado
+                if (ladoArma < 0) canon.x = 1f - canon.x;
+                void Pintar(Rect rr, Texture2D t)
+                {
+                    if (ladoArma < 0) GUI.DrawTextureWithTexCoords(rr, t, new Rect(1f, 0f, -1f, 1f)); // brazo izquierdo: dibujo volteado
+                    else GUI.DrawTexture(rr, t);
+                }
                 // Punta del cañón en el mundo: de ahí salen las balas (se guarda para Update).
                 var pc = rm.position + Vector2.Scale(canon, rm.size);
                 canonMundo = new Vector2((pc.x - A(1f, 0f).x) / anchoCarril + 1f, A(1f, 0f).y / u - pc.y / u);
@@ -435,14 +472,15 @@ public class Juego : MonoBehaviour
                 GUIUtility.RotateAroundPivot(inc, new Vector2(r.center.x, r.yMax));
                 if (visible) // con el parpadeo de invulnerable, Marcy no se dibuja algunos instantes
                 {
-                    GUI.DrawTexture(rm, tex);
+                    Pintar(rm, tex);
                     if (!nivel.EnElAire)
                     {
                         // Carrera de espaldas a 12 fotogramas/s con fundido solo en el último 40 % de cada fotograma.
                         float f = Mathf.Clamp01((pos % 1f - 0.6f) / 0.4f);
                         var antes = GUI.color;
                         GUI.color = new Color(1f, 1f, 1f, f * f * (3f - 2f * f));
-                        GUI.DrawTexture(r, correr[(fot + 1) % correr.Length]);
+                        var serie = nivel.enMano < 0 ? apuntar : correr;
+                        Pintar(rm, serie[(fot + 1) % serie.Length]);
                         GUI.color = antes;
                     }
                 }

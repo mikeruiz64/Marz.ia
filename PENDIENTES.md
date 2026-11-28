@@ -69,7 +69,9 @@
 - [x] Tira con el prompt 8c (`originales/apuntar_der_2.png`): sin luz, pero el brazo va hacia el lado y se ve el agujero de la boca de frente: sigue apuntando hacia nosotros — 2026-11-27
 - [x] Tira con el prompt 8d (`originales/apuntar_der_3.png`): apunta al frente (brazo hacia arriba en la imagen, sin luz ni boca de frente). Recortada con `--cabeza-ancha` (la cabeza se mide por su fila más ancha), escala ×1,08, izquierda volteada, punta medida con `canon.py --punta`; en `revision/apuntar.html` — 2026-11-27
 - [x] Prueba hacia dentro de la pantalla (prompt 8e, `originales/apuntar_der_4.png`): el brazo queda tapado por el cuerpo; solo se ve la hombrera y no se entiende que apunta — 2026-11-27
-- [ ] 🔴 El usuario elige entre brazo hacia arriba (`apuntar_der_3`) y hacia dentro (`apuntar_der_4`) en `revision/apuntar.html`. Después: las dos manos y ponerlo en el juego con un selector provisional
+- [x] Elegida la del brazo hacia arriba. En el juego: Marcy corre apuntando y dispara con el brazo del último deslizamiento a izquierda o derecha (aunque no pueda moverse); empieza con la derecha. Con un objeto en la mano no dispara y corre con el brazo bajado; el objeto se lanza desde esa mano. La izquierda se dibuja volteando (carrera, apuntado y salto). Capturas e instalado — 2026-11-27
+- [ ] 🟡 Apuntar con las dos manos (prompt 8d con «los dos brazos»), si se quiere más adelante
+- [ ] 🟡 Salto apuntando (ahora el salto usa los brazos abiertos)
 - [ ] 🔴 Después: animaciones de daño y explosión de Marcy, o empezar con Canchino (lo elige el usuario)
 - [ ] 🟡 Disparo y lanzamiento del mazo con dibujo (ahora son rectángulos); cañón en el otro brazo o en los dos (más adelante)
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)

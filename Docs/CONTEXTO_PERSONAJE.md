@@ -22,7 +22,8 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 | Saltar (de espaldas) | Salto C (elegido 2026-11-27): sube rápido (25 %), se queda arriba (30 %) y cae (45 %), hasta 0,9 veces su altura, con sombra en el suelo. 7 fotogramas sin fundido (`Arte/Marcy/salto_espalda_2/`, escala ×1,18; la tira ya trae parte de la subida y el juego pone el resto) | 0,8 s |
 | Cambiar de carril | Sin dibujos nuevos: desplazamiento suave e inclinación de 10° hacia donde va, girando desde los pies (propuesta D, elegida 2026-11-27) | 0,12 s (inclinación 0,24 s) |
 | Efectos | `Arte/Efectos/`: polvo al pisar (cada 0,25 s), impulso al despegar, nube al aterrizar, líneas de velocidad al cambiar de carril; sombra en el suelo siempre (aprobados 2026-11-27) | 0,22-0,35 s cada uno |
-| Disparar, lanzar objeto, recibir daño, explotar | por definir | |
+| Correr apuntando | 6 fotogramas (`Arte/Marcy/apuntar_der_3/`, cámara desde atrás y un poco desde arriba, brazo del cañón hacia arriba en la imagen), con fundido; escala 270/251. Apunta con el brazo del último deslizamiento (izquierda = dibujos volteados). Con un objeto en la mano usa la carrera normal (brazo bajado) | 12 fotogramas/s |
+| Recibir daño, explotar | por definir | |
 
 ## 4. Pendiente
 
