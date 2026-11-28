@@ -1,6 +1,8 @@
 # PENDIENTES
 
-> Última actualización: 2026-11-26
+> Última actualización: 2026-11-28
+
+> **PRÓXIMA SESIÓN → empezar por la prueba 3D / 2.5D: [Docs/PRUEBA_3D.md](Docs/PRUEBA_3D.md).**
 > `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · 🔴 alta · 🟡 media · 🟢 baja
 
 ## Preguntas abiertas (para el usuario)
@@ -27,7 +29,13 @@
 
 ## Paso 4 · Diseño completo (actual)
 
-- [ ] 🔴 **Decisión pendiente (planteada por el usuario, 2026-11-28):** niveles verticales en **3D** (como Bendy in Nightmare Run) y horizontales en **2.5D** (como Super Mario Run), en lugar de 2D. Propuesta: antes de cambiar los documentos, prueba pequeña: modelo 3D de Marcy desde su hoja de personaje (IA de imagen a 3D, p. ej. Meshy o Tripo), esqueleto y carrera con Mixamo, en Unity con sombreado tipo dibujo animado sobre un carril 3D, e instalado en el móvil para ver aspecto y fluidez. Se aprovechan `Nivel.cs`, las pruebas, el diseño de Marcy y las medidas de movimiento
+- [ ] 🔴 **SIGUIENTE: prueba 3D / 2.5D** (el usuario aceptó hacerla el 2026-11-28). Plan completo en [Docs/PRUEBA_3D.md](Docs/PRUEBA_3D.md). Rama de git `prueba-3d` y escena nueva, sin tocar el prototipo 2D
+  - [ ] Usuario: elegir herramienta de imagen a 3D (Meshy, Tripo o HiggsField) y crear la cuenta; crear cuenta de Adobe para Mixamo
+  - [ ] Modelo 3D de Marcy desde `Arte/Marcy/originales/hoja_personaje_final.png` (FBX o GLB, pose T/A); revisarlo antes de seguir
+  - [ ] Esqueleto y animaciones en Mixamo: correr, saltar, esquivar de lado
+  - [ ] Unity: escena `Prueba3D`, carril de 3 carriles en 3D, cámara detrás y por encima, sombreado tipo dibujo animado con contorno, renderizador Universal añadido; cambio de carril y salto con las medidas aprobadas; opcional cámara de perfil (2.5D)
+  - [ ] APK de la prueba en el móvil: aspecto y fluidez (contador de fps)
+  - [ ] Decidir: si sale bien, cambiar CONTEXTO a vertical 3D / horizontal 2.5D y reorganizar PENDIENTES; si no, seguir en 2D
 
 - [x] Estilo: 2D con dibujo cartoon (ni pixel art ni 3D); robot adorable. Dos tandas en pixel art descartadas — 2026-11-27
 - [x] Aspecto inicial de Marcy: blanco con partes azules de policía y estrella de policía en el pecho, sin ropa — 2026-11-27

@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-047 — 2026-11-28 — Preparar la prueba 3D para la próxima sesión
+**Alcance:** el usuario acepta hacer la prueba 3D / 2.5D y pide dejarlo todo anotado para empezar directamente con ella. · **Acciones:** `Docs/PRUEBA_3D.md` con el porqué, lo que se aprovecha, los pasos (modelo con IA de imagen a 3D, Mixamo, escena de Unity con cámara tipo Bendy y sombreado cartoon, APK en el móvil), lo que tiene que hacer el usuario, cómo se decide y los riesgos; avisos de próxima sesión al principio de CONTEXTO y PENDIENTES y en INSTRUCCIONES; CONTEXTO marca el 2D como «en revisión»; subtareas en PENDIENTES. · **Estado:** abierto (se empieza en la próxima sesión).
+
 ## AUD-046 — 2026-11-28 — ¿3D y 2.5D en lugar de 2D?
 **Alcance:** el usuario pregunta si los juegos de referencia son 2D. Respuesta: Bendy in Nightmare Run es 3D (perspectiva y giros de cámara en el vídeo) y Super Mario Run es 2.5D (modelos 3D en un plano de perfil). El usuario aclara que quería precisamente eso: verticales en 3D y horizontales en 2.5D. · **Hallazgos:** cambia una decisión de base (el proyecto es 2D). Ventaja: un solo modelo 3D sirve para todos los ángulos y para los dos tipos de nivel. Se aprovechan las reglas (`Nivel.cs`), las pruebas, el diseño de Marcy y las medidas de movimiento; los dibujos 2D de animación dejarían de usarse en el juego. Retos: modelos y animaciones 3D sin saber modelar (IA de imagen a 3D, Mixamo), rendimiento en móviles de gama baja y el PC de 8 GB. · **Acciones:** decisión apuntada como pendiente en PENDIENTES con una prueba pequeña propuesta; no se cambia CONTEXTO hasta que el usuario decida. · **Estado:** abierto.
 

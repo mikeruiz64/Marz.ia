@@ -5,7 +5,7 @@
 ## Cómo trabajar en cada sesión
 
 1. Leer `CONTEXTO.md`, `INSTRUCCIONES.md`, `PENDIENTES.md` y `Docs/CONTEXTO_PERSONAJE.md`. El diseño del juego está en `Docs/DISENO.md`.
-2. Seguir por la primera tarea 🔴 de `PENDIENTES.md`.
+2. Seguir por la primera tarea 🔴 de `PENDIENTES.md`. **Próxima sesión: la prueba 3D / 2.5D de `Docs/PRUEBA_3D.md`.**
 3. Al terminar: marcar lo hecho en `PENDIENTES.md`, actualizar `CONTEXTO.md` si cambió una decisión y añadir una entrada arriba en `AUDITORIA.md`.
 4. Las decisiones cerradas de `Docs/CONTEXTO_PERSONAJE.md` no se cambian ni se vuelven a preguntar salvo que lo pida el usuario.
 

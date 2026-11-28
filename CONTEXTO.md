@@ -1,12 +1,14 @@
 # CONTEXTO
 
-> Última actualización: 2026-11-26
+> Última actualización: 2026-11-28
+
+> **PRÓXIMA SESIÓN: empezar directamente por la prueba 3D / 2.5D ([Docs/PRUEBA_3D.md](Docs/PRUEBA_3D.md)).** El usuario quiere niveles verticales en 3D (como Bendy in Nightmare Run) y horizontales en 2.5D (como Super Mario Run). Hasta que la prueba lo confirme, el proyecto sigue siendo 2D.
 
 **Repositorio:** https://github.com/mikeruiz64/Marz.ia
 
 ## Objetivo
 
-Videojuego **2D** en **Unity 6**, **solo para móviles** y **en vertical**. Se llama **Marz.IA** (decidido por el usuario el 2026-11-27; antes "Marzia.la" y "Marzia.IA"). La carpeta se llama `Marz.IA` (antes `Marzia.la`, renombrada el 2026-11-27).
+Videojuego **2D** (en revisión: posible paso a 3D en vertical y 2.5D en horizontal, ver [Docs/PRUEBA_3D.md](Docs/PRUEBA_3D.md)) en **Unity 6**, **solo para móviles** y **en vertical**. Se llama **Marz.IA** (decidido por el usuario el 2026-11-27; antes "Marzia.la" y "Marzia.IA"). La carpeta se llama `Marz.IA` (antes `Marzia.la`, renombrada el 2026-11-27).
 
 **Género:** juego de correr sin parar (*auto-runner* / *endless runner*). El protagonista corre solo. Unas zonas son de plataformas de perfil (como *Mario Run*) y otras de carriles con deslizamientos del dedo (como *Subway Surfers*). Usa **las 4 direcciones**: según el tramo, el camino va hacia arriba, abajo, izquierda o derecha de la pantalla, pero sin llegar a ser un laberinto. **Estilo:** **no** pixel art (descartado por el usuario el 2026-11-27); **2D con dibujo cartoon** (no 3D, decidido por el usuario el 2026-11-27); Marcy como robot adorable, generado por el usuario con ChatGPT o Gemini (prompts en `Arte/Marcy/prompt.md`).
 
@@ -47,7 +49,7 @@ Videojuego **2D** en **Unity 6**, **solo para móviles** y **en vertical**. Se l
 
 ## Paso actual
 
-**Paso 4 · Diseño completo**: arte, Marcy, niveles, sonido e interfaz. Se cierra cuando está definido lo necesario para producir. El prototipo en gris del paso 3 es la base jugable (las pruebas con otras personas son las del paso 7).
+**Paso 4 · Diseño completo**: arte, Marcy, niveles, sonido e interfaz. **Siguiente tarea: la prueba 3D / 2.5D** ([Docs/PRUEBA_3D.md](Docs/PRUEBA_3D.md)). Se cierra cuando está definido lo necesario para producir. El prototipo en gris del paso 3 es la base jugable (las pruebas con otras personas son las del paso 7).
 
 **Estado del paso 4 (2026-11-27):** Marcy diseñado (blanco y azul de policía, estrella en el pecho, cañón transformable en el antebrazo, mochila; ver `Docs/CONTEXTO_PERSONAJE.md`). En el juego ya tiene carrera, salto, cambio de carril, sombra, efectos de polvo y disparo desde el cañón. El arte se genera con ChatGPT (`Arte/Marcy/prompt.md`) y se recorta con los scripts de `Arte/Marcy/scripts/`. Referencias de movimiento en `Docs/REFERENCIAS_ANIMACION.md`. Falta: daño y explosión de Marcy, Canchino, interfaz, sonido y niveles.
 
