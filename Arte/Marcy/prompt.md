@@ -33,6 +33,20 @@ En la imagen adjunta hay 4 robots. Rehaz SOLO el segundo empezando por la izquie
 Un solo personaje, cuerpo entero, de frente, de pie, sobre fondo blanco liso, sin texto ni logotipos.
 ```
 
+## 1c. Gris y líneas de piezas (sobre `originales/marcy_v3.png`)
+
+Adjuntar `originales/marcy_v3.png`.
+
+```
+Con este mismo personaje, sin cambiar su forma, su cara, su expresión, sus proporciones ni su estilo de dibujo 2D cartoon, haz estos cambios:
+
+1. Añade algo de gris metálico: en las articulaciones (cuello, hombros, codos, cintura, rodillas) y en algunas piezas pequeñas, sin que el gris sustituya al blanco y al azul como colores principales.
+2. Divide todo el cuerpo en piezas de armadura, como un traje de superhéroe tecnológico: líneas finas de unión entre placas que marquen dónde termina cada pieza (casco, pecho, abdomen, brazos, antebrazos, muslos, espinillas y botas), con algún pequeño corte o tornillo. Que se vea como una armadura de piezas encajadas, limpia y sin recargar.
+3. Mantén la estrella dorada pequeña en el lado izquierdo del pecho del robot (a la derecha de la imagen), los auriculares azules con luz amarilla y los ojos de luz blancos.
+
+Un solo personaje, cuerpo entero, de frente, de pie, sobre fondo blanco liso, sin texto ni logotipos.
+```
+
 ## 2. Hoja de personaje (con la versión elegida)
 
 ```
