@@ -91,7 +91,7 @@ Con este mismo personaje, sin cambiar nada del cuerpo ni del estilo de dibujo 2D
 ## 3. Poses para la animación
 
 ```
-Con este mismo personaje, sin cambiar nada del diseño: dibújalo visto desde atrás corriendo (vista de juego de correr en carriles), en 3 poses seguidas del ciclo de carrera, y además saltando y cambiando de carril hacia un lado. Mismo tamaño y mismo estilo de dibujo 2D, fondo blanco liso, sin texto.
+Con este mismo personaje (adjunta la hoja de personaje final), sin cambiar nada del diseño: dibújalo visto desde atrás, corriendo hacia el fondo como en un juego de correr por carriles, con el antebrazo derecho transformado en cañón apuntando hacia delante. Haz 4 poses seguidas del ciclo de carrera, una pose saltando y una inclinándose al cambiar de carril hacia un lado. Todas a la misma escala y con el mismo estilo de dibujo 2D, en una sola imagen sobre fondo blanco liso, sin texto.
 ```
 
 ## Consejos

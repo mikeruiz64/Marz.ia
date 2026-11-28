@@ -34,7 +34,7 @@
 - [x] Hoja de personaje: `Arte/Marcy/originales/hoja_personaje_1.png` — 2026-11-27
 - [x] v4: gris en articulaciones y piezas de armadura (`marcy_v4.png`) — 2026-11-27
 - [x] v5 con cañón en el antebrazo y mochila (`marcy_v5_frente_espalda.png`); el cañón se transforma en mano y al revés, en cualquier brazo — 2026-11-27
-- [ ] 🔴 Hoja de personaje final con manos y con cañón (prompt 1e)
+- [x] Hoja de personaje final con manos y con cañón (`hoja_personaje_final.png`) — 2026-11-27
 - [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`
 - [ ] 🟡 Trajes para vestir a Marcy (p. ej. de detective): cuáles, cómo se consiguen y dónde se eligen (¿en el Arsenal?)
