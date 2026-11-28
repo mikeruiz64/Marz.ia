@@ -10,6 +10,7 @@ public class Juego : MonoBehaviour
     Pantalla pantalla = Pantalla.Preparacion;
     Nivel nivel;
     float xMarcy = 1f, tExplosion;
+    static Texture2D[] correr; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda)
 
     Vector2 inicioToque;
     bool tocando, gestoHecho;
@@ -258,8 +259,8 @@ public class Juego : MonoBehaviour
                 if (Mathf.Sin(p * p * 60f) > 0f)
                     foreach (int c in at.carriles)
                     {
-                        Caja(R(c, 0f, anchoCarril * 0.9f, u * 2.6f), new Color(1f, 0.55f, 0f));
-                        GUI.Label(R(c, 0.95f, anchoCarril * 0.9f, u * 0.8f), "<b>¡PELIGRO!</b>");
+                        Caja(R(c, 0.7f, anchoCarril * 0.9f, u * 3.6f), new Color(1f, 0.55f, 0f));
+                        GUI.Label(R(c, 2.15f, anchoCarril * 0.9f, u * 0.8f), "<b>¡PELIGRO!</b>"); // por encima de la cabeza de Marcy
                     }
             }
             else foreach (int c in at.carriles)
@@ -278,9 +279,22 @@ public class Juego : MonoBehaviour
         {
             bool visible = nivel.invulnerable <= 0f || Mathf.Repeat(Time.time * 10f, 1f) < 0.5f;
             float t = nivel.EnElAire ? 1.35f : 1f;
-            Color[] porVidas = { Color.white, new Color(1f, 0.5f, 0.3f), new Color(1f, 0.8f, 0.4f), new Color(0.6f, 0.9f, 1f) };
             string estado = nivel.resbalon > 0f ? "resbala" : nivel.vidas == 2 ? "chispas" : nivel.vidas == 1 ? "humo" : "";
-            if (visible) Caja(R(xMarcy, 0f, u * 1.3f * t, u * 1.3f * t), porVidas[nivel.vidas], "Marcy" + (estado != "" ? "\n" + estado : ""));
+            if (visible)
+            {
+                // Carrera de espaldas a 12 fotogramas/s con fundido: el siguiente dibujo aparece poco a poco sobre el actual.
+                correr ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6 }, i => Resources.Load<Texture2D>($"Marcy/correr_{i}"));
+                float pos = Time.time * 12f, f = pos % 1f;
+                int k = (int)pos % correr.Length;
+                float alto = u * 2.4f * t, ancho = alto * correr[k].width / correr[k].height;
+                var r = R(xMarcy, 0.5f + (t - 1f) * 1.5f, ancho, alto);
+                GUI.DrawTexture(r, correr[k]);
+                var antes = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, f * f * (3f - 2f * f));
+                GUI.DrawTexture(r, correr[(k + 1) % correr.Length]);
+                GUI.color = antes;
+                if (estado != "") GUI.Label(new Rect(r.x - ancho, r.yMax, ancho * 3f, u * 0.8f), estado); // provisional hasta tener el arte del daño
+            }
         }
 
         // Interfaz: vida de Canchino, tiempo, vidas de Marcy, pausa y casillas.

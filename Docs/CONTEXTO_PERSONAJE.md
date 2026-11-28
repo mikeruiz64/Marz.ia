@@ -18,7 +18,7 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 
 | Animación | Fotogramas | Duración |
 |---|---|---|
-| Correr (la principal, en bucle) | por definir: animación por piezas (huesos) con el paquete 2D Animation de Unity, a partir de las piezas sueltas de espaldas (prompt 4); las poses de `Arte/Marcy/originales/poses_espalda_1.png` sirven de referencia | |
+| Correr de espaldas (la principal, en bucle) | 6 fotogramas (`Arte/Marcy/carrera_espalda/`, de `originales/carrera_espalda_2.png`), con fundido de uno a otro (aprobado por el usuario, 2026-11-27). Animar por piezas se descartó | 12 fotogramas/s (vuelta de 0,5 s) |
 | Saltar, cambiar de carril, disparar, lanzar objeto, recibir daño, explotar | por definir | |
 
 ## 4. Pendiente

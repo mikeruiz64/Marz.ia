@@ -44,7 +44,10 @@
 - [x] Primer ciclo de 6 fotogramas (`originales/carrera_espalda_1.png`): buen formato, pero al usuario le gusta más el movimiento de `poses_espalda_1.png`; el cañón apunta hacia atrás — 2026-11-27
 - [x] Ciclo de carrera con el prompt 5 (`originales/carrera_espalda_2.png`), separado en 6 fotogramas (`Arte/Marcy/carrera_espalda/`, script `fotogramas.py`) y en bucle en `revision/carrera.html` — 2026-11-27
 - [x] Carrera aprobada por el usuario: a 12 fotogramas/s y con el fotograma 1 — 2026-11-27
-- [ ] 🔴 Suavizar el paso entre fotogramas: 4 modos para comparar en `revision/carrera.html` (normal, fundido, rebote continuo, fundido + rebote); la solución de fondo son fotogramas intermedios (prompt 5b)
+- [x] Suavizado elegido: fundido entre fotogramas — 2026-11-27
+- [x] Marcy en el prototipo: carrera de espaldas a 12 fotogramas/s con fundido, en lugar del cubo (`Assets/Resources/Marcy/`); el aviso de peligro, más alto para que su texto quede encima de la cabeza — 2026-11-27
+- [ ] 🔴 Instalar el APK nuevo en el móvil (no estaba conectado) y que el usuario lo vea
+- [ ] 🟡 Animaciones de Marcy que faltan: saltar, cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`

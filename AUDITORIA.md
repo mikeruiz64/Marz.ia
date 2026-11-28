@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-034 — 2026-11-27 — Marcy corriendo en el prototipo
+**Alcance:** el usuario elige el fundido (B) para suavizar la carrera. · **Acciones:** los 6 fotogramas copiados a `Assets/Resources/Marcy/`; `Juego.cs` dibuja a Marcy con ellos a 12 fotogramas/s, mezclando cada uno con el siguiente (curva suave), en lugar del cubo; al saltar se hace más grande y sube; el texto de daño (chispas, humo, resbala) queda debajo, provisional. El aviso de peligro se alarga hacia arriba y su texto va encima de la cabeza, que lo tapaba. · **Pruebas:** todas [OK]; comprobado con capturas de una versión temporal de Windows; APK compilado. El móvil no estaba conectado: falta instalarlo. · **Estado:** abierto.
+
 ## AUD-033 — 2026-11-27 — Carrera aprobada y suavizado
 **Alcance:** respuesta del usuario a la carrera en bucle. · **Decisiones:** le gusta cómo corre; 12 fotogramas/s; con el fotograma 1. Pide que el paso de un fotograma a otro no tenga pequeñas pausas. · **Acciones:** en `revision/carrera.html`, 4 modos para comparar sin tocar los dibujos: normal, fundido entre fotogramas, rebote continuo del cuerpo y los dos juntos. Prompt 5b para pedir 6 fotogramas intermedios (12 en total), que es la solución de fondo. · **Riesgos:** el fundido puede verse como dos dibujos superpuestos en las piernas. · **Estado:** abierto.
 
