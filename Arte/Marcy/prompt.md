@@ -128,6 +128,19 @@ Adjuntar `originales/carrera_espalda_2.png`.
 Esta es una animación de carrera de 6 fotogramas de un robot visto desde atrás. Hazla más fluida: dibuja un fotograma intermedio entre cada par de fotogramas seguidos (también entre el último y el primero), con la postura justo a medio camino entre los dos. Devuélveme los 12 fotogramas en orden (original, intermedio, original, intermedio…) en una sola fila, todos del mismo tamaño, con la cabeza a la misma altura y la misma distancia entre ellos, sin cambiar nada del diseño ni del estilo de dibujo 2D. Sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 5c. Corregir la carrera (`originales/carrera_espalda_2.png`)
+
+Adjuntar `originales/carrera_espalda_2.png`.
+
+```
+Esta es una animación de carrera de 6 fotogramas de un robot visto desde atrás. Rehazla manteniendo EXACTAMENTE las mismas 6 posturas, el mismo tamaño, la misma posición de cada fotograma y el mismo estilo de dibujo 2D, corrigiendo solo esto:
+
+1. La cabeza debe ser idéntica en los 6 fotogramas, con las mismas líneas de unión que en el fotograma 1 (en el fotograma 4 son distintas).
+2. El cañón del antebrazo derecho (a la derecha de la imagen) debe verse igual en los 6 fotogramas y desde atrás: apunta hacia el fondo, en la dirección en que corre, así que se ve su parte trasera, sin la boca ni la luz.
+
+Todo lo demás (brazos, piernas, mochila, colores) sin cambios. Una sola fila de 6 fotogramas, sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

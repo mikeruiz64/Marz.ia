@@ -284,7 +284,7 @@ public class Juego : MonoBehaviour
             {
                 // Carrera de espaldas a 12 fotogramas/s con fundido: el siguiente dibujo aparece poco a poco sobre el actual.
                 correr ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6 }, i => Resources.Load<Texture2D>($"Marcy/correr_{i}"));
-                float pos = Time.time * 12f, f = pos % 1f;
+                float pos = Time.time * 12f, f = Mathf.Clamp01((pos % 1f - 0.6f) / 0.4f); // fundido solo en el último 40 % de cada fotograma: menos tiempo con brazos y piernas transparentes
                 int k = (int)pos % correr.Length;
                 float alto = u * 2.4f * t, ancho = alto * correr[k].width / correr[k].height;
                 var r = R(xMarcy, 0.5f + (t - 1f) * 1.5f, ancho, alto);

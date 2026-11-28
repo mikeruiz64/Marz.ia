@@ -66,7 +66,8 @@ function bucle(ms) {
   for (const [a, b, r] of capas) {
     if (!a.src.endsWith(F[k])) a.src = F[k];
     if (!b.src.endsWith(F[sig])) b.src = F[sig];
-    const suave = t * t * (3 - 2 * t);
+    const tf = Math.min(1, Math.max(0, (t - 0.6) / 0.4)); // como en el juego: fundido en el último 40 % de cada fotograma
+    const suave = tf * tf * (3 - 2 * tf);
     b.style.opacity = fundido ? suave : 0;
     a.style.opacity = 1;
     a.style.transform = b.style.transform = `translateY(${y * r}px)`;
