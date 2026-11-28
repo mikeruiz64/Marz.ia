@@ -25,8 +25,10 @@
 <script>
 const carga = (c) => [1, 2, 3, 4, 5, 6].map(i => { const im = new Image(); im.src = `../${c}/correr_${i}.png`; return im; });
 const OP = [
-  { nombre: 'Derecha', fr: carga('apuntar_der_3'), ancho: 282, alto: 477, cabeza: 251,
+  { nombre: 'Brazo hacia arriba', fr: carga('apuntar_der_3'), ancho: 282, alto: 477, cabeza: 251,
     canones: [[[.845,.002],[.836,.002],[.834,.002],[.841,.002],[.839,.002],[.839,.002]]] },
+  { nombre: 'Hacia dentro de la pantalla', fr: carga('apuntar_der_4'), ancho: 314, alto: 433, cabeza: 266,
+    canones: [[[.78,.6],[.78,.6],[.78,.6],[.78,.6],[.78,.6],[.78,.6]]] },
   { nombre: 'Izquierda (volteada)', fr: carga('apuntar_izq_3'), ancho: 282, alto: 477, cabeza: 251,
     canones: [[[.152,.002],[.161,.002],[.162,.002],[.156,.002],[.158,.002],[.157,.002]]] },
   { nombre: 'Como ahora (para comparar)', fr: carga('carrera_espalda_3'), ancho: 310, alto: 423, cabeza: 270,
