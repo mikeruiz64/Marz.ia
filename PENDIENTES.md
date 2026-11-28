@@ -38,7 +38,9 @@
 - [x] Poses de espaldas como referencia (`poses_espalda_1.png`): el cañón cambia de brazo y apunta hacia atrás; los efectos van dibujados — 2026-11-27
 - [x] Piezas sueltas de Marcy de espaldas (`piezas_espalda_1.png`): bien separadas, falta la mochila — 2026-11-27
 - [ ] 🔴 Mochila suelta (prompt 4b)
-- [ ] 🔴 Recortar las piezas con fondo transparente y montar a Marcy con huesos en Unity (2D Animation)
+- [x] Piezas recortadas con fondo transparente en `Arte/Marcy/piezas_espalda/` (script `Arte/Marcy/scripts/recortar.py`) — 2026-11-27
+- [~] 🔴 Carrera de espaldas: 3 propuestas animadas por piezas en `Arte/Marcy/revision/correr.html`; esperando a que el usuario elija
+- [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos
 - [ ] 🔴 Poses para la animación (correr de espaldas, saltar, cambiar de carril): prompt 3 de `Arte/Marcy/prompt.md`
 - [ ] 🟡 Trajes para vestir a Marcy (p. ej. de detective): cuáles, cómo se consiguen y dónde se eligen (¿en el Arsenal?)

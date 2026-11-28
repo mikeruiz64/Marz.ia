@@ -1,0 +1,97 @@
+{
+ "origen": "piezas_espalda_1.png",
+ "ancho": 1536,
+ "alto": 1024,
+ "piezas": [
+  {
+   "archivo": "cabeza.png",
+   "x": 515,
+   "y": 13,
+   "ancho": 505,
+   "alto": 339,
+   "pixeles": 131288,
+   "nombre": "cabeza"
+  },
+  {
+   "archivo": "hombro_izq.png",
+   "x": 434,
+   "y": 358,
+   "ancho": 139,
+   "alto": 136,
+   "pixeles": 13711,
+   "nombre": "hombro_izq"
+  },
+  {
+   "archivo": "hombro_der.png",
+   "x": 965,
+   "y": 358,
+   "ancho": 139,
+   "alto": 136,
+   "pixeles": 13703,
+   "nombre": "hombro_der"
+  },
+  {
+   "archivo": "torso.png",
+   "x": 608,
+   "y": 362,
+   "ancho": 322,
+   "alto": 191,
+   "pixeles": 46963,
+   "nombre": "torso"
+  },
+  {
+   "archivo": "canon_der.png",
+   "x": 1182,
+   "y": 479,
+   "ancho": 150,
+   "alto": 225,
+   "pixeles": 22816,
+   "nombre": "canon_der"
+  },
+  {
+   "archivo": "antebrazo_izq.png",
+   "x": 256,
+   "y": 481,
+   "ancho": 201,
+   "alto": 212,
+   "pixeles": 27016,
+   "nombre": "antebrazo_izq"
+  },
+  {
+   "archivo": "antebrazo_der.png",
+   "x": 1015,
+   "y": 481,
+   "ancho": 138,
+   "alto": 238,
+   "pixeles": 22792,
+   "nombre": "antebrazo_der"
+  },
+  {
+   "archivo": "cintura.png",
+   "x": 662,
+   "y": 563,
+   "ancho": 214,
+   "alto": 104,
+   "pixeles": 18200,
+   "nombre": "cintura"
+  },
+  {
+   "archivo": "pierna_izq.png",
+   "x": 457,
+   "y": 656,
+   "ancho": 256,
+   "alto": 344,
+   "pixeles": 46529,
+   "nombre": "pierna_izq"
+  },
+  {
+   "archivo": "pierna_der.png",
+   "x": 825,
+   "y": 656,
+   "ancho": 254,
+   "alto": 344,
+   "pixeles": 46473,
+   "nombre": "pierna_der"
+  }
+ ]
+}

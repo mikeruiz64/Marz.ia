@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcy · propuestas de carrera</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1c1c22; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.nota { margin: 0 0 20px; color: #a8a8b4; max-width: 80ch; }
+  .rejilla { display: flex; gap: 20px; flex-wrap: wrap; }
+  .tarjeta { background: #26262e; border: 1px solid #34343e; border-radius: 10px; padding: 14px; width: 300px; }
+  .tarjeta h2 { margin: 0 0 4px; font-size: 18px; }
+  .tarjeta h2 span { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px; background: #3ee0ff; color: #12121a; margin-right: 8px; }
+  .tarjeta p { margin: 0 0 10px; color: #b8b8c4; font-size: 14px; min-height: 42px; }
+  .escena { position: relative; height: 330px; background: #87878d; border-radius: 6px; overflow: hidden; }
+  .pequena { display: flex; gap: 4px; margin-top: 10px; background: #2a2a2e; padding: 6px; border-radius: 6px; justify-content: center; }
+  .pequena .carril { position: relative; width: 70px; height: 110px; background: #87878d; overflow: hidden; }
+  .robot { position: absolute; left: 50%; bottom: 0; transform-origin: 0 0; }
+  .robot img { position: absolute; transform-origin: 0 0; }
+  .sombra { position: absolute; left: 50%; border-radius: 50%; background: rgba(0,0,0,.25); transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<h1>Marcy · propuestas de carrera (de espaldas)</h1>
+<p class="nota">Montado con las piezas recortadas de <code>originales/piezas_espalda_1.png</code> y animado por piezas, sin redibujar nada. Falta la mochila, que se pondrá encima del torso. Abajo de cada propuesta, al tamaño aproximado del juego. Elige una o di qué cambiarías (más rápido, más rebote, menos balanceo…).</p>
+<div class="rejilla" id="rejilla"></div>
+<script>
+// Piezas: posición montada (esquina sup. izq., en px de la imagen original), pivote (px dentro de la pieza) y orden de dibujo.
+const P = {
+  pierna_izq:    { x: 515, y: 590, px: 190, py: 20 },
+  pierna_der:    { x: 767, y: 590, px: 64,  py: 20 },
+  cintura:       { x: 662, y: 505, px: 107, py: 20 },
+  antebrazo_izq: { x: 386, y: 446, px: 174, py: 24 },
+  antebrazo_der: { x: 875, y: 446, px: 90,  py: 24 },
+  canon_der:     { x: 937, y: 449, px: 28,  py: 21 },
+  torso:         { x: 608, y: 330, px: 161, py: 100 },
+  hombro_izq:    { x: 501, y: 340, px: 110, py: 40 },
+  hombro_der:    { x: 900, y: 340, px: 30,  py: 40 },
+  cabeza:        { x: 515, y: 13,  px: 252, py: 330 },
+};
+const ORDEN = ['pierna_izq', 'pierna_der', 'cintura', 'antebrazo_izq', 'antebrazo_der', 'canon_der', 'torso', 'hombro_izq', 'hombro_der', 'cabeza'];
+const CENTRO_X = 767, SUELO_Y = 1000; // punto de apoyo del robot montado
+
+// Propuestas: f = ciclos por segundo; el resto, amplitudes.
+const PROPUESTAS = [
+  { id: 'A', nombre: 'Trote', texto: 'Suave y regular: poco rebote y brazos tranquilos. Se lee como «corre sin esfuerzo».', f: 2.0, rebote: 14, piernas: 40, encoge: .18, brazo: 10, cabeza: 2, aplasta: 0 },
+  { id: 'B', nombre: 'Carrera', texto: 'Más rápida y decidida: sube más las piernas y balancea el brazo libre. Va con prisa.', f: 2.8, rebote: 24, piernas: 70, encoge: .28, brazo: 18, cabeza: 3, aplasta: 0 },
+  { id: 'C', nombre: 'Sprint con rebote', texto: 'Muy enérgica, con aplastado al pisar y estirado al subir (estilo dibujo animado).', f: 3.2, rebote: 34, piernas: 80, encoge: .32, brazo: 22, cabeza: 4, aplasta: .06 },
+];
+
+const q = new URLSearchParams(location.search);
+const fijo = q.has('t') ? parseFloat(q.get('t')) : null; // ?t=0.25 congela la fase (para revisar el montaje)
+
+function crearRobot(cont, escala) {
+  const r = document.createElement('div'); r.className = 'robot';
+  r.style.transform = `scale(${escala}) translate(${-CENTRO_X}px, ${-SUELO_Y}px)`;
+  const partes = {};
+  for (const n of ORDEN) {
+    const im = document.createElement('img'); im.src = `../piezas_espalda/${n}.png`;
+    im.style.left = P[n].x + 'px'; im.style.top = P[n].y + 'px';
+    im.style.transformOrigin = `${P[n].px}px ${P[n].py}px`;
+    r.appendChild(im); partes[n] = im;
+  }
+  const s = document.createElement('div'); s.className = 'sombra';
+  s.style.width = 70 * escala / .25 + 'px'; s.style.height = 14 * escala / .25 + 'px'; s.style.bottom = -7 * escala / .25 + 'px';
+  cont.appendChild(s); cont.appendChild(r);
+  return { r, partes, s };
+}
+
+function pose(rb, a, t) {
+  const fase = (fijo ?? t * a.f) * Math.PI * 2;
+  const pisada = Math.abs(Math.cos(fase));          // 1 al pisar, 0 en el aire
+  const sube = (1 - pisada) * a.rebote;              // rebote del cuerpo
+  const { partes: p } = rb;
+  const cuerpo = `translate(0, ${-sube}px)`;
+  const aplasta = a.aplasta * (pisada * 2 - 1);
+  for (const n of ['cintura', 'torso', 'hombro_izq', 'hombro_der']) p[n].style.transform = cuerpo;
+  p.torso.style.transform = `${cuerpo} rotate(${Math.sin(fase) * 2}deg) scale(${1 + aplasta}, ${1 - aplasta})`;
+  p.cabeza.style.transform = `translate(0, ${-sube * .9}px) rotate(${Math.sin(fase) * a.cabeza}deg) scale(${1 + aplasta * .5}, ${1 - aplasta * .5})`;
+  // Piernas: la que sube se acorta (la rodilla va hacia delante) y enseña la suela.
+  const lado = (n, s) => {
+    const l = Math.max(0, Math.sin(fase + s));
+    p[n].style.transform = `translate(0, ${-sube * .5 - l * a.piernas}px) scale(1, ${1 - l * a.encoge})`;
+  };
+  lado('pierna_izq', 0); lado('pierna_der', Math.PI);
+  // Brazo libre al contrario que su pierna; el cañón apunta al frente y solo acompaña el rebote.
+  p.antebrazo_izq.style.transform = `translate(0, ${-sube}px) rotate(${-12 + Math.sin(fase + Math.PI) * a.brazo}deg)`;
+  p.antebrazo_der.style.display = 'none';
+  p.canon_der.style.transform = `translate(0, ${-sube - Math.sin(fase) * 4}px) rotate(12deg)`;
+  rb.s.style.opacity = .6 + pisada * .4;
+}
+
+const robots = [];
+for (const a of PROPUESTAS) {
+  const t = document.createElement('div'); t.className = 'tarjeta';
+  t.innerHTML = `<h2><span>${a.id}</span>${a.nombre}</h2><p>${a.texto}</p><div class="escena"></div><div class="pequena"><div class="carril"></div><div class="carril"></div><div class="carril"></div></div>`;
+  document.getElementById('rejilla').appendChild(t);
+  const grande = t.querySelector('.escena');
+  const rb = crearRobot(grande, .3); rb.r.style.bottom = '20px'; rb.s.style.bottom = '14px';
+  const peq = t.querySelectorAll('.pequena .carril')[1];
+  const rp = crearRobot(peq, .085); rp.r.style.bottom = '6px'; rp.s.style.bottom = '4px';
+  robots.push([a, rb], [a, rp]);
+}
+function bucle(ms) { for (const [a, rb] of robots) pose(rb, a, ms / 1000); if (fijo === null) requestAnimationFrame(bucle); }
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
