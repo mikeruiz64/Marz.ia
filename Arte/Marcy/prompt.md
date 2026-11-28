@@ -217,6 +217,18 @@ El robot apunta con el brazo derecho (a la derecha de la imagen) a un objetivo q
 El brazo que apunta se queda firme en todos los fotogramas. El brazo izquierdo, con la mano, se balancea al correr. Sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 8e. Apuntando hacia dentro de la pantalla (de espaldas, a la altura de los hombros)
+
+Alternativa al 8d que quiere probar el usuario. Adjuntar `originales/carrera_espalda_3.png` y `originales/hoja_personaje_final.png`, en un chat nuevo.
+
+```
+Con este mismo robot visto EXACTAMENTE DE ESPALDAS, a la altura de sus hombros (adjunto su carrera y su hoja de personaje), haz un ciclo de carrera de 6 fotogramas en una sola fila, igual que la carrera adjunta (mismas piernas, mismo tamaño, cabeza a la misma altura, mismo estilo de dibujo 2D).
+
+El robot apunta con el brazo derecho hacia DENTRO DE LA IMAGEN: el brazo se aleja de nosotros, hacia el fondo, en la dirección en que corre. Por la perspectiva, ese brazo se ve MUY CORTO: solo el hombro derecho levantado y el codo, y el cañón queda casi tapado por la cabeza. Por el lado derecho de la cabeza solo asoma la PARTE TRASERA del cañón: un círculo pequeño, liso y CERRADO, sin agujero y sin luz (la boca está al otro lado, mirando al fondo). No dibujes el brazo hacia un lado ni hacia arriba: va hacia el fondo.
+
+El brazo que apunta se queda firme en todos los fotogramas. El brazo izquierdo, con la mano, se balancea al correr. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».
