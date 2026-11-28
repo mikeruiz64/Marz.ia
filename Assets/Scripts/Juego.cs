@@ -10,6 +10,10 @@ public class Juego : MonoBehaviour
     Pantalla pantalla = Pantalla.Preparacion;
     Nivel nivel;
     float xMarcy = 1f, tExplosion;
+    // Cambio de carril D (elegido por el usuario): se desplaza en 0,12 s y se inclina 10° hacia donde va, enderezándose en 0,24 s.
+    const float DuracionCambio = 0.12f, DuracionInclinacion = 0.24f, Inclinacion = 10f;
+    float desdeX = 1f, tCambio = -9f, dirCambio;
+    int carrilVisto = 1;
     static Texture2D[] correr, saltar; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3 y salto_espalda_2)
     static Texture2D sombra;
 
@@ -75,6 +79,12 @@ public class Juego : MonoBehaviour
             nivel.invulnerable = 0f; // sin parpadeo, para que Marcy salga en la captura
             ScreenCapture.CaptureScreenshot(ruta.Replace(".png", $"_salto{nivel.salto:0.00}.png"));
         }
+        // Y un cambio de carril a medias (para ver la inclinación).
+        yield return new WaitForSeconds(0.6f);
+        nivel.CambiarCarril(nivel.carril < 2 ? 1 : -1);
+        yield return new WaitForSeconds(0.07f);
+        nivel.invulnerable = 0f;
+        ScreenCapture.CaptureScreenshot(ruta.Replace(".png", "_carril.png"));
         yield return new WaitForSeconds(1f);
         Application.Quit();
     }
@@ -87,7 +97,8 @@ public class Juego : MonoBehaviour
     void Empezar()
     {
         nivel = new Nivel(Random.Range(0, int.MaxValue));
-        xMarcy = nivel.carril;
+        xMarcy = desdeX = carrilVisto = nivel.carril;
+        tCambio = -9f;
         tExplosion = 0f;
         tocando = false;
         pantalla = Pantalla.Jugando;
@@ -106,7 +117,10 @@ public class Juego : MonoBehaviour
 
         LeerToques();
         nivel.Paso(Time.deltaTime);
-        xMarcy = Mathf.MoveTowards(xMarcy, nivel.carril, 12f * Time.deltaTime);        if (nivel.estado == EstadoNivel.Ganado)
+        if (nivel.carril != carrilVisto) { desdeX = xMarcy; tCambio = Time.time; dirCambio = Mathf.Sign(nivel.carril - carrilVisto); carrilVisto = nivel.carril; }
+        float c = Mathf.Clamp01((Time.time - tCambio) / DuracionCambio);
+        xMarcy = Mathf.Lerp(desdeX, nivel.carril, c * c * (3f - 2f * c)); // arranca y frena suave
+        if (nivel.estado == EstadoNivel.Ganado)
         {
             float record = PlayerPrefs.GetFloat(ClaveRecord, float.MaxValue);
             nuevoRecord = nivel.tiempo < record;
@@ -312,21 +326,29 @@ public class Juego : MonoBehaviour
                 saltar ??= System.Array.ConvertAll(new[] { 1, 2, 3, 4, 5, 6, 7 }, i => Resources.Load<Texture2D>($"Marcy/saltar_{i}"));
                 float alto = u * 2.4f, ancho = alto * correr[0].width / correr[0].height;
                 var r = R(xMarcy, 0.5f, ancho, alto); // rectángulo de la carrera: su borde de abajo es el suelo
+                // Sombra en el suelo (al saltar se queda abajo y encoge).
+                float h = 0f, p = 1f - nivel.salto / Nivel.DuracionSalto;
                 if (nivel.EnElAire)
                 {
                     // Salto C (elegido por el usuario, ver Docs/REFERENCIAS_ANIMACION.md): sube rápido (25 %), se queda arriba (30 %)
-                    // y cae (45 %), hasta 0,9 veces su altura, con sombra en el suelo.
-                    float p = 1f - nivel.salto / Nivel.DuracionSalto, h;
+                    // y cae (45 %), hasta 0,9 veces su altura.
                     if (p < 0.25f) { float x = p / 0.25f; h = 1f - (1f - x) * (1f - x); }
                     else if (p < 0.55f) h = 1f - 0.04f * Mathf.Sin((p - 0.25f) / 0.3f * Mathf.PI);
                     else { float x = (p - 0.55f) / 0.45f; h = 1f - x * x; }
+                }
+                sombra ??= Sombra();
+                float ws = ancho * 0.75f * (1f - 0.35f * h);
+                GUI.DrawTexture(new Rect(r.center.x - ws / 2f, r.yMax - ws * 0.14f, ws, ws * 0.22f), sombra);
+                // Inclinación al cambiar de carril, girando desde los pies.
+                var matriz = GUI.matrix;
+                float inc = Inclinacion * dirCambio * Mathf.Sin(Mathf.PI * Mathf.Clamp01((Time.time - tCambio) / DuracionInclinacion));
+                GUIUtility.RotateAroundPivot(inc, new Vector2(r.center.x, r.yMax));
+                if (nivel.EnElAire)
+                {
                     int fot = 0;
                     while (fot < TurnosSalto.Length && p >= TurnosSalto[fot]) fot++; // 7 dibujos: despega, sube, llega, arriba, empieza a caer, cae, aterriza
                     var tex = saltar[fot];
                     float k = alto / correr[0].height * EscalaSalto, sube = h * 0.9f * alto * (1f - SubidaDibujada);
-                    sombra ??= Sombra();
-                    float ws = ancho * 0.75f * (1f - 0.35f * h); // la sombra se queda en el suelo y encoge al subir
-                    GUI.DrawTexture(new Rect(r.center.x - ws / 2f, r.yMax - ws * 0.14f, ws, ws * 0.22f), sombra);
                     GUI.DrawTexture(new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k - sube, tex.width * k, tex.height * k), tex);
                 }
                 else
@@ -340,6 +362,7 @@ public class Juego : MonoBehaviour
                     GUI.DrawTexture(r, correr[(k + 1) % correr.Length]);
                     GUI.color = antes;
                 }
+                GUI.matrix = matriz;
                 if (estado != "") GUI.Label(new Rect(r.x - ancho, r.yMax, ancho * 3f, u * 0.8f), estado); // provisional hasta tener el arte del daño
             }
         }

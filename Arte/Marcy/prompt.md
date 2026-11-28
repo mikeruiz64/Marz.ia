@@ -165,6 +165,18 @@ Con este mismo robot visto desde atrás (adjunto su animación de carrera y la d
 Cada fotograma debe ser un paso intermedio entre el anterior y el siguiente, para que el movimiento sea fluido. El cañón en el antebrazo derecho (a la derecha de la imagen), visto por detrás, sin la boca de luz. Sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 7. Efectos (polvo y líneas de velocidad)
+
+Adjuntar `originales/poses_espalda_1.png` (de ahí son los efectos que gustaron al usuario).
+
+```
+Del estilo de dibujo de la imagen adjunta, dibuja SOLO los efectos, sin el robot, como piezas sueltas para un videojuego 2D, todas separadas entre sí, en una sola imagen sobre fondo blanco liso y sin texto, con el mismo trazo y el mismo color gris lavanda:
+fila 1: una nube de polvo pequeña al pisar, en 4 fotogramas (aparece, crece, se deshace, desaparece);
+fila 2: una nube de polvo más grande al aterrizar de un salto, vista desde atrás y a ras de suelo, en 4 fotogramas;
+fila 3: líneas de velocidad curvas como las del robot que se mueve de lado, en 3 fotogramas (aparecen, se alargan, se desvanecen);
+fila 4: pequeñas líneas verticales de impulso al despegar del suelo, en 3 fotogramas.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

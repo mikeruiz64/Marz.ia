@@ -61,7 +61,8 @@
 - [x] Elegido el salto C con 7 dibujos, sin fundido; puesto en el juego e instalado en el móvil — 2026-11-27
 - [ ] 🟡 Niveles de persecución: Marcy de frente, corriendo hacia la cámara (como en la referencia de Bendy); hará falta su carrera de frente
 - [ ] 🟡 Tramos horizontales: Marcy de perfil (referencia: Super Mario Run)
-- [~] 🔴 Cambio de carril: 4 propuestas sin dibujos nuevos (desplazamiento e inclinación) en `revision/carril.html`; esperando a que el usuario elija
+- [x] Cambio de carril D en el juego: 0,12 s con arranque y frenado suaves e inclinación de 10° que se endereza en 0,24 s; sombra también al correr; comprobado con captura e instalado — 2026-11-27
+- [ ] 🔴 Efectos de la imagen de poses que gustaron al usuario (polvo al pisar y al aterrizar, líneas de velocidad, impulso al despegar): prompt 7, como piezas sueltas
 - [ ] 🟡 Animaciones de Marcy que faltan: daño y explosión
 - [ ] 🟢 El usuario volverá más adelante a las pruebas del prototipo y sus cambios (dicho el 2026-11-27)
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
