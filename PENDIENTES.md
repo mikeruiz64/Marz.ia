@@ -48,6 +48,7 @@
 - [x] Marcy en el prototipo: carrera de espaldas a 12 fotogramas/s con fundido, en lugar del cubo (`Assets/Resources/Marcy/`); el aviso de peligro, más alto para que su texto quede encima de la cabeza — 2026-11-27
 - [x] Quitado el filo blanco del borde de Marcy (los scripts de recorte limpian la mezcla con el fondo) y ajustada la importación en Unity (mipmaps sí, sin compresión) — 2026-11-27
 - [x] APK con Marcy instalado en el móvil del usuario; captura ampliada: borde limpio, sin filo blanco — 2026-11-27
+- [x] Revisado por el usuario en el móvil: sin líneas raras (tampoco al saltar), carrera fluida y tamaño correcto — 2026-11-27
 - [x] Tira corregida con el prompt 5c (`originales/carrera_espalda_3.png`, fotogramas en `Arte/Marcy/carrera_espalda_3/`): mismas posturas, cabeza igual en todos; el cañón ya no enseña la boca salvo en el fotograma 2 — 2026-11-27
 - [x] Elegida la tira 3 y puesta en el juego — 2026-11-27
 - [ ] 🟢 Opcional: corregir solo el fotograma 2 de la tira 3 (aún enseña la boca del cañón)
