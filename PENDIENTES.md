@@ -46,7 +46,10 @@
 - [x] Carrera aprobada por el usuario: a 12 fotogramas/s y con el fotograma 1 — 2026-11-27
 - [x] Suavizado elegido: fundido entre fotogramas — 2026-11-27
 - [x] Marcy en el prototipo: carrera de espaldas a 12 fotogramas/s con fundido, en lugar del cubo (`Assets/Resources/Marcy/`); el aviso de peligro, más alto para que su texto quede encima de la cabeza — 2026-11-27
+- [x] Quitado el filo blanco del borde de Marcy (los scripts de recorte limpian la mezcla con el fondo) y ajustada la importación en Unity (mipmaps sí, sin compresión) — 2026-11-27
 - [ ] 🔴 Instalar el APK nuevo en el móvil (no estaba conectado) y que el usuario lo vea
+- [ ] 🟡 Fotogramas de la carrera: la cabeza cambia de líneas en el 4 y el cañón no brilla en el 2 y el 5 (parpadea al correr); el cañón enseña la boca
+- [ ] 🟡 Fundido: a medio cambio, brazos y piernas se ven semitransparentes; se puede limitar el fundido al final de cada fotograma
 - [ ] 🟡 Animaciones de Marcy que faltan: saltar, cambiar de carril, daño y explosión
 - [ ] 🔴 Pasar la carrera elegida a Unity (piezas con pivotes en jerarquía, sin deformar) y poner a Marcy en el prototipo
 - [ ] 🟢 Más adelante: disparar con los dos brazos

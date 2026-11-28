@@ -43,6 +43,34 @@ def guardar_png(ruta, filas):
 
 def es_fondo(c): return min(c) > 228 and max(c) - min(c) < 22  # blanco o casi, sin color
 
+OSCURO = 60  # el contorno del dibujo es más oscuro que esto
+
+def mapa_borde(pix, fondo, w, h, pasos=3):
+    """Píxeles del filo: los claros pegados al fondo, hasta llegar al contorno oscuro (máx. `pasos`).
+    Son mezcla del contorno con el blanco del fondo y dejarían una línea blanca."""
+    borde, frente = set(), []
+    for y in range(h):
+        for x in range(w):
+            if not fondo[y][x] and min(pix[y][x]) > OSCURO and any(
+                    0 <= x + dx < w and 0 <= y + dy < h and fondo[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                borde.add((x, y)); frente.append((x, y))
+    for _ in range(pasos - 1):
+        nuevo = []
+        for x, y in frente:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in borde and not fondo[ny][nx] and min(pix[ny][nx]) > OSCURO:
+                    borde.add((nx, ny)); nuevo.append((nx, ny))
+        frente = nuevo
+    return borde
+
+def color_final(c, en_borde):
+    """En el filo se quita la parte de blanco del fondo: color = a*real + (1-a)*blanco."""
+    if not en_borde: return (c[0], c[1], c[2], 255)
+    a = max(0.0, min(1.0, (255 - min(c)) / (255 - OSCURO)))
+    if a < 0.03: return (0, 0, 0, 0)
+    return tuple(max(0, min(255, round((v - (1 - a) * 255) / a))) for v in c) + (round(a * 255),)
+
 def recortar(entrada, carpeta, minimo=400):
     w, h, pix = leer_png(entrada)
     fondo = [[False] * w for _ in range(h)]
@@ -68,6 +96,7 @@ def recortar(entrada, carpeta, minimo=400):
                         if 0 <= nx < w and 0 <= ny < h and not fondo[ny][nx] and marca[ny][nx] < 0:
                             marca[ny][nx] = k; pila.append((nx, ny))
             piezas.append(puntos)
+    borde = mapa_borde(pix, fondo, w, h)
     os.makedirs(carpeta, exist_ok=True)
     info = []
     for k, puntos in enumerate(piezas):
@@ -76,11 +105,7 @@ def recortar(entrada, carpeta, minimo=400):
         x1, y1, x2, y2 = min(xs), min(ys), max(xs), max(ys)
         filas = [[(0, 0, 0, 0)] * (x2 - x1 + 1) for _ in range(y2 - y1 + 1)]
         for x, y in puntos:
-            r, g, b = pix[y][x]
-            # Borde suave: lo que roza el fondo y es claro se vuelve semitransparente.
-            roza = any(0 <= x + dx < w and 0 <= y + dy < h and fondo[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            a = 255 if not roza else max(0, min(255, (255 - min(r, g, b)) * 4))
-            filas[y - y1][x - x1] = (r, g, b, a)
+            filas[y - y1][x - x1] = color_final(pix[y][x], (x, y) in borde)
         nombre = f'pieza_{len(info):02d}.png'
         guardar_png(os.path.join(carpeta, nombre), filas)
         info.append({'archivo': nombre, 'x': x1, 'y': y1, 'ancho': x2 - x1 + 1, 'alto': y2 - y1 + 1, 'pixeles': len(puntos)})

@@ -4,7 +4,7 @@
 import json, os, sys
 from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from recortar import leer_png, guardar_png, es_fondo
+from recortar import leer_png, guardar_png, es_fondo, mapa_borde, color_final
 
 def separar(entrada, carpeta, nombre='f', hueco=12):
     w, h, pix = leer_png(entrada)
@@ -33,6 +33,7 @@ def separar(entrada, carpeta, nombre='f', hueco=12):
         centros.append((min(cols) + max(cols)) // 2)
         anchos.append(max(centros[-1] - a, b - centros[-1]))
     media = max(anchos) + 4
+    borde = mapa_borde(pix, fondo, w, h)
     os.makedirs(carpeta, exist_ok=True)
     archivos = []
     for i, ((a, b), c) in enumerate(zip(tramos, centros)):
@@ -41,9 +42,7 @@ def separar(entrada, carpeta, nombre='f', hueco=12):
             f = []
             for x in range(c - media, c + media):
                 if not (a <= x <= b) or not (0 <= x < w) or fondo[y][x]: f.append((0, 0, 0, 0)); continue
-                r, g, bb = pix[y][x]
-                roza = any(0 <= x + dx < w and 0 <= y + dy < h and fondo[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-                f.append((r, g, bb, 255 if not roza else max(0, min(255, (255 - min(r, g, bb)) * 4))))
+                f.append(color_final(pix[y][x], (x, y) in borde))
             filas.append(f)
         n = f'{nombre}_{i + 1}.png'; guardar_png(os.path.join(carpeta, n), filas); archivos.append(n)
     json.dump({'origen': os.path.basename(entrada), 'ancho': 2 * media, 'alto': y2 - y1 + 1, 'fotogramas': archivos},
