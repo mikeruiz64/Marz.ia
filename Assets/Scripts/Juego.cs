@@ -10,7 +10,22 @@ public class Juego : MonoBehaviour
     Pantalla pantalla = Pantalla.Preparacion;
     Nivel nivel;
     float xMarcy = 1f, tExplosion;
-    static Texture2D[] correr, saltar; // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3 y salto_espalda)
+    static Texture2D[] correr, saltar;
+    static Texture2D sombra;
+
+    // Elipse oscura y difuminada para la sombra en el suelo.
+    static Texture2D Sombra()
+    {
+        var t = new Texture2D(64, 16) { wrapMode = TextureWrapMode.Clamp };
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 64; x++)
+            {
+                float dx = (x + 0.5f) / 32f - 1f, dy = (y + 0.5f) / 8f - 1f;
+                t.SetPixel(x, y, new Color(0f, 0f, 0f, 0.35f * Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy))));
+            }
+        t.Apply();
+        return t;
+    } // fotogramas de Assets/Resources/Marcy (salen de Arte/Marcy/carrera_espalda_3 y salto_espalda)
     const float EscalaSalto = 270f / 299f; // en la tira del salto Marcy sale más grande: iguala el ancho de la cabeza (ver los .json de Arte/Marcy)
 
     Vector2 inicioToque;
@@ -51,11 +66,11 @@ public class Juego : MonoBehaviour
         ScreenCapture.CaptureScreenshot(ruta);
         // Y tres momentos de un salto (sube, arriba, cae), que en el móvil no da tiempo a capturar.
         yield return new WaitForSeconds(0.5f);
-        nivel.invulnerable = 99f;
         nivel.Saltar();
-        foreach (float espera in new[] { 0.06f, 0.2f, 0.17f })
+        foreach (float espera in new[] { 0.08f, 0.27f, 0.25f })
         {
             yield return new WaitForSeconds(espera);
+            nivel.invulnerable = 0f; // sin parpadeo, para que Marcy salga en la captura
             ScreenCapture.CaptureScreenshot(ruta.Replace(".png", $"_salto{nivel.salto:0.00}.png"));
         }
         yield return new WaitForSeconds(1f);
@@ -297,10 +312,17 @@ public class Juego : MonoBehaviour
                 var r = R(xMarcy, 0.5f, ancho, alto); // rectángulo de la carrera: su borde de abajo es el suelo
                 if (nivel.EnElAire)
                 {
-                    // Salto de 0,6 s: 2 sube, 3 arriba, 4 cae, 1 aterriza (el 1 no se usa al despegar: el salto responde al instante).
-                    float p = 1f - nivel.salto / Nivel.DuracionSalto;
-                    var tex = saltar[p < 0.2f ? 1 : p < 0.6f ? 2 : p < 0.85f ? 3 : 0];
-                    float k = alto / correr[0].height * EscalaSalto, sube = Mathf.Sin(p * Mathf.PI) * u * 1.2f; // el dibujo sube poco: se eleva algo más
+                    // Salto C (elegido por el usuario, ver Docs/REFERENCIAS_ANIMACION.md): sube rápido (25 %), se queda arriba (30 %)
+                    // y cae (45 %), hasta 0,9 veces su altura. Dibujos: 2 sube, 3 arriba, 4 cae, 1 aterriza (el 1 no se usa al despegar).
+                    float p = 1f - nivel.salto / Nivel.DuracionSalto, h; int fot;
+                    if (p < 0.25f) { float x = p / 0.25f; h = 1f - (1f - x) * (1f - x); fot = 1; }
+                    else if (p < 0.55f) { h = 1f - 0.04f * Mathf.Sin((p - 0.25f) / 0.3f * Mathf.PI); fot = 2; }
+                    else { float x = (p - 0.55f) / 0.45f; h = 1f - x * x; fot = x < 0.85f ? 3 : 0; }
+                    var tex = saltar[fot];
+                    float k = alto / correr[0].height * EscalaSalto, sube = h * 0.9f * alto;
+                    sombra ??= Sombra();
+                    float ws = ancho * 0.75f * (1f - 0.35f * h); // la sombra se queda en el suelo y encoge al subir
+                    GUI.DrawTexture(new Rect(r.center.x - ws / 2f, r.yMax - ws * 0.14f, ws, ws * 0.22f), sombra);
                     GUI.DrawTexture(new Rect(r.center.x - tex.width * k / 2f, r.yMax - tex.height * k - sube, tex.width * k, tex.height * k), tex);
                 }
                 else

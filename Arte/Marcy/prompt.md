@@ -155,6 +155,16 @@ Con este mismo robot visto desde atrás (adjunto su animación de carrera), haz 
 Esta es una animación de salto de 4 fotogramas de un robot visto desde atrás. Rehazla manteniendo EXACTAMENTE las mismas 4 posturas, el mismo tamaño, la misma posición de cada fotograma y el mismo estilo de dibujo 2D, corrigiendo solo esto: el cañón del antebrazo derecho (a la derecha de la imagen) se ve desde atrás, apuntando hacia el fondo, así que NO se ve su boca: su extremo es redondo y liso, igual que en la animación de carrera que adjunto. Todo lo demás sin cambios. Una sola fila de 4 fotogramas, sin sombras, sin polvo, sin texto, fondo blanco liso.
 ```
 
+## 6c. Salto de 7 fotogramas (para el salto C: 0,8 s)
+
+Adjuntar `originales/carrera_espalda_3.png` y `originales/salto_espalda_1.png`.
+
+```
+Con este mismo robot visto desde atrás (adjunto su animación de carrera y la de salto), haz una animación de SALTO de 7 fotogramas en una sola fila, con el mismo tamaño, el mismo estilo de dibujo 2D y la cabeza igual que en la carrera:
+1) despega estirado hacia arriba, 2) sube recogiendo las piernas, 3) llega arriba y empieza a abrir los brazos, 4) arriba del todo con los brazos abiertos y las piernas dobladas, 5) empieza a caer cerrando un poco los brazos, 6) cae con las piernas estirándose hacia el suelo, 7) aterriza agachado, con las rodillas dobladas.
+Cada fotograma debe ser un paso intermedio entre el anterior y el siguiente, para que el movimiento sea fluido. El cañón en el antebrazo derecho (a la derecha de la imagen), visto por detrás, sin la boca de luz. Sin sombras, sin polvo, sin texto, fondo blanco liso.
+```
+
 ## Consejos
 
 - Si cambia el diseño entre imágenes, adjunta la imagen elegida y repite: «mismo personaje exacto, no cambies nada del diseño».

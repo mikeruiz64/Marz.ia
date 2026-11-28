@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-039 — 2026-11-27 — Salto C
+**Alcance:** el usuario elige el salto C y pregunta si conviene más fotogramas. · **Respuesta:** la sensación depende del tiempo y la curva; los fotogramas dan fluidez, sobre todo en el rato que pasa arriba. Primero el tiempo, luego los fotogramas justos. · **Cambios:** `Nivel.DuracionSalto` 0,6 → 0,8 s; `Juego.cs` dibuja el salto con la curva C (sube frenando el 25 %, arriba el 30 %, cae acelerando el 45 %; 0,9 alturas de Marcy) y una sombra elíptica en el suelo que encoge al subir; el modo `-captura` ya no deja a Marcy parpadeando en las capturas del salto. · **Pruebas:** todas [OK] (el bot sigue ganando 10/10, 80-94 s); capturas de Windows: corre, sube, arriba y cae, bien; APK instalado. Prompt 6c para 7 fotogramas. · **Riesgos:** con más tiempo en el aire cambia la dificultad; a revisar jugando. · **Estado:** abierto.
+
 ## AUD-038 — 2026-11-27 — Referencias de animación
 **Alcance:** el usuario siente el salto rápido y propone partir del movimiento de Bendy in Nightmare Run (vertical) y Super Mario Run (horizontal), para personalizarlo después; nada de otras empresas en el producto final. Trae un vídeo de cada uno. · **Acciones:** vídeos copiados a `Arte/Referencias/` (añadida al `.gitignore`); `fotos.html` + `capturar.mjs` (Node maneja Brave por el protocolo de depuración) sacan cuadrículas de fotogramas con su tiempo. Medidas en `Docs/REFERENCIAS_ANIMACION.md`: salto de Bendy ≈ 0,95 s (sube 0,2, arriba 0,4, baja 0,3), 2-3 alturas, sombra en el suelo; Mario ≈ 1,2 s con voltereta arriba y caída lenta. Hallazgo: Bendy corre hacia la cámara, perseguido (encaja con los niveles de persecución). 4 propuestas de salto en `revision/salto.html` (actual, tipo Bendy, intermedio, flotando), con sombra. · **Riesgos:** alargar el salto cambia la jugabilidad (más fácil esquivar, más difícil reaccionar al aterrizar); hay que repasar las pruebas al cambiar `DuracionSalto`. · **Estado:** abierto.
 

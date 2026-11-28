@@ -35,7 +35,7 @@ public class Nivel
     public static readonly int[] CarrilesFase = { 1, 1, 1 }; // Canchino ataca un carril; otros enemigos podrán usar 2 o 3
     public static readonly float[] EsperaMinFase = { 4f, 3f, 2.5f }, EsperaMaxFase = { 6f, 4.5f, 3.5f };
     public const float SeparacionRafaga = 4f;
-    public const float DuracionSalto = 0.6f;
+    public const float DuracionSalto = 0.8f; // salto C elegido por el usuario (antes 0,6)
     public const float DuracionResbalon = 0.7f;
     public const float Invulnerable = 1.5f;
     public const float SeparacionMin = Velocidad * 1.2f; // al menos ~1 s para reaccionar entre filas

@@ -19,7 +19,7 @@ Protagonista de **Marz.IA**. Trabaja para su IA central, la **Central Lógica Ar
 | Animación | Fotogramas | Duración |
 |---|---|---|
 | Correr de espaldas (la principal, en bucle) | 6 fotogramas (`Arte/Marcy/carrera_espalda_3/`, de `originales/carrera_espalda_3.png`, la tira corregida), con fundido de uno a otro en el último 40 % de cada fotograma (aprobado por el usuario, 2026-11-27). Animar por piezas se descartó | 12 fotogramas/s (vuelta de 0,5 s) |
-| Saltar (de espaldas) | 4 fotogramas (`Arte/Marcy/salto_espalda/`): 2 sube, 3 arriba, 4 cae, 1 aterriza; escala ×0,90 para igualar la cabeza con la carrera y subida extra en arco | 0,6 s (lo que dura el salto en el juego) |
+| Saltar (de espaldas) | Salto C (elegido 2026-11-27): sube rápido (25 %), se queda arriba (30 %) y cae (45 %), hasta 0,9 veces su altura, con sombra en el suelo. Ahora con 4 fotogramas (`Arte/Marcy/salto_espalda/`, escala ×0,90); se pedirán 7 (prompt 6c) | 0,8 s |
 | Cambiar de carril, disparar, lanzar objeto, recibir daño, explotar | por definir | |
 
 ## 4. Pendiente
