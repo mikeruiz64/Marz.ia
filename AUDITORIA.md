@@ -11,6 +11,9 @@
 
 ---
 
+## AUD-048 — 2026-11-29 — Revisión de versiones del proyecto
+**Alcance:** el usuario pide comprobar si todo está en su última versión. Se comparan los paquetes de `Packages/manifest.json` con el registro de Unity y el editor con las versiones publicadas. · **Hallazgos:** 6 paquetes tenían versión nueva compatible con Unity 6000.4: Input System 1.19.0 → 1.20.1, Timeline 1.8.12 → 1.8.13, Visual Scripting 1.9.11 → 1.9.13, Visual Studio Editor 2.0.27 → 2.0.29, Rider Editor 3.0.40 → 3.1.1 y Version Control 2.12.4 → 2.14.0. El resto (2D, URP 17.4, Test Framework, uGUI…) viene fijado por el editor y ya está en la versión que le toca. El editor 6000.4.8f1 no es el último: hay 6000.4.12f1 (arreglos de la misma versión) y Unity 6000.6. · **Acciones:** paquetes actualizados; Unity regeneró `packages-lock.json`; compila sin errores y las pruebas del prototipo pasan. El editor no se cambia: lo decide el usuario (se instala desde Unity Hub y lo comparte con Percy Jackson). · **Estado:** cerrado.
+
 ## AUD-047 — 2026-11-28 — Preparar la prueba 3D para la próxima sesión
 **Alcance:** el usuario acepta hacer la prueba 3D / 2.5D y pide dejarlo todo anotado para empezar directamente con ella. · **Acciones:** `Docs/PRUEBA_3D.md` con el porqué, lo que se aprovecha, los pasos (modelo con IA de imagen a 3D, Mixamo, escena de Unity con cámara tipo Bendy y sombreado cartoon, APK en el móvil), lo que tiene que hacer el usuario, cómo se decide y los riesgos; avisos de próxima sesión al principio de CONTEXTO y PENDIENTES y en INSTRUCCIONES; CONTEXTO marca el 2D como «en revisión»; subtareas en PENDIENTES. · **Estado:** abierto (se empieza en la próxima sesión).
 

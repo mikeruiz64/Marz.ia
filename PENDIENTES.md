@@ -1,6 +1,6 @@
 # PENDIENTES
 
-> Última actualización: 2026-11-28
+> Última actualización: 2026-11-29
 
 > **PRÓXIMA SESIÓN → empezar por la prueba 3D / 2.5D: [Docs/PRUEBA_3D.md](Docs/PRUEBA_3D.md).**
 > `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · 🔴 alta · 🟡 media · 🟢 baja
@@ -37,6 +37,8 @@
   - [ ] APK de la prueba en el móvil: aspecto y fluidez (contador de fps)
   - [ ] Decidir: si sale bien, cambiar CONTEXTO a vertical 3D / horizontal 2.5D y reorganizar PENDIENTES; si no, seguir en 2D
 
+- [x] Paquetes de Unity actualizados a su última versión compatible (Input System 1.20.1, Timeline, Visual Scripting, Visual Studio, Rider, Version Control); pruebas [OK] — 2026-11-29
+- [ ] 🟢 Decidir si se pasa el editor de 6000.4.8f1 a 6000.4.12f1 (solo arreglos) desde Unity Hub; también lo usa Percy Jackson
 - [x] Estilo: 2D con dibujo cartoon (ni pixel art ni 3D); robot adorable. Dos tandas en pixel art descartadas — 2026-11-27
 - [x] Aspecto inicial de Marcy: blanco con partes azules de policía y estrella de policía en el pecho, sin ropa — 2026-11-27
 - [x] Primeras propuestas traídas; elegida la 2.ª con cambios (sin orejas, ojos blancos o azules, cara más seria, estrella en el lado del corazón) — 2026-11-27
